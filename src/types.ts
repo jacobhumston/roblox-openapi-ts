@@ -13011,6 +13011,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/universe-performance-raqi/v1/events/logging/universe/{universeId}/log-details': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get logs based on message hash ids, keywords, placeVersions, start/end time. */
+        get: operations['ErrorLoggingDetail_GetLogs'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/universes/v1/{universeId}/places/{placeId}/versions': {
         parameters: {
             query?: never;
@@ -58174,6 +58191,38 @@ export interface components {
                 [key: string]: string | null;
             } | null;
         };
+        /** @description error log detail */
+        ErrorLogDetail: {
+            /** @description The message hash id for this log detail. */
+            id?: string | null;
+            /** @description The logSeverity of the log */
+            logSeverity?: string | null;
+            /** @description The source of the log */
+            logSource?: string | null;
+            os?: string | null;
+            platform?: string | null;
+            /** @description The message of the error log */
+            message?: string | null;
+            /** @description The stack trace of the error log. This might be not available */
+            stacktrace?: string | null;
+            /**
+             * Format: date-time
+             * @description UTC timestamp when this error was first observed.
+             *     Null when the source document predates this field being populated.
+             */
+            firstSeenUtc?: string | null;
+            /**
+             * Format: int64
+             * @description First seen place version for the error.
+             *     NOTE: This value will only be returned when place id is filtered
+             */
+            firstSeenPlaceVersion?: number | null;
+        };
+        /** @description Response for top error logs */
+        ErrorLogDetailResponse: {
+            /** @description The analytics data for display. */
+            values?: components['schemas']['ErrorLogDetail'][] | null;
+        };
         /** @description This is the base class for all custom Exceptions that are thrown in this API. */
         ErrorResponse: {
             /** @description The ErrorCode for the exception. */
@@ -90755,7 +90804,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -90791,7 +90840,7 @@ export interface operations {
                     'application/json': string;
                 };
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -90820,7 +90869,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -90856,7 +90905,7 @@ export interface operations {
                     'application/json': string;
                 };
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -90885,7 +90934,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -90928,7 +90977,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -90954,7 +91003,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -90990,7 +91039,7 @@ export interface operations {
                     'application/json': string;
                 };
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -91014,7 +91063,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -91052,7 +91101,7 @@ export interface operations {
                     'application/json': string;
                 };
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -91074,12 +91123,13 @@ export interface operations {
         requestBody: {
             content: {
                 'multipart/form-data': {
+                    /** @description The image files to upload. */
                     files: string[];
                 };
             };
         };
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -91115,7 +91165,7 @@ export interface operations {
                     'application/json': string;
                 };
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -91139,7 +91189,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -91175,7 +91225,7 @@ export interface operations {
                     'application/json': string;
                 };
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -91645,6 +91695,88 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    ErrorLoggingDetail_GetLogs: {
+        parameters: {
+            query?: {
+                messageHashIds?: string[];
+                /** @description Optional keyword to help highlight matching keyword in the error message */
+                keyword?: string;
+                /** @description Optional query window start; omitted values are defaulted server-side. */
+                startTime?: string;
+                /** @description Optional query window end; omitted values are defaulted server-side. */
+                endTime?: string;
+                /** @description Optional place id filter. */
+                placeId?: number;
+                /** @description Optional place version filters. */
+                placeVersions?: number[];
+                /** @description Optional minimum first seen place version filter (inclusive). */
+                firstSeenPlaceVersion?: number;
+            };
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['ErrorLogDetailResponse'];
+                    'application/json': components['schemas']['ErrorLogDetailResponse'];
+                    'text/json': components['schemas']['ErrorLogDetailResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['ActionResult'];
+                    'application/json': components['schemas']['ActionResult'];
+                    'text/json': components['schemas']['ActionResult'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['ActionResult'];
+                    'application/json': components['schemas']['ActionResult'];
+                    'text/json': components['schemas']['ActionResult'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['ActionResult'];
+                    'application/json': components['schemas']['ActionResult'];
+                    'text/json': components['schemas']['ActionResult'];
+                };
+            };
+            /** @description Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['ActionResult'];
+                    'application/json': components['schemas']['ActionResult'];
+                    'text/json': components['schemas']['ActionResult'];
+                };
             };
         };
     };

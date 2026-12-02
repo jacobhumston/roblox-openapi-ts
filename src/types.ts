@@ -12160,10 +12160,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Returns a list of entries from an ordered data store. */
+        /**
+         * List Ordered Data Store Entries
+         * @description Returns a list of entries from an ordered data store.
+         */
         get: operations['OrderedDataStores_ListEntries'];
         put?: never;
-        /** @description Creates a new entry with the content value provided. */
+        /**
+         * Create Ordered Data Store Entry
+         * @description Creates a new entry with the content value provided.
+         */
         post: operations['OrderedDataStores_CreateEntry'];
         delete?: never;
         options?: never;
@@ -12178,15 +12184,24 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** @description Gets and returns the specified entry. */
+        /**
+         * Get Ordered Data Store Entry
+         * @description Gets and returns the specified entry.
+         */
         get: operations['OrderedDataStores_GetEntry'];
         put?: never;
         post?: never;
-        /** @description Deletes the specified entry. Unlike standard data stores, which mark entries for deletion, ordered data store entries are deleted immediately. */
+        /**
+         * Delete Ordered Data Store Entry
+         * @description Deletes the specified entry. Unlike standard data stores, which mark entries for deletion, ordered data store entries are deleted immediately.
+         */
         delete: operations['OrderedDataStores_DeleteEntry'];
         options?: never;
         head?: never;
-        /** @description Updates an entry value and returns the updated entry. */
+        /**
+         * Update Ordered Data Store Entry
+         * @description Updates an entry value and returns the updated entry.
+         */
         patch: operations['OrderedDataStores_UpdateEntry'];
         trace?: never;
     };
@@ -12200,6 +12215,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
+         * Increment Ordered Data Store Entry
          * @description Increments the value of the key by the provided amount and returns the updated entry.
          *
          *     Known issue: Entry values can increment past the valid range and this may persist in the backend. Returned values will clamp to the valid range.
@@ -41227,6 +41243,16 @@ export interface paths {
                     headers: {
                         [name: string]: unknown;
                     };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Badges.Api.BadgeAwardResponse'];
+                        'text/json': components['schemas']['Roblox.Badges.Api.BadgeAwardResponse'];
+                    };
+                };
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
                     content?: never;
                 };
                 /** @description 4: User is invalid or does not exist. */
@@ -44677,52 +44703,6 @@ export interface paths {
                 };
             };
         };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/v1/users/{userId}/roblox-badges': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Returns a list of Roblox badges belonging to a user. */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    userId: number;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.AccountInformation.Api.RobloxBadgeResponse'][];
-                        'text/json': components['schemas']['Roblox.AccountInformation.Api.RobloxBadgeResponse'][];
-                    };
-                };
-                /** @description 3: This feature is currently disabled. Please try again later. */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -63798,19 +63778,6 @@ export interface components {
         'Roblox.AccountInformation.Api.Models.VerifyPhoneRequest': {
             /** @description Code to verify phone */
             code?: string;
-        };
-        'Roblox.AccountInformation.Api.RobloxBadgeResponse': {
-            /**
-             * Format: int32
-             * @description The ID belonging to this Roblox badge.
-             */
-            id?: number;
-            /** @description The name of this Roblox badge. */
-            name?: string;
-            /** @description The description belonging to this Roblox badge. */
-            description?: string;
-            /** @description The URL corresponding to the image which represents this Roblox badge. */
-            imageUrl?: string;
         };
         /** @description Response model for getting the user's verified and pending email addresses */
         'Roblox.AccountSettings.Api.CurrentEmailsResponse': {

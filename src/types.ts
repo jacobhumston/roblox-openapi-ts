@@ -1722,6 +1722,10 @@ export interface paths {
          * Creates an asset with provided content and metadata.
          * @description Creates an asset with provided content and metadata.
          *
+         *     Set `creationContext.creator` to the user or group that will own the asset: the caller, or a group the caller can upload for.
+         *
+         *     To use an image in a texture property such as `Decal.Texture`, set `assetType` to `Image`. A `Decal` upload returns a decal ID, which doesn't load when a script sets it on a texture property.
+         *
          *     You can't add `SocialLink` objects when you create an asset. Instead, use [Update Asset](#Assets_UpdateAsset).
          *
          *     Provide the `Asset`, binary asset file path, and [content type](/cloud/guides/usage-assets.md#supported-asset-types-and-limits) in the form data.
@@ -1769,6 +1773,8 @@ export interface paths {
         /**
          * List Asset Versions of an Asset
          * @description List all versions of a specific asset, with optional pagination.
+         *
+         *     A place ID is also its asset ID, so this lists a place's saved versions. Versions with `published` set to `true` were published.
          */
         get: operations['Assets_ListAssetVersions'];
         put?: never;
@@ -2410,6 +2416,9 @@ export interface paths {
          *
          *     This method is guaranteed to return all updated fields.
          *     This method may additionally return the full resource.
+         *
+         *     Note: `displayName` and `description` can't be changed here. Update the root place's `displayName` and
+         *     `description` instead (`PATCH /cloud/v2/universes/{universeId}/places/{placeId}`).
          */
         patch: operations['Cloud_UpdateUniverse'];
         trace?: never;
@@ -3888,9 +3897,6 @@ export interface paths {
         /**
          * Generate Speech Asset
          * @description Generates an English speech audio asset from the specified text.
-         *
-         *     This endpoint requires the `asset:read` and `asset:write` scopes in
-         *     addition to the `universe:write` scope.
          *
          *     The response returns an `Operation` object that must be prefixed with
          *     `/assets/v1`. For example, the URL to discover the result of the operation
@@ -9465,11 +9471,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets the Group's audit log */
+        /**
+         * Gets a page of the audit log of a group. The caller needs permission to view the audit log of the group.
+         *     Callers get an error when the group is locked. A limit above 500 gets an error.
+         *     When no action type is set, the page does not include join and leave actions.
+         *     The number of entries on a page can differ from the limit.
+         */
         get: {
             parameters: {
                 query?: {
-                    /** @description Filter for specific type of action performed */
+                    /** @description The type of action to get. When it is not set, the page includes all action types except join and leave. */
                     actionType?:
                         | 'DeletePost'
                         | 'RemoveMember'
@@ -9551,7 +9562,7 @@ export interface paths {
                         | 'GrantEnterpriseTier'
                         | 'RevokeEnterpriseTier'
                         | 'DeactivateGroup';
-                    /** @description Filter for specific user id */
+                    /** @description The ID of a user. When it is set, the page includes only actions that this user did. */
                     userId?: number;
                     /** @description The number of results per request. */
                     limit?: 10 | 25 | 50 | 100;
@@ -9562,7 +9573,7 @@ export interface paths {
                 };
                 header?: never;
                 path: {
-                    /** @description The id of the group the user is in. */
+                    /** @description The ID of the group. */
                     groupId: number;
                 };
                 cookie?: never;
@@ -9626,18 +9637,22 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        /** Updates the groups description */
+        /**
+         * Changes the description of a group. Only the group owner or a user with permission to change the group description can call it.
+         *     The new description goes through text filtering. The change is recorded in the audit log of the group.
+         *     Callers get an error when the group is locked, or when policy does not allow content for the group.
+         */
         patch: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
-                    /** @description The id of the group the user is in. */
+                    /** @description The ID of the group. */
                     groupId: number;
                 };
                 cookie?: never;
             };
-            /** @description The Roblox.Groups.Api.UpdateGroupDescriptionRequest. */
+            /** @description The new description of the group. */
             requestBody: {
                 content: {
                     'application/json': components['schemas']['Roblox.Groups.Api.UpdateGroupDescriptionRequest'];
@@ -9658,6 +9673,7 @@ export interface paths {
                 /**
                  * @description 1: Group is invalid or does not exist.
                  *     29: Your group description was empty.
+                 *     32: Description was filtered.
                  */
                 400: {
                     headers: {
@@ -9761,13 +9777,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets the Group's settings */
+        /** Gets the settings of a group. Only members of the group can call it. Callers get an error when the group is locked. */
         get: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
-                    /** @description The id of the group the user is in. */
+                    /** @description The ID of the group. */
                     groupId: number;
                 };
                 cookie?: never;
@@ -10726,8 +10742,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Lists the universe regexes for a universe that have the given status. */
         get: operations['LogAttributeService_Find'];
         put?: never;
+        /** Creates a universe regex for a universe. */
         post: operations['LogAttributeService_Create'];
         delete?: never;
         options?: never;
@@ -10743,8 +10761,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
+        /** Updates the pattern, output, and operation of a universe regex. */
         put: operations['LogAttributeService_Update'];
         post?: never;
+        /** Deletes a universe regex. */
         delete: operations['LogAttributeService_Delete'];
         options?: never;
         head?: never;
@@ -10759,6 +10779,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
+        /** Marks an auto-generated universe regex as ignored. */
         put: operations['LogAttributeService_Ignore'];
         post?: never;
         delete?: never;
@@ -10775,6 +10796,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
+        /** Moves a universe regex to a new position among the regexes with the same status. */
         put: operations['LogAttributeService_Reorder'];
         post?: never;
         delete?: never;
@@ -12016,6 +12038,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Gets notification analytics for an experience over a date range. */
         get: operations['NotificationsAggregatedAnalytics_ExperienceNotification'];
         put?: never;
         post?: never;
@@ -12034,6 +12057,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Archives a notification string. */
         post: operations['NotificationsDeveloperConfiguration_ArchiveNotificationString'];
         delete?: never;
         options?: never;
@@ -12050,6 +12074,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Creates a notification string for an experience. */
         post: operations['NotificationsDeveloperConfiguration_CreateNotificationString'];
         delete?: never;
         options?: never;
@@ -12064,6 +12089,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Gets a notification string by ID. */
         get: operations['NotificationsDeveloperConfiguration_ExperienceNotification'];
         put?: never;
         post?: never;
@@ -12080,6 +12106,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Lists the notification strings for an experience. */
         get: operations['NotificationsDeveloperConfiguration_ExperienceNotificationsList'];
         put?: never;
         post?: never;
@@ -12098,6 +12125,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Updates the name or content of a notification string. */
         post: operations['NotificationsDeveloperConfiguration_UpdateNotificationString'];
         delete?: never;
         options?: never;
@@ -12114,6 +12142,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Unfollows an experience for the authenticated user. */
         post: operations['NotificationsApi_UnfollowExperienceNotification'];
         delete?: never;
         options?: never;
@@ -12130,6 +12159,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Reports a notification and removes it from the authenticated user's notification stream. */
         post: operations['NotificationsApi_ReportNotification'];
         delete?: never;
         options?: never;
@@ -13038,6 +13068,80 @@ export interface paths {
         get: operations['ErrorLoggingDetail_GetLogs'];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/universe-session-metadata-service/v1/universes/{universeId}/places': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Returns the places of a universe that have play sessions, each with the versions that were played.
+         * @description Covers the last 30 days. Places are listed most played first, and a place with no sessions
+         *     in that window is omitted. At most 1000 places are returned. Each place includes at most
+         *     100 of its most-played versions, listed from newest to oldest.
+         *
+         *     `placeId` is a string. `placeName` is empty when no name is available, and
+         *     `InGameCreated` for a place created while the experience is running.
+         *
+         *     A `universeId` of 0 or less returns 400. A request with no authenticated user returns
+         *     401. A user who cannot edit the universe returns 403.
+         */
+        get: operations['Place_GetSessionPlacesWithVersions'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/universe-session-metadata-service/v1/universes/{universeId}/play-sessions/query': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Returns the play sessions of a universe that match the supplied filters, most recently started first.
+         * @description Returns at most 500 sessions. There is no paging. `totalCount` is how many sessions
+         *     match the filters. It is exact up to 10,000, and 10,000 means there are at least 10,000
+         *     matches. Narrow `startTime` and `endTime` to see older sessions. The response
+         *     does not include the player.
+         *
+         *     The universe comes from the path. Every filter in the body is optional. Filters are combined
+         *     with AND. A filter that lists several values matches a session that has any one of them.
+         *     Each list can contain at most 100 values. `playSessionIds` and
+         *     `customEventNames` cannot contain blank values. `funnelName` cannot be blank.
+         *
+         *     `startTime` and `endTime` bound session start time, inclusively. `endTime`
+         *     defaults to the current time. `startTime` defaults to 31 days before `endTime`,
+         *     but not earlier than 31 days before now. The window cannot be longer than 31 days, an
+         *     explicit `startTime` cannot be in the future or older than 31 days, and
+         *     `startTime` must be before `endTime`.
+         *
+         *     `playSessionIds` must be hyphenated GUIDs. `placeIds` must be positive numbers, or
+         *     `-1` for a place created while the experience is running. `placeVersions` must be
+         *     zero or positive numbers. Version `0` is the version recorded for that in-game place.
+         *     A numeric range is inclusive, either bound may be omitted, and bounds
+         *     cannot be negative. For `durationMilliseconds`, `min` must be greater than zero
+         *     and `max` must be greater than `min`. A session that is still running matches
+         *     `durationMilliseconds` on how long it has been running so far.
+         *
+         *     A `universeId` of 0 or less, a missing body, or a filter that breaks these rules returns
+         *     400. A request with no authenticated user returns 401. A user who cannot edit the universe
+         *     returns 403.
+         */
+        post: operations['PlaySession_QueryPlaySessions'];
         delete?: never;
         options?: never;
         head?: never;
@@ -14131,7 +14235,7 @@ export interface paths {
                 };
                 header?: never;
                 path: {
-                    /** @description ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96] */
+                    /** @description ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98] */
                     assetType:
                         | 1
                         | 2
@@ -14221,7 +14325,9 @@ export interface paths {
                         | 93
                         | 94
                         | 95
-                        | 96;
+                        | 96
+                        | 97
+                        | 98;
                 };
                 cookie?: never;
             };
@@ -18476,6 +18582,10 @@ export interface paths {
                  *     149: OnSaleTime is outside the agreement window.
                  *     150: OffSaleTime is outside the agreement window.
                  *     151: OffSaleTime is required for this agreement.
+                 *     153: License approval is required.
+                 *     154: License approval is pending.
+                 *     155: License approval was rejected.
+                 *     156: Publish request does not match approved license submission.
                  */
                 400: {
                     headers: {
@@ -18580,6 +18690,7 @@ export interface paths {
                  *     105: Publishing gateway returns unexpected access status
                  *     144: Failed to get agreement.
                  *     145: Failed to get license.
+                 *     152: Failed to get license approval.
                  */
                 500: {
                     headers: {
@@ -19314,7 +19425,8 @@ export interface paths {
                         | 95
                         | 96
                         | 97
-                        | 98;
+                        | 98
+                        | 99;
                     /** @description Bundle type of the item being uploaded. Mutually exclusive with AssetType; exactly one is required. */
                     BundleType: 0 | 1 | 2 | 3 | 4;
                     /** @description Quantity. Must be 0 for non-limited publishing. */
@@ -21758,6 +21870,42 @@ export interface paths {
                 };
                 /** @description 5: Display name updates for this user have been throttled */
                 429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/downloads/{workload}/check-capacity': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Return whether this edge can serve the requested workload. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    workload: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -26211,6 +26359,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Create private server for a game */
         post: operations['PrivateServers_CreatePrivateServer'];
         delete?: never;
         options?: never;
@@ -26322,6 +26471,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Gets the private servers for a place's experience that the authenticated user owns or has access to. */
         get: operations['PrivateServers_GetPrivateServerList'];
         put?: never;
         post?: never;
@@ -27129,6 +27279,166 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v1/groups/{groupId}/audit-log': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets a page of the audit log of a group. The caller needs permission to view the audit log of the group.
+         *     Callers get an error when the group is locked. A limit above 500 gets an error.
+         *     When no action type is set, the page does not include join and leave actions.
+         *     The number of entries on a page can differ from the limit.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The type of action to get. When it is not set, the page includes all action types except join and leave. */
+                    actionType?:
+                        | 'DeletePost'
+                        | 'RemoveMember'
+                        | 'AcceptJoinRequest'
+                        | 'DeclineJoinRequest'
+                        | 'PostStatus'
+                        | 'ChangeRank'
+                        | 'BuyAd'
+                        | 'SendAllyRequest'
+                        | 'CreateEnemy'
+                        | 'AcceptAllyRequest'
+                        | 'DeclineAllyRequest'
+                        | 'DeleteAlly'
+                        | 'DeleteEnemy'
+                        | 'AddGroupPlace'
+                        | 'RemoveGroupPlace'
+                        | 'CreateItems'
+                        | 'ConfigureItems'
+                        | 'SpendGroupFunds'
+                        | 'ChangeOwner'
+                        | 'Delete'
+                        | 'AdjustCurrencyAmounts'
+                        | 'Abandon'
+                        | 'Claim'
+                        | 'Rename'
+                        | 'ChangeDescription'
+                        | 'InviteToClan'
+                        | 'KickFromClan'
+                        | 'CancelClanInvite'
+                        | 'BuyClan'
+                        | 'CreateGroupAsset'
+                        | 'UpdateGroupAsset'
+                        | 'ConfigureGroupAsset'
+                        | 'RevertGroupAsset'
+                        | 'CreateGroupDeveloperProduct'
+                        | 'ConfigureGroupGame'
+                        | 'CreateGroupDeveloperSubscriptionProduct'
+                        | 'Lock'
+                        | 'Unlock'
+                        | 'CreateGamePass'
+                        | 'CreateBadge'
+                        | 'ConfigureBadge'
+                        | 'SavePlace'
+                        | 'PublishPlace'
+                        | 'UpdateRolesetRank'
+                        | 'UpdateRolesetData'
+                        | 'UpdateRoleSetPosition'
+                        | 'BanMember'
+                        | 'UnbanMember'
+                        | 'CreateForumCategory'
+                        | 'UpdateForumCategory'
+                        | 'ArchiveForumCategory'
+                        | 'DeleteForumCategory'
+                        | 'DeleteForumPost'
+                        | 'DeleteForumComment'
+                        | 'PinForumPost'
+                        | 'UnpinForumPost'
+                        | 'LockForumPost'
+                        | 'UnlockForumPost'
+                        | 'CreateRoleset'
+                        | 'DeleteRoleset'
+                        | 'CreateCommerceProduct'
+                        | 'SetCommerceProductActive'
+                        | 'ArchiveCommerceProduct'
+                        | 'AcceptCommerceProductBundlingFee'
+                        | 'SetCommerceProductInactive'
+                        | 'ConnectMerchant'
+                        | 'DisconnectMerchant'
+                        | 'JoinGroup'
+                        | 'LeaveGroup'
+                        | 'UpdateGroupIcon'
+                        | 'UpdateGroupCoverPhoto'
+                        | 'AssignRole'
+                        | 'UnassignRole'
+                        | 'PublishAnnouncement'
+                        | 'DeleteAnnouncement'
+                        | 'UpdateRoleSetPermissions'
+                        | 'UpdateGroupSecuritySettings'
+                        | 'GrantEnterpriseTier'
+                        | 'RevokeEnterpriseTier'
+                        | 'DeactivateGroup';
+                    /** @description The ID of a user. When it is set, the page includes only actions that this user did. */
+                    userId?: number;
+                    /** @description The number of results per request. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description The order the results are sorted in. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.GroupAuditLogPageResponse_Roblox.Groups.Api.Models.Response.GroupAuditLogResponseItem_'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.GroupAuditLogPageResponse_Roblox.Groups.Api.Models.Response.GroupAuditLogResponseItem_'];
+                    };
+                };
+                /**
+                 * @description 1: Group is invalid or does not exist.
+                 *     8: Invalid or missing pagination parameters
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 23: Insufficient permissions to complete the request. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v1/groups/{groupId}/currency': {
         parameters: {
             query?: never;
@@ -27186,6 +27496,148 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v1/groups/{groupId}/description': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Changes the description of a group. Only the group owner or a user with permission to change the group description can call it.
+         *     The new description goes through text filtering. The change is recorded in the audit log of the group.
+         *     Callers get an error when the group is locked, or when policy does not allow content for the group.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            /** @description The new description of the group. */
+            requestBody: {
+                content: {
+                    'application/json': components['schemas']['Roblox.Groups.Api.UpdateGroupDescriptionRequest'];
+                    'text/json': components['schemas']['Roblox.Groups.Api.UpdateGroupDescriptionRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.GroupDescriptionResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.GroupDescriptionResponse'];
+                    };
+                };
+                /**
+                 * @description 1: Group is invalid or does not exist.
+                 *     29: Your group description was empty.
+                 *     32: Description was filtered.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     18: The description is too long.
+                 *     23: Insufficient permissions to complete the request.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/features': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets the freeze status of each feature of a group. Also gets whether the group is locked. The caller must have permission to manage the features of the group. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.GetGroupFeaturesResponse'];
+                    };
+                };
+                /** @description 1: Group is invalid or does not exist. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 23: Insufficient permissions to complete the request.
+                 *     49: User is invalid or does not exist
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v1/groups/{groupId}/payouts/latest': {
         parameters: {
             query?: never;
@@ -27207,7 +27659,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Success */
+                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -27272,7 +27724,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Success */
+                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -27331,7 +27783,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Success */
+                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -27385,6 +27837,117 @@ export interface paths {
             cookie?: never;
         };
         get: operations['RevenueSummary_GetGroupRevenueSummary'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/roles': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets the roles of a group. Each role includes its member count. Private roles are absent unless the caller asks for them and can view private roles in the group. Role descriptions are returned only when the caller can change member ranks in the group. Callers get an error when the group does not exist. A locked group still returns its roles. */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Whether to include private roles. Private roles are returned only when the caller is authenticated and can view private roles in the group. Otherwise private roles are absent. The default is false. */
+                    includePrivate: boolean;
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.GroupAllRolesResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.GroupAllRolesResponse'];
+                    };
+                };
+                /** @description 1: The group is invalid or does not exist. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/settings': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets the settings of a group. Only members of the group can call it. Callers get an error when the group is locked. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.GroupSettingsResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.GroupSettingsResponse'];
+                    };
+                };
+                /** @description 1: Group is invalid or does not exist. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 23: Insufficient permissions to complete the request. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         put?: never;
         post?: never;
         delete?: never;
@@ -27458,7 +28021,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets the social links of a group. Callers under 13 years old get an error. Callers get an error where local policy does not allow external links. */
+        /** Gets the social links of a group. Callers who are not eligible to view social links get an error. Callers get an error where local policy does not allow external links. */
         get: {
             parameters: {
                 query?: never;
@@ -27497,7 +28060,176 @@ export interface paths {
                 };
                 /**
                  * @description 11: Social links cannot be processed as this time.
-                 *     13: Only users who are over thirteen years of age may edit social links.
+                 *     13: You are not eligible to use social links.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 8: The requested group or social link was not found.
+                 *     11: Social links cannot be processed as this time.
+                 */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 6: The social link url was improperly formatted. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        /** Creates a social link on a group. The caller must own the group or have permission to configure the social links of the group. Callers who are not eligible to create social links get an error. A group has a maximum number of social links. The text filter checks the title. A moderated title gets an error. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            /** @description The type, URL, and title of the social link. */
+            requestBody: {
+                content: {
+                    'application/json': components['schemas']['Roblox.Groups.Api.SocialLinkRequest'];
+                    'text/json': components['schemas']['Roblox.Groups.Api.SocialLinkRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.SocialLinkResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.SocialLinkResponse'];
+                    };
+                };
+                /**
+                 * @description 1: Group is invalid or does not exist.
+                 *     3: The social link title is too long.
+                 *     4: The social link title cannot be empty.
+                 *     5: The social link url cannot be empty.
+                 *     7: The request was null.
+                 *     9: The social link type is invalid.
+                 *     12: The social link title was moderated.
+                 *     14: You are already at the max number of social links.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     2: You do not have permission to configure this social link.
+                 *     13: You are not eligible to use social links.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 11: Social links cannot be processed as this time. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 11: Social links cannot be processed as this time. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/social-links/{socialLinkId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes a social link from a group. The caller must own the group or have permission to configure the social links of the group. Callers who are not eligible to manage social links get an error. The social link must belong to the group. If the social link does not exist, the call succeeds and changes nothing. */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the social link. */
+                    socialLinkId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
+                    };
+                };
+                /**
+                 * @description 1: Group is invalid or does not exist.
+                 *     10: The social link is not for a group.
+                 *     15: The social link id doesn't match the group id.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     2: You do not have permission to configure this social link.
+                 *     13: You are not eligible to use social links.
                  */
                 403: {
                     headers: {
@@ -27514,12 +28246,98 @@ export interface paths {
                 };
             };
         };
-        put?: never;
-        post?: never;
-        delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /** Updates a social link on a group. The request replaces the type, URL, and title of the link. The caller must own the group or have permission to configure the social links of the group. Callers who are not eligible to create social links get an error. The social link must belong to the group. The text filter checks the title. A moderated title gets an error. A group can have only one social link of each type. */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the social link. */
+                    socialLinkId: number;
+                };
+                cookie?: never;
+            };
+            /** @description The new type, URL, and title of the social link. */
+            requestBody: {
+                content: {
+                    'application/json': components['schemas']['Roblox.Groups.Api.SocialLinkRequest'];
+                    'text/json': components['schemas']['Roblox.Groups.Api.SocialLinkRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
+                    };
+                };
+                /**
+                 * @description 1: Group is invalid or does not exist.
+                 *     3: The social link title is too long.
+                 *     4: The social link title cannot be empty.
+                 *     5: The social link url cannot be empty.
+                 *     7: The request was null.
+                 *     8: The requested group or social link was not found.
+                 *     9: The social link type is invalid.
+                 *     10: The social link is not for a group.
+                 *     12: The social link title was moderated.
+                 *     15: The social link id doesn't match the group id.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     2: You do not have permission to configure this social link.
+                 *     13: You are not eligible to use social links.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 11: Social links cannot be processed as this time. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 16: A social link with this type already exists on this group. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 11: Social links cannot be processed as this time. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         trace?: never;
     };
     '/v1/groups/{groupId}/universes': {
@@ -27965,7 +28783,8 @@ export interface paths {
                         | 95
                         | 96
                         | 97
-                        | 98;
+                        | 98
+                        | 99;
                     /** @description Taxonomy category web_stable_id to filter by (mutually exclusive with bundleType/assetType). Passed through to AMPG, which resolves it server-side. */
                     taxonomy?: string;
                     /** @description The pagination cursor. */
@@ -28322,7 +29141,8 @@ export interface paths {
                         | 95
                         | 96
                         | 97
-                        | 98;
+                        | 98
+                        | 99;
                     bundleType?: 0 | 1 | 2 | 3 | 4;
                     categoryId?: string;
                 };
@@ -28493,7 +29313,8 @@ export interface paths {
                         | 95
                         | 96
                         | 97
-                        | 98;
+                        | 98
+                        | 99;
                     IsEmissive?: boolean;
                 };
                 header?: never;
@@ -32587,7 +33408,8 @@ export interface paths {
                         | 95
                         | 96
                         | 97
-                        | 98;
+                        | 98
+                        | 99;
                     bundleType?: 0 | 1 | 2 | 3 | 4;
                     lookType?: 0 | 1 | 2 | 3 | 4;
                     trustedCreatorCheck?: boolean;
@@ -33771,6 +34593,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Checks if the private servers are enabled in the specified universe. */
         get: operations['PrivateServers_PrivateServersEnabledInUniverse'];
         put?: never;
         post?: never;
@@ -33787,6 +34610,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Get private servers for the authenticated user */
         get: operations['PrivateServers_GetMyPrivateServers'];
         put?: never;
         post?: never;
@@ -34254,6 +35078,58 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/roles': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets roles by their IDs. You can request up to 100 roles. The response omits IDs that are not valid or do not exist. The response omits private roles unless the caller asks for them and can view private roles in the group of the role. The response does not include role descriptions or member counts. */
+        get: {
+            parameters: {
+                query: {
+                    /** @description A comma-separated list of role IDs. You must give at least 1 and at most 100 IDs. */
+                    ids: number[];
+                    /** @description Whether to include private roles. Private roles are returned only when the caller is authenticated and can view private roles in the group of the role. Otherwise private roles are absent. The default is false. */
+                    includePrivate: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Groups.Api.GroupRoleDetailResponse_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Groups.Api.GroupRoleDetailResponse_'];
+                    };
+                };
+                /**
+                 * @description 1: Ids could not be parsed from request.
+                 *     2: Too many ids in request.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -38030,7 +38906,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Success */
+                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -41329,16 +42205,20 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Lists the bundles of a given bundle type owned by a given user. */
         get: {
             parameters: {
                 query: {
+                    /** @description The cursor for the page to fetch, from the previous response. Leave empty for the first page. */
                     cursor: string;
+                    /** @description The maximum number of bundles to return. */
                     limit?: number;
                     /** @description ['Asc' = 1, 'Desc' = 2] */
                     sortOrder?: 1 | 2;
                 };
                 header?: never;
                 path: {
+                    /** @description The ID of the user whose bundles to list. */
                     userId: number;
                     /** @description ['BodyParts' = 1, 'AvatarAnimations' = 2, 'Shoes' = 3, 'DynamicHead' = 4] */
                     bundleType: 1 | 2 | 3 | 4;
@@ -45211,6 +46091,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Determines if a user by id is allowed to receive a private server invite from the authenticated user. */
         get: operations['PrivateServers_CanInviteUser'];
         put?: never;
         post?: never;
@@ -45227,6 +46108,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Get private servers for the authenticated user */
         get: operations['PrivateServersApi.PrivateServers_GetMyPrivateServers'];
         put?: never;
         post?: never;
@@ -45243,12 +46125,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Get necessary data to generate webpage for a private server */
         get: operations['PrivateServers_GetPrivateServer'];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
+        /** Updates private server */
         patch: operations['PrivateServers_UpdatePrivateServer'];
         trace?: never;
     };
@@ -45265,6 +46149,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
+        /** Update friend/clan access and allowed friends list for a private server */
         patch: operations['PrivateServers_UpdatePrivateServerPermissions'];
         trace?: never;
     };
@@ -45281,6 +46166,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
+        /** Updates subscription status of a private server */
         patch: operations['PrivateServers_UpdatePrivateServerSubscription'];
         trace?: never;
     };
@@ -46820,6 +47706,134 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v2/groups': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets groups by their IDs. You can request up to 100 groups. The response omits groups that do not exist. The response includes locked groups. The response does not include member counts. */
+        get: {
+            parameters: {
+                query: {
+                    /** @description A comma-separated list of group IDs. You must give at least 1 and at most 100 IDs. */
+                    groupIds: number[];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Web.Responses.Groups.GroupResponseV2_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Web.Responses.Groups.GroupResponseV2_'];
+                    };
+                };
+                /**
+                 * @description 2: Too many ids in request.
+                 *     3: Ids could not be parsed from request.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v2/groups/{entityId}/permissions/resolved': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group.
+         *     When you omit groupId, the entity type must be universes. The caller must be authenticated.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description The ID of the group. You can omit it only when the entity type is universes. */
+                    groupId: number;
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the entity. For groups, use the ID of the group. For universes, use the universe ID of an experience. When you set groupId, the group must own the experience. Otherwise the permissions are empty. For roles, use the ID of a role in the group. For categories, use the ID of a forum category of the group. Omit it to use the group. */
+                    entityId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.ResolvedPermissionsForEntityResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.ResolvedPermissionsForEntityResponse'];
+                    };
+                };
+                /**
+                 * @description 6: The entity type is not supported.
+                 *     7: The provided entity id is invalid.
+                 *     10: This group does not exist.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 9: You do not have permissions to perform this action. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 10: This group does not exist. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v2/groups/{groupId}/games': {
         parameters: {
             query?: never;
@@ -46958,7 +47972,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Success */
+                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -47003,7 +48017,7 @@ export interface paths {
                         'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
                     };
                 };
-                /** @description Server Error */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -47015,92 +48029,7 @@ export interface paths {
             };
         };
         put?: never;
-        /** Invite a user to a group */
-        post: {
-            parameters: {
-                query?: {
-                    isSecure?: boolean;
-                };
-                header?: never;
-                path: {
-                    groupId: number;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    'application/json-patch+json': components['schemas']['CreateGroupInvitationRequestModel'];
-                    'application/json': components['schemas']['CreateGroupInvitationRequestModel'];
-                    'text/json': components['schemas']['CreateGroupInvitationRequestModel'];
-                    'application/*+json': components['schemas']['CreateGroupInvitationRequestModel'];
-                };
-            };
-            responses: {
-                /** @description Success */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['GroupInvitation'];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
-                    };
-                };
-                /** @description Forbidden */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
-                    };
-                };
-                /** @description Too Many Requests */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
-                    };
-                };
-                /** @description Server Error */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
-                    };
-                };
-            };
-        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -47127,7 +48056,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Success */
+                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -47163,7 +48092,7 @@ export interface paths {
                         'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
                     };
                 };
-                /** @description Server Error */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -47189,7 +48118,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Success */
+                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -47225,7 +48154,7 @@ export interface paths {
                         'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
                     };
                 };
-                /** @description Server Error */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -47258,7 +48187,7 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description Success */
+                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -47303,7 +48232,7 @@ export interface paths {
                         'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
                     };
                 };
-                /** @description Server Error */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -47314,6 +48243,86 @@ export interface paths {
                 };
             };
         };
+        trace?: never;
+    };
+    '/v2/groups/{groupId}/permissions/resolved': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group.
+         *     When you omit groupId, the entity type must be universes. The caller must be authenticated.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description The type of the entity: groups, universes, roles, or categories. Omit it to use the group. */
+                    entityType: string;
+                    /** @description The ID of the entity. For groups, use the ID of the group. For universes, use the universe ID of an experience. When you set groupId, the group must own the experience. Otherwise the permissions are empty. For roles, use the ID of a role in the group. For categories, use the ID of a forum category of the group. Omit it to use the group. */
+                    entityId: string;
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. You can omit it only when the entity type is universes. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.ResolvedPermissionsForEntityResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.ResolvedPermissionsForEntityResponse'];
+                    };
+                };
+                /**
+                 * @description 6: The entity type is not supported.
+                 *     7: The provided entity id is invalid.
+                 *     10: This group does not exist.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 9: You do not have permissions to perform this action. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 10: This group does not exist. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     '/v2/groups/{groupId}/roles/{roleId}/invitations': {
@@ -47343,7 +48352,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Success */
+                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -47388,7 +48397,7 @@ export interface paths {
                         'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
                     };
                 };
-                /** @description Server Error */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -47396,6 +48405,177 @@ export interface paths {
                     content: {
                         'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
                     };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v2/groups/{groupId}/roles/{roleId}/permissions': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets the permissions of a role on a group, or on an experience or forum category of the group. When you omit entityType and entityId, the entity is the group.
+         *     The group owner can call it. Other callers must have permission to view role permissions, and their highest role must rank above the target role.
+         *     Callers who can view and edit role permissions can also view the permissions of their own highest role.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description The type of the entity: groups, universes, or categories. Omit it to use the group. */
+                    entityType: string;
+                    /** @description The ID of the entity. For groups, use the ID of the group. For universes, use the universe ID of an experience that the group owns. For categories, use the ID of a forum category of the group. Omit it to use the group. */
+                    entityId: string;
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of a role in the group. For a private role, the caller must be able to view private roles in the group. Otherwise the call returns an error. */
+                    roleId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.RolePermissionsForEntityResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.RolePermissionsForEntityResponse'];
+                    };
+                };
+                /**
+                 * @description 6: The entity type is not supported.
+                 *     7: The provided entity id is invalid.
+                 *     26: Invalid request.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 9: You do not have permissions to perform this action. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 10: This group does not exist.
+                 *     15: This role does not exist.
+                 */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v2/groups/{groupId}/roles/{roleId}/permissions/{entityType}/{entityId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets the permissions of a role on a group, or on an experience or forum category of the group. When you omit entityType and entityId, the entity is the group.
+         *     The group owner can call it. Other callers must have permission to view role permissions, and their highest role must rank above the target role.
+         *     Callers who can view and edit role permissions can also view the permissions of their own highest role.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of a role in the group. For a private role, the caller must be able to view private roles in the group. Otherwise the call returns an error. */
+                    roleId: number;
+                    /** @description The type of the entity: groups, universes, or categories. Omit it to use the group. */
+                    entityType: string;
+                    /** @description The ID of the entity. For groups, use the ID of the group. For universes, use the universe ID of an experience that the group owns. For categories, use the ID of a forum category of the group. Omit it to use the group. */
+                    entityId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.RolePermissionsForEntityResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.RolePermissionsForEntityResponse'];
+                    };
+                };
+                /**
+                 * @description 6: The entity type is not supported.
+                 *     7: The provided entity id is invalid.
+                 *     26: Invalid request.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 9: You do not have permissions to perform this action. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 10: This group does not exist.
+                 *     15: This role does not exist.
+                 */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -47415,6 +48595,82 @@ export interface paths {
             cookie?: never;
         };
         get: operations['TransactionHistory_GetGroupTransactions'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v2/groups/{groupId}/users/search': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Searches the members of a group by name. The caller must be authenticated. When the member list of the group is not public, the caller must be a member of the group. */
+        get: {
+            parameters: {
+                query: {
+                    /** @description The text to search for. The search compares it to the usernames and display names of the members. The value must not be empty. */
+                    query: string;
+                    /** @description The maximum number of results to return, from 1 to 100. The default is 25. */
+                    limit: number;
+                    /** @description The cursor of the page to get. Omit it to get the first page. */
+                    cursor: string;
+                    /** @description Whether to return the roles of each member. The default is false. When false, the list of roles is empty. */
+                    includeRoles?: boolean;
+                    /** @description Whether to return private roles in the roles of each member. When true, only the private roles that the caller can view are returned. It applies only when includeRoles is true. The default is false. */
+                    includePrivate?: boolean;
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.Models.Response.ApiSearchPageResponse_Roblox.Groups.Api.UserGroupRolesResponse_'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.Models.Response.ApiSearchPageResponse_Roblox.Groups.Api.UserGroupRolesResponse_'];
+                    };
+                };
+                /**
+                 * @description 1: The group is invalid or does not exist.
+                 *     37: The provided limit is outside the allowed bounds.
+                 *     38: The search query is required.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 35: You do not have permission to view this group's member list. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         put?: never;
         post?: never;
         delete?: never;
@@ -47443,7 +48699,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Success */
+                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -47479,7 +48735,7 @@ export interface paths {
                         'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
                     };
                 };
-                /** @description Server Error */
+                /** @description Internal Server Error */
                 500: {
                     headers: {
                         [name: string]: unknown;
@@ -47487,6 +48743,169 @@ export interface paths {
                     content: {
                         'application/json': components['schemas']['OrganizationsServiceApi.ErrorResponse'];
                     };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v2/groups/{groupId}/{entityType}/permissions/resolved': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets the roles of a group and the permissions that the caller has on each role. The caller must be authenticated.
+         *     The response includes the private roles that the caller can view. All roles are on one page, and the response has no page cursors.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The number of results per request. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description The order the results are sorted in. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The type of the entities. The only valid value is roles. */
+                    entityType: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.Models.Response.ResolvedPermissionsForEntityPageItemResponse_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.Models.Response.ResolvedPermissionsForEntityPageItemResponse_'];
+                    };
+                };
+                /**
+                 * @description 6: The entity type is not supported.
+                 *     8: The request is invalid.
+                 *     10: This group does not exist.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 9: You do not have permissions to perform this action. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 10: This group does not exist. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v2/groups/{groupId}/{entityType}/{entityId}/permissions/resolved': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group.
+         *     When you omit groupId, the entity type must be universes. The caller must be authenticated.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. You can omit it only when the entity type is universes. */
+                    groupId: number;
+                    /** @description The type of the entity: groups, universes, roles, or categories. Omit it to use the group. */
+                    entityType: string;
+                    /** @description The ID of the entity. For groups, use the ID of the group. For universes, use the universe ID of an experience. When you set groupId, the group must own the experience. Otherwise the permissions are empty. For roles, use the ID of a role in the group. For categories, use the ID of a forum category of the group. Omit it to use the group. */
+                    entityId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.ResolvedPermissionsForEntityResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.ResolvedPermissionsForEntityResponse'];
+                    };
+                };
+                /**
+                 * @description 6: The entity type is not supported.
+                 *     7: The provided entity id is invalid.
+                 *     10: This group does not exist.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 9: You do not have permissions to perform this action. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 10: This group does not exist. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -50894,6 +52313,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Gets a page of entries from the authenticated user's notification stream */
         post: {
             parameters: {
                 query?: never;
@@ -50901,6 +52321,7 @@ export interface paths {
                 path?: never;
                 cookie?: never;
             };
+            /** @description The page cursor and maximum number of rows, or the ID of a single notification to fetch. */
             requestBody: {
                 content: {
                     'application/json': components['schemas']['Roblox.AppPagePlatform.Notifications.V1Beta1.StreamPageRequest'];
@@ -52091,6 +53512,65 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v2/users/{userId}/friends/find': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a paginated list of all friends for the specified user. */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Specifies how to sort the returned friends. */
+                    userSort?: 0 | 1 | 2;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description The number of results per request. */
+                    limit?: number;
+                    /** @description ['FindFriends' = 0, 'FindTrustedFriends' = 1] */
+                    findFriendsType?: 0 | 1;
+                };
+                header?: never;
+                path: {
+                    /** @description The user Id to get the friends for. */
+                    userId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Paging.CursoredPagedResult_Roblox.Friends.Api.Models.Response.FriendResponse_'];
+                        'text/json': components['schemas']['Roblox.Paging.CursoredPagedResult_Roblox.Friends.Api.Models.Response.FriendResponse_'];
+                    };
+                };
+                /**
+                 * @description 1: The target user is invalid or does not exist.
+                 *     6: Invalid parameters.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v2/users/{userId}/games': {
         parameters: {
             query?: never;
@@ -52581,6 +54061,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v2/{entityType}/{entityId}/permissions/resolved': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group.
+         *     When you omit groupId, the entity type must be universes. The caller must be authenticated.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description The ID of the group. You can omit it only when the entity type is universes. */
+                    groupId: number;
+                };
+                header?: never;
+                path: {
+                    /** @description The type of the entity: groups, universes, roles, or categories. Omit it to use the group. */
+                    entityType: string;
+                    /** @description The ID of the entity. For groups, use the ID of the group. For universes, use the universe ID of an experience. When you set groupId, the group must own the experience. Otherwise the permissions are empty. For roles, use the ID of a role in the group. For categories, use the ID of a forum category of the group. Omit it to use the group. */
+                    entityId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.ResolvedPermissionsForEntityResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.ResolvedPermissionsForEntityResponse'];
+                    };
+                };
+                /**
+                 * @description 6: The entity type is not supported.
+                 *     7: The provided entity id is invalid.
+                 *     10: This group does not exist.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 9: You do not have permissions to perform this action. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 10: This group does not exist. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v3/assets/batch': {
         parameters: {
             query?: never;
@@ -52959,6 +54519,182 @@ export interface paths {
                     content?: never;
                 };
                 /** @description 1: The specified userOutfitId is invalid. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v3/users/{userId}/badges': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets a list of badges a user has been awarded.
+         * @description Respects inventory privacy settings when evaluating which awarded badges are visible.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The number of results per request. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description The order the results are sorted in. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The user Id. */
+                    userId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Badges.Api.GetBadgesByUserResponse_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Badges.Api.GetBadgesByUserResponse_'];
+                    };
+                };
+                /** @description 4: User is invalid or does not exist. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v3/users/{userId}/badges/awarded-dates': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets timestamps for when badges were awarded to a user.
+         * @description Batch form of awarded-date lookup with a maximum number of badge ids per request.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description The CSV of badge Ids. */
+                    badgeIds: number[];
+                };
+                header?: never;
+                path: {
+                    /** @description The user Id. */
+                    userId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Badges.Api.BadgeAwardResponse_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Badges.Api.BadgeAwardResponse_'];
+                    };
+                };
+                /** @description 5: Too many badge Ids. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 4: User is invalid or does not exist. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v3/users/{userId}/badges/{badgeId}/awarded-date': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets timestamp for when a single badge was awarded to a user.
+         * @description Returns 204 when the user has not been awarded the badge or the badge is filtered from view.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description User id. */
+                    userId: number;
+                    /** @description Badge id. */
+                    badgeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Badges.Api.BadgeAwardResponse'];
+                        'text/json': components['schemas']['Roblox.Badges.Api.BadgeAwardResponse'];
+                    };
+                };
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 4: User is invalid or does not exist. */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -55787,9 +57523,13 @@ export interface components {
              */
             source: 'IMAGE_ONLY' | 'PREVIEW_VIDEO';
         };
+        /** @description Response model for private server can-invite user. */
         CanInviteUserResponse: {
+            /** @description Sufficient permissions to invite user */
             canInvite?: boolean;
+            /** @description Does owner privacy restrict joins */
             doesOwnerPrivacyRestrictJoins?: boolean;
+            /** @description Invite response type */
             inviteResponseType?: components['schemas']['PrivateServerInviteResponseType'];
         };
         CanUseApiKeysRequest: {
@@ -56483,16 +58223,6 @@ export interface components {
             /** @description Optional tagline. Length and content are validated server-side. */
             tagline?: string | null;
         };
-        /** @description Request for inviting a user to a group. */
-        CreateGroupInvitationRequestModel: {
-            /**
-             * Format: int64
-             * @description The user to invite.
-             */
-            recipientUserId: number;
-            /** @description Group role ids to grant when the invitation is accepted. */
-            roleIds?: number[] | null;
-        };
         /** @description Request to create a new MatchmakingPlayerAttributeDefinition. */
         CreateMatchmakingPlayerAttributeDefinitionRequest: {
             /**
@@ -56606,11 +58336,21 @@ export interface components {
              */
             versionNumber?: number;
         };
+        /** @description An create request for a private server */
         CreatePrivateServerRequest: {
+            /** @description The name new private server will be */
             name?: string | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description the expected price of the private server
+             */
             expectedPrice?: number;
+            /** @description Optional bool to confirm intention to purchase multiple private servers in quick succession. */
             isPurchaseConfirmed?: boolean | null;
+            /**
+             * @description Optional client-generated idempotency key (UUID v4).
+             *     When present, used as the VPv2 purchase token directly (skipping RequestPurchaseToken).
+             */
             idempotencyKey?: string | null;
         };
         /** @description Request model for creating a save */
@@ -56633,11 +58373,18 @@ export interface components {
             /** @description The homepage thumbnail identifiers to include in the configuration. Up to five are supported. */
             homepageThumbnailIds: string[];
         };
+        /** @description HTTP body for creating a creator-managed universe regex row. */
         CreateUniverseRegexHttpRequest: {
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Universe to which the regex belongs.
+             */
             universeId?: number;
+            /** @description Regex pattern; required and non-empty. */
             pattern?: string | null;
+            /** @description Replacement / group output. Optional, defaults to empty. */
             output?: string | null;
+            /** @description Operation applied when the pattern matches. Required (cannot be Invalid). */
             regexOperation?: components['schemas']['RegexOperation'];
         };
         /** @description The context of creation that is not part of the asset content, such as metadata and creator information. Required for [Create Asset](#Assets_CreateAsset). */
@@ -58266,6 +60013,11 @@ export interface components {
          * @enum {string}
          */
         EventVisibility: 'private' | 'public' | 'moderated';
+        /**
+         * @description How a play session ended. Sent and returned as Crashed, Ended, or Active.
+         * @enum {string}
+         */
+        ExitReason: 'Crashed' | 'Ended' | 'Active';
         /** @description Application-layer error emitted on a failed experiment operation. */
         ExperimentApiError: {
             /**
@@ -58712,7 +60464,9 @@ export interface components {
             /** @description The cursor to use for the next page of results. */
             nextCursor?: string | null;
         };
+        /** @description HTTP response for the find/list universe regex endpoint. */
         FindUniverseRegexesHttpResponse: {
+            /** @description The matching universe regex rows, ordered by (Order, Id). */
             universeRegexes?: components['schemas']['UniverseRegexHttpResponse'][] | null;
         };
         /** @description Response model for the forecast restart endpoint. */
@@ -58776,6 +60530,21 @@ export interface components {
             monthStartUtc?: string;
             /** @description Gets or sets per-resource free-tier usage snapshots. */
             usages?: components['schemas']['FreeTierUsageItem'][] | null;
+        };
+        /** @description Largest step reached for one funnel during a play session. */
+        FunnelProgress: {
+            /** @description Funnel name. */
+            funnelName?: string;
+            /**
+             * Format: int32
+             * @description Largest step observed for UniverseSessionMetadataService.PlaySessions.FunnelProgress.FunnelName.
+             */
+            step?: number;
+            /**
+             * @description Name of UniverseSessionMetadataService.PlaySessions.FunnelProgress.Step. Null when the indexed entry has no step name, including
+             *     sessions written before step names were stored.
+             */
+            stepName?: string | null;
         };
         /** @description v3 game event response. All fields except VirtualEventsApi.Models.V3.Response.GameEventResponse.Id are gated by the `?fields=` mask. */
         GameEventResponse: {
@@ -58910,10 +60679,16 @@ export interface components {
          * @enum {string}
          */
         'GamePasses.PricingFeature': 'Invalid' | 'PriceOptimization' | 'UserFixedPrice' | 'RegionalPricing';
+        /** @description Response model for a private server game. */
         GameResponse: {
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Game id
+             */
             id?: number;
+            /** @description Game name */
             name?: string | null;
+            /** @description Place response model */
             rootPlace?: components['schemas']['PlaceResponse'] | null;
         };
         /** @description Response model for listing a Game Server */
@@ -59028,24 +60803,50 @@ export interface components {
             displayName?: string | null;
             playerToken?: string | null;
         };
+        /** @description Game server list response model. */
         GameServerResponse: {
-            /** Format: uuid */
+            /**
+             * Format: uuid
+             * @description The game server ID.
+             */
             id?: string | null;
-            /** Format: int32 */
+            /**
+             * Format: int32
+             * @description The max number of players allowed to enter the server at the same time.
+             */
             maxPlayers?: number;
-            /** Format: int32 */
+            /**
+             * Format: int32
+             * @description The number of players actively in the server.
+             */
             playing?: number;
+            /** @description The thumbnail tokens for all the players in the server. */
             playerTokens?: string[] | null;
+            /** @description The players in the server. */
             players?: components['schemas']['PrivateServerPlayerResponse'][] | null;
-            /** Format: double */
+            /**
+             * Format: double
+             * @description The current frames per second the server is running at.
+             */
             fps?: number;
-            /** Format: int32 */
+            /**
+             * Format: int32
+             * @description The game server ping time (measured in milliseconds).
+             */
             ping?: number;
+            /** @description The name of the private server. */
             name?: string | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The private server ID.
+             */
             vipServerId?: number | null;
-            /** Format: uuid */
+            /**
+             * Format: uuid
+             * @description The private server access code.
+             */
             accessCode?: string | null;
+            /** @description The private server owner. */
             owner?: components['schemas']['VerifiedBadgeUserResponse'] | null;
         };
         GameServerResponsePageResponse: {
@@ -59253,10 +61054,12 @@ export interface components {
             hasMore?: boolean;
             placeVersions?: components['schemas']['PlaceVersion'][] | null;
         };
+        /** @description Response model for getting a list of private servers for a place. */
         GetPrivateServerListResponse: {
             data?: components['schemas']['GameServerResponse'][] | null;
             previousPageCursor?: string | null;
             nextPageCursor?: string | null;
+            /** @description Indicates whether joining games from this response is restricted. */
             gameJoinRestricted?: boolean;
         };
         /** @description Response model for getting saves */
@@ -59281,6 +61084,14 @@ export interface components {
         GetServiceEfficiencyPaymentMethodResponse: {
             /** @description Gets or sets the payment profile set for Service Efficiency use for the provided creator. */
             paymentProfile?: components['schemas']['PaymentProfile'] | null;
+        };
+        /**
+         * @description The places of a universe that had play sessions in the last 30 days. At most 1000 places,
+         *     most played first.
+         */
+        GetSessionPlacesWithVersionsResponse: {
+            /** @description The places, most played first. */
+            places?: components['schemas']['UniverseSessionMetadataService.Place'][];
         };
         /** @description Response for getting the start place override for a universe. */
         GetStartPlaceOverrideResponse: {
@@ -61127,8 +62938,10 @@ export interface components {
             /**
              * @description The resource path of the creator store product.
              *
-             *     Format: `creator-store-products/{creator_store_product_id}`
-             * @example creator-store-products/123
+             *     Format: `creator-store-products/{creator_store_product_id}`, where
+             *     `creator_store_product_id` is the numeric asset ID of the Creator Store
+             *     asset. For example, `creator-store-products/1234567890`.
+             * @example creator-store-products/1234567890
              */
             path?: string | null;
             /**
@@ -61847,34 +63660,90 @@ export interface components {
          * @enum {string}
          */
         MusicChartType: 'None' | 'Current' | 'Week' | 'Month' | 'Year';
+        /** @description Data model for private server */
         MyPrivateServersData: {
+            /** @description Active */
             active?: boolean;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The universe id of the private server.
+             */
             universeId?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The place id of the private server.
+             */
             placeId?: number | null;
+            /** @description The name of the private server. */
             name?: string | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The id of the owner of the private server
+             */
             ownerId?: number;
+            /** @description The name of the owner of the private server */
             ownerName?: string | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The price of the private server product in robux
+             */
             priceInRobux?: number | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Private Server Id.
+             */
             privateServerId?: number;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description Expiration date
+             */
             expirationDate?: string;
+            /** @description Boolean. If true, the date is the renewal date, otherwise it’s the expiration date. */
             willRenew?: boolean;
+            /** @description universe name */
             universeName?: string | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The ID of the purchase schedule for this private server subscription.
+             *     Null when the private server does not have a purchase schedule.
+             */
             purchaseScheduleId?: number | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The total discount amount in Robux applied to the price (e.g. from a Roblox subscription).
+             *     Null when no discount is present; 0 when a discount source exists but the amount is zero.
+             */
             totalDiscountAmountInRobux?: number | null;
+            /**
+             * @description Metadata associated with the private server subscription purchase (e.g. whether the server was purchased with a roblox subscription).
+             *     Null when the metadata entity does not exist.
+             */
             metadata?: components['schemas']['PrivateServerSubscriptionMetadata'] | null;
         };
+        /** @description Response model for getting private servers */
         MyPrivateServersResponse: {
+            /** @description The cursor to use for the next page of data. */
             nextPageCursor?: string | null;
+            /** @description The cursor to use for the previous page of data. */
             previousPageCursor?: string | null;
+            /** @description The data of the response. */
             data?: components['schemas']['MyPrivateServersData'][] | null;
+        };
+        /**
+         * @description An inclusive numeric range. Omit either bound to leave that side open. Neither bound may be
+         *     negative, and `min` cannot be greater than `max`.
+         */
+        NumericRangeFilter: {
+            /**
+             * Format: double
+             * @description Lowest accepted value, inclusive. Omit to leave this side open.
+             */
+            min?: number | null;
+            /**
+             * Format: double
+             * @description Highest accepted value, inclusive. Omit to leave this side open.
+             */
+            max?: number | null;
         };
         /** @description The data store object with its name and created time. */
         'OCV1.DataStores.DataStore': {
@@ -62046,6 +63915,12 @@ export interface components {
             /** @description A list of messages that carry the error details.  There is a common set of message types for APIs to use. */
             details?: unknown[] | null;
         };
+        /**
+         * @description Operating system a session was played on. Sent and returned as Unknown, Android, iOS, Windows,
+         *     OSX, Xbox, or PlayStation.
+         * @enum {string}
+         */
+        OperatingSystem: 'Unknown' | 'Android' | 'iOS' | 'Windows' | 'OSX' | 'Xbox' | 'PlayStation';
         /**
          * @description This resource represents a long-running operation that is the result of a
          *     network API call.
@@ -62482,7 +64357,7 @@ export interface components {
              *
              *     Format: `universes/{universe_id}/places/{place_id}`
              */
-            path?: string;
+            readonly path?: string;
             /**
              * Format: date-time
              * @description The timestamp at which the place was created.
@@ -62599,9 +64474,14 @@ export interface components {
              */
             placeContentPreference: components['schemas']['PlaceContentPreference'];
         };
+        /** @description Response model for a private server place */
         PlaceResponse: {
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Place id
+             */
             id?: number;
+            /** @description Place name */
             name?: string | null;
         };
         /** @description Per-place restart status. */
@@ -62834,6 +64714,244 @@ export interface components {
              */
             targeting?: components['schemas']['Targeting'];
         };
+        /**
+         * @description Kind of device a session was played on. Sent and returned as one of Phone, Tablet, Computer,
+         *     Console, VR, TV, or Web.
+         * @enum {string}
+         */
+        Platform: 'Phone' | 'Tablet' | 'Computer' | 'Console' | 'VR' | 'TV' | 'Web';
+        /** @description A single play session. The response does not include the player. */
+        PlaySession: {
+            /** @description Unique id of the play session. */
+            playSessionId?: string;
+            /** @description Identifier of the first session in the same chain of sessions. Omitted when it was not recorded. */
+            firstPlaySessionId?: string | null;
+            /** @description Universe the session belongs to. */
+            universeId?: string;
+            /** @description Place the session was played in. `-1` is a place created while the experience is running. */
+            placeId?: string;
+            /**
+             * @description Name of the place the session was played in. Null when no name is available, and
+             *     `InGameCreated` for a place created while the experience is running.
+             */
+            placeName?: string | null;
+            /**
+             * Format: int64
+             * @description Version of the place the session was played in.
+             */
+            placeVersion?: number | null;
+            /** @description Identifier of the game server job the session was connected to. */
+            jobId?: string;
+            /**
+             * @description Platform of the client device. Null when the session has no platform, or one other than
+             *     Phone, Tablet, Computer, Console, VR, TV, or Web.
+             */
+            platform?: components['schemas']['Platform'] | null;
+            /**
+             * @description Operating system of the client device. Null when the session has no operating system, or
+             *     one other than Unknown, Android, iOS, Windows, OSX, Xbox, or PlayStation.
+             */
+            os?: components['schemas']['OperatingSystem'] | null;
+            /** @description Roblox client version the session ran on. */
+            clientRobloxVersion?: string | null;
+            /**
+             * @description How the session ended: Crashed, Ended, or Active. Null when the session has no exit reason,
+             *     or one outside those values.
+             */
+            exitReason?: components['schemas']['ExitReason'] | null;
+            /** @description Whether the session was still running when it was last recorded. */
+            isActiveSession?: boolean | null;
+            /**
+             * Format: date-time
+             * @description When the session started.
+             */
+            startedTime?: string;
+            /**
+             * Format: date-time
+             * @description When the session stopped. Unset while the session is active.
+             */
+            stoppedTime?: string | null;
+            /**
+             * Format: int64
+             * @description How long the session lasted, in milliseconds. For a session that is still running, this is
+             *     how long it has been running when the query is answered.
+             */
+            durationMilliseconds?: number | null;
+            /**
+             * Format: float
+             * @description Lowest frame rate observed during the session.
+             */
+            minFps?: number | null;
+            /**
+             * Format: date-time
+             * @description When UniverseSessionMetadataService.PlaySessions.PlaySession.MinFps was observed.
+             */
+            minFpsTime?: string | null;
+            /**
+             * Format: int64
+             * @description Peak client memory usage observed during the session, in megabytes.
+             */
+            clientUsedMemoryMegabytes?: number | null;
+            /**
+             * Format: float
+             * @description Peak client memory usage as a percentage of UniverseSessionMetadataService.PlaySessions.PlaySession.ClientDeviceRamMegabytes.
+             */
+            clientUsedMemoryPercentage?: number | null;
+            /**
+             * Format: date-time
+             * @description When UniverseSessionMetadataService.PlaySessions.PlaySession.ClientUsedMemoryMegabytes was observed.
+             */
+            clientUsedMemoryTime?: string | null;
+            /**
+             * Format: int64
+             * @description Total RAM of the client device, in megabytes.
+             */
+            clientDeviceRamMegabytes?: number | null;
+            /** @description Custom event names attached to the session. */
+            customEventNames?: string[] | null;
+            /**
+             * @description Largest step reached for each funnel on the session. UniverseSessionMetadataService.PlaySessions.FunnelProgress.FunnelName
+             *     and UniverseSessionMetadataService.PlaySessions.FunnelProgress.Step are always set. UniverseSessionMetadataService.PlaySessions.FunnelProgress.StepName
+             *     is null when that step was stored without a name.
+             */
+            funnelProgresses?: components['schemas']['FunnelProgress'][] | null;
+            /**
+             * @description Identifiers of player support requests filed during the session, in the form a creator uses
+             *     to open the request. A request that cannot be shown for this universe is omitted. The
+             *     contents of the request are not returned.
+             */
+            playerSupportRequestIds?: string[] | null;
+            /**
+             * @description Whether the session has a session log. The log itself is not returned. False when the
+             *     session has no log.
+             */
+            hasSessionLog?: boolean;
+            /**
+             * @description Whether the session has a MicroProfiler capture. The capture itself is not returned.
+             *     False when the session has none.
+             */
+            hasMicroProfiler?: boolean;
+            /**
+             * @description Whether the session has a Scene Analysis capture. The capture itself is not returned.
+             *     False when the session has none.
+             */
+            hasSceneAnalysis?: boolean;
+        };
+        /**
+         * @description Filters applied when listing the play sessions of a universe. The universe comes from the
+         *     route, not from this body. Every filter is optional. A filter that lists several values matches
+         *     a session that has any one of them, and all filters are combined with AND.
+         *
+         *     There is no paging. A query returns at most 500 of the most recently started matching sessions.
+         *     `totalCount` is how many matched, exact up to 10,000, where 10,000 means at least 10,000.
+         *     Narrow the time window to see older ones.
+         */
+        PlaySessionQueryRequest: {
+            /**
+             * Format: date-time
+             * @description Inclusive lower bound on session start time. When omitted, defaults to 31 days before
+             *     UniverseSessionMetadataService.PlaySessions.PlaySessionQueryRequest.EndTime, but not earlier than 31 days before now. An explicit value cannot
+             *     be in the future or older than 31 days, and the window it forms with UniverseSessionMetadataService.PlaySessions.PlaySessionQueryRequest.EndTime
+             *     cannot be longer than 31 days.
+             */
+            startTime?: string | null;
+            /**
+             * Format: date-time
+             * @description Inclusive upper bound on session start time. Defaults to now.
+             */
+            endTime?: string | null;
+            /**
+             * @description Sessions to include, by id. Each value must be a hyphenated GUID, such as
+             *     `aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee`. At most 100 values.
+             */
+            playSessionIds?: string[] | null;
+            /**
+             * @description Places to include. Each value must be a positive number, or `-1` for a place created
+             *     while the experience is running. At most 100 values.
+             */
+            placeIds?: number[] | null;
+            /**
+             * @description Place versions to include. Each value must be zero or a positive number. Version
+             *     `0` is the version recorded for a place created while the experience is running.
+             *     At most 100 values.
+             */
+            placeVersions?: number[] | null;
+            /**
+             * @description Game server jobs to include. A session matches when its `JobId` is any of these.
+             *     Values cannot be blank. At most 100 values.
+             */
+            jobIds?: string[] | null;
+            /** @description Client platforms to include. At most 100 values. */
+            platforms?: components['schemas']['Platform'][] | null;
+            /** @description Client operating systems to include. At most 100 values. */
+            operatingSystems?: components['schemas']['OperatingSystem'][] | null;
+            /** @description Exit reasons to include. At most 100 values. */
+            exitReasons?: components['schemas']['ExitReason'][] | null;
+            /**
+             * @description Custom event names to include. A session matches when it carries any of these, not all of
+             *     them. Values cannot be blank. At most 100 values.
+             */
+            customEventNames?: string[] | null;
+            /**
+             * @description Funnel name to include. A session matches when it includes this funnel. Cannot be blank.
+             *     At most one name.
+             */
+            funnelName?: string | null;
+            /**
+             * Format: int32
+             * @description Exact largest step UniverseSessionMetadataService.PlaySessions.PlaySessionQueryRequest.FunnelName must have reached. Requires
+             *     UniverseSessionMetadataService.PlaySessions.PlaySessionQueryRequest.FunnelName. When omitted, the query matches the funnel name only.
+             *     When set, it also requires a nested funnel progress entry with this name and step.
+             */
+            largestStep?: number | null;
+            /**
+             * @description When true, only sessions that have at least one player support request. When false, only
+             *     sessions that have none. Omit to include both.
+             */
+            hasPlayerSupportRequest?: boolean | null;
+            /**
+             * @description When true, only sessions that have a session log. When false, only sessions that do not.
+             *     A session with no recorded value is treated as having no log. Omit to include both.
+             */
+            hasSessionLog?: boolean | null;
+            /**
+             * @description When true, only sessions that have a MicroProfiler capture. When false, only sessions that
+             *     do not. A session with no recorded value is treated as having none. Omit to include both.
+             */
+            hasMicroProfiler?: boolean | null;
+            /**
+             * @description When true, only sessions that have a Scene Analysis capture. When false, only sessions that
+             *     do not. A session with no recorded value is treated as having none. Omit to include both.
+             */
+            hasSceneAnalysis?: boolean | null;
+            /** @description Range the session's lowest observed frame rate must fall in. */
+            minFps?: components['schemas']['NumericRangeFilter'] | null;
+            /** @description Range the session's peak client memory usage, in megabytes, must fall in. */
+            clientUsedMemoryMegabytes?: components['schemas']['NumericRangeFilter'] | null;
+            /** @description Range the client device's total RAM, in megabytes, must fall in. */
+            clientDeviceRamMegabytes?: components['schemas']['NumericRangeFilter'] | null;
+            /**
+             * @description Range the session's duration, in milliseconds, must fall in. Active sessions are matched on
+             *     how long they have been running so far, so they can satisfy this filter too.
+             */
+            durationMilliseconds?: components['schemas']['NumericRangeFilter'] | null;
+        };
+        /**
+         * @description The play sessions matching a query, most recently started first, and how many sessions matched.
+         *     At most 500 sessions are returned. UniverseSessionMetadataService.PlaySessions.PlaySessionQueryResponse.TotalCount stops at 10,000, so a total of
+         *     10,000 means there are at least 10,000 matches. A full list of 500 is the sign that older
+         *     sessions may exist inside a narrower time window.
+         */
+        PlaySessionQueryResponse: {
+            /** @description The matching play sessions, ordered by start time descending. At most 500. */
+            playSessions?: components['schemas']['PlaySession'][];
+            /**
+             * Format: int64
+             * @description How many sessions match the filters. Exact up to 10,000. A value of 10,000 means there are
+             *     10,000 or more matches.
+             */
+            totalCount?: number;
+        };
         /** @description The player categorical signal configuration. */
         PlayerCategoricalSignalConfiguration: {
             playerAttribute?: components['schemas']['MatchmakingAttributeReference'];
@@ -62953,34 +65071,55 @@ export interface components {
             | 'UnableToAddAnyUser'
             | 'UnableToAddNonFriends'
             | 'UnableToAddSpecificUser';
+        /** @description Response model for private server permissions. */
         PrivateServerPermissionsResponse: {
             clanAllowed?: boolean;
             /** Format: int64 */
             enemyClanId?: number | null;
             friendsAllowed?: boolean;
+            /**
+             * @description Minimal user representation to return in this service.
+             *     Using a simple shape to avoid pulling large dependencies.
+             */
             users?: components['schemas']['SkinnyUserResponse'][] | null;
         };
+        /** @description A response model representing a game server player. */
         PrivateServerPlayerResponse: {
             /** Format: int64 */
             id?: number;
             name?: string | null;
             displayName?: string | null;
+            /** @description The thumbnail token for the player. */
             playerToken?: string | null;
         };
+        /** @description Response model for a private server. */
         PrivateServerResponse: {
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Server Id
+             */
             id?: number;
+            /** @description Server name */
             name?: string | null;
+            /** @description Game response model */
             game?: components['schemas']['GameResponse'] | null;
+            /** @description Server join code */
             joinCode?: string | null;
+            /** @description Server status */
             active?: boolean;
+            /** @description Server subscription */
             subscription?: components['schemas']['PrivateServerSubscriptionResponse'] | null;
+            /** @description Server permissions */
             permissions?: components['schemas']['PrivateServerPermissionsResponse'] | null;
+            /** @description Private server link */
             link?: string | null;
         };
+        /** @description Model for private server subscription metadata. */
         PrivateServerSubscriptionMetadata: {
+            /** @description List of tags associated with the private server subscription on purchase. */
             privateServerSubscriptionTags?: components['schemas']['PrivateServerSubscriptionTag'][] | null;
         };
+        /** @description Response model for private server subscription. */
         PrivateServerSubscriptionResponse: {
             active?: boolean;
             expired?: boolean;
@@ -62992,38 +65131,76 @@ export interface components {
             hasInsufficientFunds?: boolean;
             hasRecurringProfile?: boolean;
             hasPriceChanged?: boolean;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The ID of the purchase schedule for this private server subscription.
+             *     Null when the private server does not have a purchase schedule.
+             */
             purchaseScheduleId?: number | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The total discount amount in Robux applied to the price (e.g. from a Roblox subscription).
+             *     Null when no discount is present; 0 when a discount source exists but the amount is zero.
+             */
             totalDiscountAmountInRobux?: number | null;
+            /**
+             * @description Metadata associated with the private server subscription purchase (e.g. whether the server was purchased with a roblox subscription).
+             *     Null when the metadata entity does not exist.
+             */
             metadata?: components['schemas']['PrivateServerSubscriptionMetadata'] | null;
         };
-        /** @enum {string} */
+        /**
+         * @description Tags assigned to a private server subscription.
+         * @enum {string}
+         */
         PrivateServerSubscriptionTag: 'Invalid' | 'RobloxSubscription' | 'RobloxSubscriptionActiveBenefit';
+        /** @description Request model for updating permissions for a private server. */
         PrivateServerUpdatePermissionsRequest: {
+            /** @description Clan access (not used in this service, accepted for compatibility) */
             clanAllowed?: boolean | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Enemy clan id (not used in this service, accepted for compatibility)
+             */
             enemyClanId?: number | null;
+            /** @description Friend access */
             friendsAllowed?: boolean | null;
+            /** @description Users to add */
             usersToAdd?: number[] | null;
+            /** @description Users to remove */
             usersToRemove?: number[] | null;
         };
+        /** @description Request model to update a private server. */
         PrivateServerUpdateRequest: {
+            /** @description Server name */
             name?: string | null;
+            /** @description Server join code */
             newJoinCode?: boolean | null;
+            /** @description Server status */
             active?: boolean | null;
         };
+        /** @description Request model to update subscriptions for a private server. */
         PrivateServerUpdateSubscriptionRequest: {
+            /** @description Active */
             active?: boolean | null;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Price
+             */
             price?: number | null;
         };
         /** @enum {string} */
         'PrivateServersApi.SortOrder': 'Asc' | 'Desc';
+        /** @description Response model for getting whether a universe has private servers enabled. */
         PrivateServersEnabledInUniverseResponse: {
+            /** @description Whether private servers are enabled in the universe. */
             privateServersEnabled?: boolean;
         };
-        /** @enum {string} */
+        /**
+         * @description The type for a Private Servers tab.
+         *     Can be either MyPrivateServers or OtherPrivateServers.
+         * @enum {string}
+         */
         PrivateServersTab: 'MyPrivateServers' | 'OtherPrivateServers';
         ProblemDetails:
             | ({
@@ -63213,7 +65390,7 @@ export interface components {
             vipServerId?: number | null;
             /** Format: uuid */
             accessCode?: string | null;
-            owner?: components['schemas']['VerifiedBadgeUserResponse'] | null;
+            owner?: components['schemas']['PublicServerBrowserService.VerifiedBadgeUserResponse'] | null;
         };
         /**
          * Format: int32
@@ -63225,6 +65402,13 @@ export interface components {
          * @enum {integer}
          */
         'PublicServerBrowserService.SortOrder': 1 | 2;
+        'PublicServerBrowserService.VerifiedBadgeUserResponse': {
+            /** Format: int64 */
+            id?: number;
+            name?: string | null;
+            displayName?: string | null;
+            hasVerifiedBadge?: boolean;
+        };
         PublicUniverseEligibility: {
             /** @description Structured reasons with remediation, one per entry in reasons. */
             details?: components['schemas']['Reason'][];
@@ -63394,17 +65578,28 @@ export interface components {
             /** @description The related resource, for example `billing-accounts/123`. */
             resource?: string;
         };
-        /** @enum {string} */
+        /**
+         * @description RegexOperation defines the operation type for a regex pattern, such as whether to ignore matching logs or to group them under a specific output.
+         * @enum {string}
+         */
         RegexOperation: 'Invalid' | 'Ignore' | 'Group';
-        /** @enum {string} */
+        /**
+         * @description RegexStatus defines the status of a universe regex, such as whether it is auto-generated, creator-created, or invalid.
+         *     created ignored are the rules that have been auto-generated but later ignored by creator.
+         * @enum {string}
+         */
         RegexStatus: 'Invalid' | 'CreatorCreated' | 'AutoGenerated' | 'CreatorIgnored';
         RejectTransferRequest: {
             resource: components['schemas']['Resource'];
         };
         /** @description Response to remove scoring configuration for a place. */
         RemovePlaceMatchmakingScoringConfigurationResponse: Record<string, never>;
+        /** @description HTTP body for reordering an existing universe regex row. */
         ReorderUniverseRegexHttpRequest: {
-            /** Format: int32 */
+            /**
+             * Format: int32
+             * @description 1-based target position within the (universe, status) bucket.
+             */
             order?: number;
         };
         ReportNotificationRequest: {
@@ -70625,6 +72820,13 @@ export interface components {
             /** @description Localized body text for the upsell. */
             bodyText?: string;
         };
+        /** @description The lock status of a group and the freeze status of each feature. */
+        'Roblox.Groups.Api.GetGroupFeaturesResponse': {
+            /** @description Whether the group is locked. */
+            isLocked?: boolean;
+            /** @description The freeze status of each feature of the group. The list has one item for each feature. */
+            features?: components['schemas']['Roblox.Groups.Api.GroupFeatureResponse'][];
+        };
         /** @description The social links of a group. */
         'Roblox.Groups.Api.GetSocialLinkResponse': {
             /** @description The social links of the group. */
@@ -70638,14 +72840,25 @@ export interface components {
              */
             socialLinksVerificationStatus?: '0' | '1' | '2' | '3';
         };
-        /** @description ApiPageResponse for group audit log */
+        /** @description The roles of a group. */
+        'Roblox.Groups.Api.GroupAllRolesResponse': {
+            /**
+             * Format: int64
+             * @description The ID of the group.
+             */
+            groupId?: number;
+            /** @description The roles of the group. */
+            roles?: components['schemas']['Roblox.Groups.Api.GroupRoleResponse'][];
+        };
+        /** @description A page of the audit log of a group. */
         'Roblox.Groups.Api.GroupAuditLogPageResponse_Roblox.Groups.Api.Models.Response.GroupAuditLogResponseItem_': {
             previousPageCursor?: string;
             nextPageCursor?: string;
             data?: components['schemas']['Roblox.Groups.Api.Models.Response.GroupAuditLogResponseItem'][];
         };
+        /** @description The result of a change to the description of a group. */
         'Roblox.Groups.Api.GroupDescriptionResponse': {
-            /** @description The new description returned */
+            /** @description The new description of the group, after text filtering. */
             newDescription?: string;
         };
         /** @description A detailed group response model */
@@ -70683,6 +72896,28 @@ export interface components {
             hasSocialModules?: boolean;
             communityTier?: components['schemas']['Roblox.Groups.Client.CommunityTierInfoResponse'];
         };
+        /** @description The freeze status of a feature of a group. */
+        'Roblox.Groups.Api.GroupFeatureResponse': {
+            /**
+             * @description The feature. ['Payouts' = 0, 'ContentUpload' = 1, 'GroupOwnershipTransfer' = 2, 'GameOwnershipTransfer' = 3, 'ForumRead' = 4, 'ForumWrite' = 5]
+             * @enum {string}
+             */
+            feature?:
+                | 'Payouts'
+                | 'ContentUpload'
+                | 'GroupOwnershipTransfer'
+                | 'GameOwnershipTransfer'
+                | 'ForumRead'
+                | 'ForumWrite';
+            /** @description Whether the feature is frozen. */
+            isFeatureBlocked?: boolean;
+            /**
+             * Format: date-time
+             * @description The UTC time when the moderator lock on the freeze ends. After this time, the freeze can be removed on request.
+             *     Returned only while a moderator lock is active. Otherwise the field is absent.
+             */
+            expiration?: string;
+        };
         'Roblox.Groups.Api.GroupPoliciesResponse': {
             groups?: components['schemas']['Roblox.Groups.Api.GroupPolicyResponse'][];
         };
@@ -70694,95 +72929,160 @@ export interface components {
             /** Format: int64 */
             groupId?: number;
         };
-        /** @description A group role response model */
-        'Roblox.Groups.Api.GroupRoleResponse': {
+        /** @description A role in a group, with the ID of the group. */
+        'Roblox.Groups.Api.GroupRoleDetailResponse': {
             /**
              * Format: int64
-             * @description The role id
+             * @description The ID of the group that the role belongs to.
+             */
+            groupId?: number;
+            /**
+             * Format: int64
+             * @description The ID of the role.
              */
             id?: number;
-            /** @description The role name */
+            /** @description The name of the role. */
             name?: string;
-            /** @description The role description */
+            /**
+             * @description The description of the role.
+             *     Not all endpoints return it. Some endpoints return it only to callers who can change member ranks in the group. When not returned, the field is absent.
+             */
             description?: string;
             /**
              * Format: int32
-             * @description The role rank
+             * @description The rank of the role, from 0 to 255.
              */
             rank?: number;
             /**
              * Format: int64
              * @description The number of members in the role.
+             *     Not all endpoints return it. When not returned, the field is absent.
              */
             memberCount?: number;
-            /** @description Whether or not the role is the base role for the group */
+            /**
+             * @description Whether the role is the base Member role of the group.
+             *     Returned only when the value is true. Otherwise the field is absent.
+             */
             isBase?: boolean;
             /**
              * Format: int32
-             * @description The role color. ['Invalid' = 0, 'Blue' = 1, 'Green' = 2, 'Purple' = 3, 'Yellow' = 4, 'Orange' = 5, 'Red' = 6, 'Magenta' = 7, 'Teal' = 8, 'Turquoise' = 9, 'Rust' = 10, 'Pistachio' = 11, 'Midnight' = 12, 'Lavender' = 13, 'Pink' = 14, 'Crimson' = 15, 'Plum' = 16]
+             * @description The color of the role. ['Invalid' = 0, 'Blue' = 1, 'Green' = 2, 'Purple' = 3, 'Yellow' = 4, 'Orange' = 5, 'Red' = 6, 'Magenta' = 7, 'Teal' = 8, 'Turquoise' = 9, 'Rust' = 10, 'Pistachio' = 11, 'Midnight' = 12, 'Lavender' = 13, 'Pink' = 14, 'Crimson' = 15, 'Plum' = 16]
              * @enum {integer}
              */
             color?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16;
             /**
-             * @description Whether the role is private (only visible to members with permission).
-             *     Omitted from the response when false.
+             * @description Whether the role is private. Most routes return a private role only to callers who can view private roles in the group. The audit log shows the role of each actor, even when the role is private.
+             *     Returned only when the value is true. Otherwise the field is absent.
              */
             isPrivate?: boolean;
         };
-        /** @description Response model for Group Settings */
+        /** @description A role in a group. */
+        'Roblox.Groups.Api.GroupRoleResponse': {
+            /**
+             * Format: int64
+             * @description The ID of the role.
+             */
+            id?: number;
+            /** @description The name of the role. */
+            name?: string;
+            /**
+             * @description The description of the role.
+             *     Not all endpoints return it. Some endpoints return it only to callers who can change member ranks in the group. When not returned, the field is absent.
+             */
+            description?: string;
+            /**
+             * Format: int32
+             * @description The rank of the role, from 0 to 255.
+             */
+            rank?: number;
+            /**
+             * Format: int64
+             * @description The number of members in the role.
+             *     Not all endpoints return it. When not returned, the field is absent.
+             */
+            memberCount?: number;
+            /**
+             * @description Whether the role is the base Member role of the group.
+             *     Returned only when the value is true. Otherwise the field is absent.
+             */
+            isBase?: boolean;
+            /**
+             * Format: int32
+             * @description The color of the role. ['Invalid' = 0, 'Blue' = 1, 'Green' = 2, 'Purple' = 3, 'Yellow' = 4, 'Orange' = 5, 'Red' = 6, 'Magenta' = 7, 'Teal' = 8, 'Turquoise' = 9, 'Rust' = 10, 'Pistachio' = 11, 'Midnight' = 12, 'Lavender' = 13, 'Pink' = 14, 'Crimson' = 15, 'Plum' = 16]
+             * @enum {integer}
+             */
+            color?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16;
+            /**
+             * @description Whether the role is private. Most routes return a private role only to callers who can view private roles in the group. The audit log shows the role of each actor, even when the role is private.
+             *     Returned only when the value is true. Otherwise the field is absent.
+             */
+            isPrivate?: boolean;
+        };
+        /** @description The settings of a group. */
         'Roblox.Groups.Api.GroupSettingsResponse': {
-            /** @description Whether public entry is allowed. */
+            /** @description Whether users need approval to join the group. */
             isApprovalRequired?: boolean;
-            /** @description Whether Builder's Club is required. */
+            /** @description Deprecated. Builders Club is retired. The value is always false. */
             isBuildersClubRequired?: boolean;
-            /** @description Whether enemy club declarations are allowed. */
+            /** @description Whether the group allows enemy declarations. */
             areEnemiesAllowed?: boolean;
-            /** @description Whether funds are publicly visible. */
+            /** @description Whether the funds of the group are visible to the public. */
             areGroupFundsVisible?: boolean;
-            /** @description Whether games are publicly visible. */
+            /** @description Whether the experiences of the group are visible to the public. */
             areGroupGamesVisible?: boolean;
-            /** @description If the group name change feature is enabled for this group. */
+            /** @description Whether the group name can change. The value is always true. */
             isGroupNameChangeEnabled?: boolean;
             /**
-             * @description The verification level for the group. Null if the verification level could not be determined due to an error.
+             * @description The verification level of the group: None, Low, Medium, or High. It is null when the value is not available.
              * @enum {string}
              */
             verificationLevel?: 'None' | 'Low' | 'Medium' | 'High';
             /**
-             * @description The account tenure requirement for the group. Null if the account tenure requirement could not be determined due to an error.
+             * @description The minimum account age that the group requires: None, OneDay, ThreeDays, OneWeek, OneMonth, or ThreeMonths. When the value is not available, the field is absent.
              * @enum {string}
              */
             accountTenureRequirement?: 'None' | 'OneDay' | 'ThreeDays' | 'OneWeek' | 'OneMonth' | 'ThreeMonths';
             /**
              * Format: int32
-             * @description The slowmode level for the group (0-4).
-             *     0 = No slowmode, 1-4 = Slowmode levels with increasing restrictions.
+             * @description The slowmode level of the group, from 0 to 3. Slowmode limits how often members can post.
+             *     0 is no slowmode. Levels 1 to 3 are slow, slower, and slowest.
              * @enum {integer}
              */
             slowmode?: 0 | 1 | 2 | 3;
-            /** @description Whether the group member list is visible to public. */
+            /** @description Whether the member list of the group is visible to the public. */
             isMemberListVisibleToPublic?: boolean;
             /**
-             * @description Whether automatic assignment of the lowest non-guest role is disabled for this group.
-             *     For non-legacy groups (created after the multi-role cutoff), this is always true.
-             *     For legacy groups, reflects the persisted GroupFeatureSettings value.
-             *     Null when the value could not be determined.
+             * @description Whether the group does not give its lowest non-guest role to new members automatically.
+             *     For newer groups, the value is always true.
+             *     For older groups, the value is the setting of the group.
+             *     When the value is not available, the field is absent.
              */
             isAutoAssignRoleDisabled?: boolean;
-            /** @description Whether this group still auto-assigns its lowest non-guest role to new members. */
+            /** @description Whether the group gives its lowest non-guest role to new members automatically. */
             hasLegacyAutoAssignRole?: boolean;
             communityTier?: components['schemas']['Roblox.Groups.Client.CommunityTierInfoResponse'];
         };
-        /** @description A group audit log response model */
+        /** @description A page of search results. */
+        'Roblox.Groups.Api.Models.Response.ApiSearchPageResponse_Roblox.Groups.Api.UserGroupRolesResponse_': {
+            /**
+             * Format: int32
+             * @description The total number of results that match the search, on all pages.
+             */
+            totalResults?: number;
+            previousPageCursor?: string;
+            nextPageCursor?: string;
+            data?: components['schemas']['Roblox.Groups.Api.UserGroupRolesResponse'][];
+        };
+        /** @description An entry in the audit log of a group. */
         'Roblox.Groups.Api.Models.Response.GroupAuditLogResponseItem': {
             actor?: components['schemas']['Roblox.Groups.Api.UserGroupRoleResponse'];
-            /** @description The action type */
+            /** @description The type of the action. */
             actionType?: string;
-            /** @description Information on the action performed */
+            /** @description The details of the action. The fields depend on the type of the action. */
             description?: unknown;
             /**
              * Format: date-time
-             * @description Date the group action was performed
+             * @description The time when the action happened, in UTC, without milliseconds.
              */
             created?: string;
         };
@@ -70815,24 +73115,71 @@ export interface components {
              */
             placeVisits?: number;
         };
-        /** @description A model representing data about an Roblox.Platform.Membership.IUser */
+        /** @description An entity of a group and the permissions that the caller has on it. */
+        'Roblox.Groups.Api.Models.Response.ResolvedPermissionsForEntityPageItemResponse': {
+            /** @description The ID of the entity. For roles, it is the ID of the role. */
+            entityId?: string;
+            /**
+             * @description The permissions of the caller on the entity. Each key is the internal name of a permission. Each value is true when the caller has the permission. Otherwise it is false.
+             *     The set of keys can grow over time.
+             */
+            permissions?: {
+                [key: string]: boolean;
+            };
+        };
+        /** @description A Roblox user. */
         'Roblox.Groups.Api.Models.Response.UserModel': {
             /**
-             * @description The user's builders club membership type
+             * @description Deprecated. Builders Club is retired.
              * @enum {string}
              */
             buildersClubMembershipType?: 'None' | 'BC' | 'TBC' | 'OBC' | 'RobloxPremium';
-            /** @description The user's verified badge status. */
+            /** @description Whether the user has a verified badge. */
             hasVerifiedBadge?: boolean;
             /** Format: int64 */
             userId?: number;
             username?: string;
             displayName?: string;
         };
+        /** @description The state of one permission for a role on an entity. */
+        'Roblox.Groups.Api.PermissionMetadataResponse': {
+            /**
+             * @description Whether the role has the permission on the entity. The role can get the permission directly on the entity or from the group.
+             *     A deny on the entity overrides a grant from the group.
+             */
+            isGranted?: boolean;
+            /**
+             * @description Whether the role gets the permission from the group, which is the parent of the entity.
+             *     It is always false when the entity is the group.
+             */
+            isGrantedByParentScope?: boolean;
+            /** @description Whether the caller can change this permission for the role on the entity. */
+            canEdit?: boolean;
+        };
         /** @description A request model for setting the authenticated user's primary group. */
         'Roblox.Groups.Api.PostGroupStatusRequest': {
             /** @description The message to set the group status to. */
             message?: string;
+        };
+        /** @description The permissions that the caller has on an entity. */
+        'Roblox.Groups.Api.ResolvedPermissionsForEntityResponse': {
+            /**
+             * @description The permissions of the caller on the entity. Each key is the internal name of a permission. Each value is true when the caller has the permission. Otherwise it is false.
+             *     The set of keys can grow over time.
+             */
+            permissions?: {
+                [key: string]: boolean;
+            };
+        };
+        /** @description The permissions of a role on an entity. */
+        'Roblox.Groups.Api.RolePermissionsForEntityResponse': {
+            /**
+             * @description The permissions of the role on the entity. Each key is the internal name of a permission. Each value is the state of that permission for the role.
+             *     The set of keys can grow over time.
+             */
+            permissions?: {
+                [key: string]: components['schemas']['Roblox.Groups.Api.PermissionMetadataResponse'];
+            };
         };
         'Roblox.Groups.Api.ShoutResponse': {
             /** @description The shout's message */
@@ -70848,6 +73195,27 @@ export interface components {
              * @description The shout's last updated time
              */
             updated?: string;
+        };
+        /** @description The type, URL, and title of a social link. */
+        'Roblox.Groups.Api.SocialLinkRequest': {
+            /**
+             * @description The site that the link points to, such as Discord, YouTube, or a Roblox group. Required.
+             * @enum {string}
+             */
+            type?:
+                | 'Facebook'
+                | 'Twitter'
+                | 'YouTube'
+                | 'Twitch'
+                | 'GooglePlus'
+                | 'Discord'
+                | 'RobloxGroup'
+                | 'Amazon'
+                | 'Guilded';
+            /** @description The URL of the link. Required. */
+            url?: string;
+            /** @description The title of the link. Required. The text filter checks the title. */
+            title?: string;
         };
         /** @description A social link on a group. */
         'Roblox.Groups.Api.SocialLinkResponse': {
@@ -70875,9 +73243,9 @@ export interface components {
             /** @description The title of the link. */
             title?: string;
         };
-        /** @description A request model for setting a description for the group */
+        /** @description The new description of a group. */
         'Roblox.Groups.Api.UpdateGroupDescriptionRequest': {
-            /** @description The group description being set. */
+            /** @description The new description of the group. It is required. A description that is too long gets an error. */
             description?: string;
         };
         /** @description A request model for updating a group's notification preference. */
@@ -70924,10 +73292,42 @@ export interface components {
             /** @description Whether the group member list is visible to public. */
             isMemberListVisibleToPublic?: boolean;
         };
-        /** @description A user group role response model */
+        /** @description A user and the role of the user in a group. */
         'Roblox.Groups.Api.UserGroupRoleResponse': {
             user?: components['schemas']['Roblox.Groups.Api.Models.Response.UserModel'];
             role?: components['schemas']['Roblox.Groups.Api.GroupRoleResponse'];
+        };
+        /** @description A member of a group and the roles of the member. */
+        'Roblox.Groups.Api.UserGroupRolesResponse': {
+            user?: components['schemas']['Roblox.Groups.Api.Models.Response.UserModel'];
+            /** @description The roles of the member in the group. Private roles are returned only when the caller asks for them and can view them. */
+            roles?: components['schemas']['Roblox.Groups.Api.UserRoleResponse'][];
+        };
+        /** @description A role of a member in a group. */
+        'Roblox.Groups.Api.UserRoleResponse': {
+            /**
+             * Format: int64
+             * @description The ID of the role.
+             */
+            id?: number;
+            /** @description The name of the role. */
+            name?: string;
+            /**
+             * Format: int32
+             * @description The rank of the role, from 0 to 255.
+             */
+            rank?: number;
+            /**
+             * Format: int32
+             * @description The color of the role. ['Invalid' = 0, 'Blue' = 1, 'Green' = 2, 'Purple' = 3, 'Yellow' = 4, 'Orange' = 5, 'Red' = 6, 'Magenta' = 7, 'Teal' = 8, 'Turquoise' = 9, 'Rust' = 10, 'Pistachio' = 11, 'Midnight' = 12, 'Lavender' = 13, 'Pink' = 14, 'Crimson' = 15, 'Plum' = 16]
+             * @enum {integer}
+             */
+            color?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16;
+            /**
+             * @description Whether the role is private. Only members with permission can view a private role.
+             *     Returned only when the role is private. Otherwise the field is absent.
+             */
+            isPrivate?: boolean;
         };
         'Roblox.Groups.Client.CommunityTierInfoResponse': {
             /** Format: int64 */
@@ -71343,7 +73743,7 @@ export interface components {
         'Roblox.ItemConfiguration.Api.AssetDetails': {
             /**
              * Format: int32
-             * @description The asset type. ['Invalid' = 0, 'Image' = 1, 'Tshirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'Html' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YoutubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TshirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98]
+             * @description The asset type. ['Invalid' = 0, 'Image' = 1, 'Tshirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'Html' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YoutubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TshirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98, 'Experience' = 99]
              * @enum {integer}
              */
             assetType?:
@@ -71438,7 +73838,8 @@ export interface components {
                 | 95
                 | 96
                 | 97
-                | 98;
+                | 98
+                | 99;
         };
         /** @description The bundle details. */
         'Roblox.ItemConfiguration.Api.BundleDetails': {
@@ -71460,7 +73861,7 @@ export interface components {
              * @description Denied reason when the access is rejected.
              *     Can return the following denied reasons
              *     (MissingIdVerification, MissingTwoStepVerification, CreationAccessBlocked, MissingPremiumSubscriptionTier,
-             *     GroupOwnerMissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151]
+             *     GroupOwnerMissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153, 'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156]
              * @enum {integer}
              */
             deniedReason?:
@@ -71607,7 +74008,12 @@ export interface components {
                 | 148
                 | 149
                 | 150
-                | 151;
+                | 151
+                | 152
+                | 153
+                | 154
+                | 155
+                | 156;
         };
         /** @description Defines the response model for the GET v1/collectibles/check-item-publish-access. */
         'Roblox.ItemConfiguration.Api.CheckItemPublishAccessResponse': {
@@ -71618,7 +74024,7 @@ export interface components {
              * @description Denied reason when the access is rejected.
              *     Can return the following denied reasons
              *     (MissingIdVerification, MissingTwoStepVerification, CreationAccessBlocked, MissingPremiumSubscriptionTier,
-             *     GroupOwnerMissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151]
+             *     GroupOwnerMissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153, 'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156]
              * @enum {integer}
              */
             deniedReason?:
@@ -71765,7 +74171,12 @@ export interface components {
                 | 148
                 | 149
                 | 150
-                | 151;
+                | 151
+                | 152
+                | 153
+                | 154
+                | 155
+                | 156;
         };
         /** @description Defines the response model for the GET v1/collectibles/check-item-upload-access. */
         'Roblox.ItemConfiguration.Api.CheckItemUploadAccessResponse': {
@@ -71775,7 +74186,7 @@ export interface components {
              * Format: int32
              * @description Denied reason when the access is rejected.
              *     Can return the following denied reasons
-             *     (MissingIdVerification, MissingTwoStepVerification, CreationAccessBlocked, MissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151]
+             *     (MissingIdVerification, MissingTwoStepVerification, CreationAccessBlocked, MissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153, 'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156]
              * @enum {integer}
              */
             deniedReason?:
@@ -71922,7 +74333,12 @@ export interface components {
                 | 148
                 | 149
                 | 150
-                | 151;
+                | 151
+                | 152
+                | 153
+                | 154
+                | 155
+                | 156;
         };
         'Roblox.ItemConfiguration.Api.CollectiblesMetadataResponse': {
             /** @description Determines if the Collectibles controller and its APIs are enabled. */
@@ -71997,6 +74413,11 @@ export interface components {
              *     gate used to enable the licensing behavior.
              */
             isAvatarItemLicensingEnabled?: boolean;
+            /**
+             * @description Whether IP holder license approval is enabled for the authenticated user. Only true when
+             *     Roblox.ItemConfiguration.Api.CollectiblesMetadataResponse.IsAvatarItemLicensingEnabled is also true.
+             */
+            isLicenseApprovalEnabled?: boolean;
             /** @description Whether the marketplace affiliate link UI is enabled for the authenticated user. */
             isMarketplaceAffiliateLinkUiEnabled?: boolean;
         };
@@ -72313,7 +74734,7 @@ export interface components {
             /**
              * Format: int32
              * @description The asset type of the item being updated. Must match the original item's asset type: an
-             *     update swaps content on the same item, it cannot change the item's type. ['Invalid' = 0, 'Image' = 1, 'Tshirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'Html' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YoutubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TshirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98]
+             *     update swaps content on the same item, it cannot change the item's type. ['Invalid' = 0, 'Image' = 1, 'Tshirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'Html' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YoutubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TshirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98, 'Experience' = 99]
              * @enum {integer}
              */
             assetType?:
@@ -72408,7 +74829,8 @@ export interface components {
                 | 95
                 | 96
                 | 97
-                | 98;
+                | 98
+                | 99;
         };
         /**
          * @description DTO of incoming request from the client to create bundle context
@@ -72581,6 +75003,7 @@ export interface components {
                 | 96
                 | 97
                 | 98
+                | 99
             )[];
             /** @description A specific target to update. */
             target?: components['schemas']['Roblox.ItemConfiguration.Api.TargetModel'][];
@@ -75484,6 +77907,18 @@ export interface components {
              */
             placeVisits?: number;
         };
+        'Roblox.Web.Responses.Groups.GroupResponseV2': {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            description?: string;
+            owner?: components['schemas']['Roblox.Web.Responses.RelatedEntityTypeResponse_Roblox.Web.Responses.Groups.GroupOwnerType_'];
+            /** Format: int64 */
+            memberCount?: number;
+            /** Format: date-time */
+            created?: string;
+            hasVerifiedBadge?: boolean;
+        };
         /** @description Represents information about a plugin. */
         'Roblox.Web.Responses.Plugins.PluginResponse': {
             /**
@@ -75647,6 +78082,16 @@ export interface components {
             type?: 1 | 2;
             name?: string;
         };
+        'Roblox.Web.Responses.RelatedEntityTypeResponse_Roblox.Web.Responses.Groups.GroupOwnerType_': {
+            /** Format: int64 */
+            id?: number;
+            /**
+             * @description ['User' = 0]
+             * @enum {string}
+             */
+            type?: 'User';
+            name?: string;
+        };
         'Roblox.Web.Responses.Users.LegacyUserResponse': {
             /** Format: int64 */
             userId?: number;
@@ -75741,6 +78186,9 @@ export interface components {
         'Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Groups.Api.GroupDetailResponse_': {
             data?: components['schemas']['Roblox.Groups.Api.GroupDetailResponse'][];
         };
+        'Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Groups.Api.GroupRoleDetailResponse_': {
+            data?: components['schemas']['Roblox.Groups.Api.GroupRoleDetailResponse'][];
+        };
         'Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Locale.Api.SupportedLocaleLocus_': {
             data?: components['schemas']['Roblox.Locale.Api.SupportedLocaleLocus'][];
         };
@@ -75755,6 +78203,9 @@ export interface components {
         };
         'Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Web.Responses.Games.GameMediaItemResponseV2_': {
             data?: components['schemas']['Roblox.Web.Responses.Games.GameMediaItemResponseV2'][];
+        };
+        'Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Web.Responses.Groups.GroupResponseV2_': {
+            data?: components['schemas']['Roblox.Web.Responses.Groups.GroupResponseV2'][];
         };
         'Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Web.Responses.Plugins.PluginResponse_': {
             data?: components['schemas']['Roblox.Web.Responses.Plugins.PluginResponse'][];
@@ -75824,6 +78275,11 @@ export interface components {
             previousPageCursor?: string;
             nextPageCursor?: string;
             data?: components['schemas']['Roblox.Groups.Api.Models.Response.GroupExperienceResponse'][];
+        };
+        'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.Models.Response.ResolvedPermissionsForEntityPageItemResponse_': {
+            previousPageCursor?: string;
+            nextPageCursor?: string;
+            data?: components['schemas']['Roblox.Groups.Api.Models.Response.ResolvedPermissionsForEntityPageItemResponse'][];
         };
         'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Inventory.Api.Models.CollectibleUserAssetModel_': {
             previousPageCursor?: string;
@@ -77309,7 +79765,7 @@ export interface components {
              *
              *     Format: `universes/{universe_id}`
              */
-            path?: string;
+            readonly path?: string;
             /**
              * Format: date-time
              * @description The timestamp when the universe was created.
@@ -77337,7 +79793,7 @@ export interface components {
             /** @description The universe is group-owned. */
             group?: string;
             /** @description Whether or not the universe is publicly accessible. */
-            visibility?: components['schemas']['Universe_Visibility'];
+            readonly visibility?: components['schemas']['Universe_Visibility'];
             /** @description The Facebook social link. */
             facebookSocialLink?: components['schemas']['Universe_SocialLink'];
             /** @description The Twitter social link. */
@@ -77359,7 +79815,7 @@ export interface components {
              */
             voiceChatEnabled?: boolean;
             /** @description The age rating of this universe. */
-            ageRating?: components['schemas']['Universe_AgeRating'];
+            readonly ageRating?: components['schemas']['Universe_AgeRating'];
             /**
              * Format: int32
              * @description Represents the price in Robux of private servers.
@@ -77445,28 +79901,77 @@ export interface components {
             /** @description Learning (observation-only) metrics. */
             learningMetrics?: components['schemas']['UniverseExperimentMetric'][] | null;
         };
+        /**
+         * @description HTTP projection of a single universe regex row. Mirrors
+         *     Roblox.UniversePerformanceMetrics.LogAttributeService.V1Beta1.UniverseRegex but with primitives that serialize cleanly via System.Text.Json.
+         */
         UniverseRegexHttpResponse: {
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Row id.
+             */
             id?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Universe this row belongs to.
+             */
             universeId?: number;
+            /** @description Whether this row was created by a creator or auto-generated. */
             regexStatus?: components['schemas']['RegexStatus'];
+            /** @description Regex pattern. */
             pattern?: string | null;
+            /** @description Replacement / group output. */
             output?: string | null;
-            /** Format: int32 */
+            /**
+             * Format: int32
+             * @description 1-based order within the (universe, status) bucket.
+             */
             order?: number;
+            /** @description Operation applied when the pattern matches. */
             regexOperation?: components['schemas']['RegexOperation'];
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description UTC creation timestamp.
+             */
             createdTime?: string;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description UTC last-update timestamp, when the row was directly updated or reordered.
+             */
             updatedTime?: string;
-            /** Format: int32 */
+            /**
+             * Format: int32
+             * @description Number of log messages matched by this regex. Only populated for auto-generated regexes.
+             */
             matchedCount?: number | null;
+            /** @description An example log message that matched this regex. Only populated for auto-generated regexes. */
             sampleMessage?: string | null;
         };
+        /** @description HTTP response for create / update universe regex operations. */
         UniverseRegexMutationHttpResponse: {
-            /** Format: int32 */
+            /**
+             * Format: int32
+             * @description The resulting order of the row within its universe / status group.
+             */
             order?: number;
+        };
+        /**
+         * @description A place of a universe that play sessions were recorded in, together with the versions of it
+         *     that were played.
+         */
+        'UniverseSessionMetadataService.Place': {
+            /**
+             * @description Id of the place, as a string. The play session query accepts the same id as a number in
+             *     `placeIds`.
+             */
+            placeId?: string;
+            /**
+             * @description Name of the place. Empty when no name is available, and `InGameCreated` for a place
+             *     created while the experience is running.
+             */
+            placeName?: string;
+            /** @description Up to 100 of the most-played versions of the place, listed from newest to oldest. */
+            versions?: number[];
         };
         /**
          * @description Supported age ratings for the universe. This field is read only.
@@ -77777,9 +80282,13 @@ export interface components {
             /** @description The identifier of the active personalization configuration to update. */
             id: string;
         };
+        /** @description HTTP body for updating an existing universe regex row. */
         UpdateUniverseRegexHttpRequest: {
+            /** @description Regex pattern; required and non-empty. */
             pattern?: string | null;
+            /** @description Replacement / group output. Optional, defaults to empty. */
             output?: string | null;
+            /** @description Operation applied when the pattern matches. Required (cannot be Invalid). */
             regexOperation?: components['schemas']['RegexOperation'];
         };
         /**
@@ -78240,11 +80749,13 @@ export interface components {
              */
             weight?: number;
         };
+        /** @description A response model specific to multi-get user. */
         VerifiedBadgeUserResponse: {
             /** Format: int64 */
             id?: number;
             name?: string | null;
             displayName?: string | null;
+            /** @description The user's verified badge status. */
             hasVerifiedBadge?: boolean;
         };
         VideoOptions: {
@@ -81171,7 +83682,7 @@ export interface operations {
                     'application/json': components['schemas']['AssetsUploadApi.Status'];
                 };
             };
-            /** @description Doesn't have the required permission. */
+            /** @description Doesn't have the required permission. A message such as "User X is unauthorized to create ... as User Y" (or "as Group Y") means the caller can't create this asset type for the creator in `creationContext.creator`, and more scopes won't fix it. If the message lists recourse options, such as `IdVerification`, the account must complete that step first. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -81979,7 +84490,10 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description The creator-store-product ID. */
+                /**
+                 * @description The creator-store-product ID, which is the numeric asset ID of the Creator Store asset. For example, `1234567890` in `/cloud/v2/creator-store-products/1234567890`. The product type is inferred from the asset. Supported asset types are Model, Plugin, Audio, Decal, MeshPart, Video, and FontFamily.
+                 * @example 1234567890
+                 */
                 creator_store_product_id: string;
             };
             cookie?: never;
@@ -82011,12 +84525,15 @@ export interface operations {
             query?: {
                 /** @description The list of fields to update. */
                 updateMask?: string;
-                /** @description If set to true, and the creator store product is not found, a creator store product is created. In this situation, `update_mask` is ignored. */
+                /** @description If set to true, and the creator store product is not found, a creator store product is created. In this situation, `update_mask` is ignored. If the creator store product already exists and the path uses the numeric asset ID, a request with `allowMissing` set to true fails with `FAILED_PRECONDITION`. To update an existing creator store product, leave `allowMissing` unset and set `updateMask`. */
                 allowMissing?: boolean;
             };
             header?: never;
             path: {
-                /** @description The creator-store-product ID. */
+                /**
+                 * @description The creator-store-product ID, which is the numeric asset ID of the Creator Store asset. For example, `1234567890` in `/cloud/v2/creator-store-products/1234567890`. The product type is inferred from the asset. Supported asset types are Model, Plugin, Audio, Decal, MeshPart, Video, and FontFamily.
+                 * @example 1234567890
+                 */
                 creator_store_product_id: string;
             };
             cookie?: never;
@@ -82556,7 +85073,13 @@ export interface operations {
     Cloud_UpdateUniverse: {
         parameters: {
             query?: {
-                /** @description The list of fields to update. */
+                /**
+                 * @description The list of fields to update. Updatable fields are `voiceChatEnabled`, `privateServerPriceRobux`,
+                 *     `desktopEnabled`, `mobileEnabled`, `tabletEnabled`, `consoleEnabled`, `vrEnabled`, and the social links
+                 *     (`facebookSocialLink`, `twitterSocialLink`, `youtubeSocialLink`, `twitchSocialLink`, `discordSocialLink`,
+                 *     `robloxGroupSocialLink`, and `guildedSocialLink`, or their `uri` and `title` subfields). Other Universe
+                 *     fields are accepted but not applied. Paths that aren't Universe fields return `INVALID_ARGUMENT`.
+                 */
                 updateMask?: string;
             };
             header?: never;
@@ -85021,7 +87544,7 @@ export interface operations {
                     'application/json': components['schemas']['ActionResult'];
                 };
             };
-            /** @description Not Found */
+            /** @description The universe has no published configuration for this repository yet (nothing has been published, every publish was empty, or the first publish is still rolling out). The response `detail` says so; unpublished changes are returned by the draft endpoint. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -85090,7 +87613,7 @@ export interface operations {
                     'application/json': components['schemas']['ActionResult'];
                 };
             };
-            /** @description Not Found */
+            /** @description No draft exists for this repository in the universe. A draft is created by the first update or overwrite of the draft, or by restoring a revision, and is removed when it is published or deleted, so this is also the normal state right after a publish. The response `detail` says so. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -85166,7 +87689,7 @@ export interface operations {
                     'application/json': components['schemas']['ActionResult'];
                 };
             };
-            /** @description Not Found */
+            /** @description No draft exists for this repository in the universe, so there is nothing to reset. The response `detail` says so. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -85387,7 +87910,7 @@ export interface operations {
                     'application/json': components['schemas']['ActionResult'];
                 };
             };
-            /** @description Not Found */
+            /** @description The universe has no published configuration for this repository yet (nothing has been published, every publish was empty, or the first publish is still rolling out). The response `detail` says so; unpublished changes are returned by the draft endpoint. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -85463,7 +87986,7 @@ export interface operations {
                     'application/json': components['schemas']['ActionResult'];
                 };
             };
-            /** @description Not Found */
+            /** @description No draft exists for this repository in the universe, so there is nothing to publish. Update or overwrite the draft first. The response `detail` says so. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -87193,7 +89716,9 @@ export interface operations {
     LogAttributeService_Find: {
         parameters: {
             query?: {
+                /** @description The ID of the universe. */
                 universeId?: number;
+                /** @description The status of the regexes to return. */
                 status?: components['schemas']['RegexStatus'];
             };
             header?: never;
@@ -87220,6 +89745,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
+        /** @description The universe, pattern, output, and operation for the new regex. */
         requestBody?: {
             content: {
                 'application/json': components['schemas']['CreateUniverseRegexHttpRequest'];
@@ -87244,10 +89770,12 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The ID of the universe regex. */
                 id: number;
             };
             cookie?: never;
         };
+        /** @description The new pattern, output, and operation. */
         requestBody?: {
             content: {
                 'application/json': components['schemas']['UpdateUniverseRegexHttpRequest'];
@@ -87272,6 +89800,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The ID of the universe regex. */
                 id: number;
             };
             cookie?: never;
@@ -87292,6 +89821,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The ID of the universe regex. */
                 id: number;
             };
             cookie?: never;
@@ -87312,10 +89842,12 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The ID of the universe regex. */
                 id: number;
             };
             cookie?: never;
         };
+        /** @description The new 1-based position. */
         requestBody?: {
             content: {
                 'application/json': components['schemas']['ReorderUniverseRegexHttpRequest'];
@@ -87395,9 +89927,13 @@ export interface operations {
     NotificationsAggregatedAnalytics_ExperienceNotification: {
         parameters: {
             query?: {
+                /** @description The universe ID of the experience. */
                 UniverseId?: number;
+                /** @description Used only for internal testing. Other callers always get analytics as the authenticated user. */
                 UserId?: number;
+                /** @description Start of the date range, in UTC. Only the date is used. */
                 AggregationStartDateTime?: string;
+                /** @description End of the date range, in UTC. Only the date is used. Ranges longer than 90 days are shortened to the 90 days before this date. */
                 AggregationEndDateTime?: string;
             };
             header?: never;
@@ -87472,6 +90008,7 @@ export interface operations {
     NotificationsDeveloperConfiguration_ExperienceNotification: {
         parameters: {
             query?: {
+                /** @description The ID of the notification string. */
                 Id?: string;
             };
             header?: never;
@@ -87494,10 +90031,15 @@ export interface operations {
     NotificationsDeveloperConfiguration_ExperienceNotificationsList: {
         parameters: {
             query?: {
+                /** @description The universe ID of the experience. */
                 UniverseId?: number;
+                /** @description The number of notification strings to return, from 1 to 100. */
                 Count?: number;
+                /** @description The cursor from a previous response, for fetching the next or previous page. */
                 Cursor?: string;
+                /** @description Whether to fetch the page before the cursor instead of the page after it. */
                 Previous?: boolean;
+                /** @description Whether to return notification strings in reverse order. */
                 ReverseOrder?: boolean;
             };
             header?: never;
@@ -91747,6 +94289,131 @@ export interface operations {
             };
         };
     };
+    Place_GetSessionPlacesWithVersions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The universe to list places for. Must be a positive number. */
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetSessionPlacesWithVersionsResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ActionResult'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ActionResult'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ActionResult'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ActionResult'];
+                };
+            };
+        };
+    };
+    PlaySession_QueryPlaySessions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The universe to list sessions for. Must be a positive number. */
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        /** @description The filters to apply. An empty body lists the last 31 days. */
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['PlaySessionQueryRequest'];
+                'text/json': components['schemas']['PlaySessionQueryRequest'];
+                'application/*+json': components['schemas']['PlaySessionQueryRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PlaySessionQueryResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ActionResult'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ActionResult'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ActionResult'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ActionResult'];
+                };
+            };
+        };
+    };
     Places_CreatePlaceVersionApiKey: {
         parameters: {
             query?: {
@@ -91832,10 +94499,12 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The id of the universe. */
                 universeId: number;
             };
             cookie?: never;
         };
+        /** @description The request body. */
         requestBody?: {
             content: {
                 'application/json': components['schemas']['CreatePrivateServerRequest'];
@@ -91880,11 +94549,14 @@ export interface operations {
     PrivateServers_GetPrivateServerList: {
         parameters: {
             query?: {
+                /** @description The paging parameters. */
                 exclusiveStartKeyCursor?: components['schemas']['StringExclusiveStartKeyCursor'];
+                /** @description Whether to exclude friend servers from the list. */
                 excludeFriendServers?: boolean;
             };
             header?: never;
             path: {
+                /** @description The ID of a place in the experience. */
                 placeId: number;
             };
             cookie?: never;
@@ -92116,8 +94788,11 @@ export interface operations {
     PrivateServers_GetMyPrivateServers: {
         parameters: {
             query?: {
+                /** @description Type of private server to fetch */
                 privateServersTab?: components['schemas']['PrivateServersTab'];
+                /** @description Number of items per page */
                 itemsPerPage?: number;
+                /** @description Current cursor */
                 cursor?: string;
             };
             header?: never;
@@ -92184,6 +94859,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The user id. */
                 userId: number;
             };
             cookie?: never;
@@ -92204,8 +94880,11 @@ export interface operations {
     'PrivateServersApi.PrivateServers_GetMyPrivateServers': {
         parameters: {
             query?: {
+                /** @description Type of private server to fetch */
                 privateServersTab?: components['schemas']['PrivateServersTab'];
+                /** @description Number of items per page */
                 itemsPerPage?: number;
+                /** @description Current cursor */
                 cursor?: string;
             };
             header?: never;
@@ -92230,6 +94909,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The Private Server ID */
                 id: number;
             };
             cookie?: never;
@@ -92252,10 +94932,12 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The Private Server ID */
                 id: number;
             };
             cookie?: never;
         };
+        /** @description The PrivateServersApi.Models.PrivateServerUpdateRequest */
         requestBody?: {
             content: {
                 'application/json': components['schemas']['PrivateServerUpdateRequest'];
@@ -92280,10 +94962,12 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The Private Server ID */
                 id: number;
             };
             cookie?: never;
         };
+        /** @description The PrivateServersApi.Models.PrivateServerUpdatePermissionsRequest */
         requestBody?: {
             content: {
                 'application/json': components['schemas']['PrivateServerUpdatePermissionsRequest'];
@@ -92308,10 +94992,12 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The Private Server ID */
                 id: number;
             };
             cookie?: never;
         };
+        /** @description The PrivateServersApi.Models.PrivateServerUpdateSubscriptionRequest */
         requestBody?: {
             content: {
                 'application/json': components['schemas']['PrivateServerUpdateSubscriptionRequest'];

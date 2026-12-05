@@ -903,7 +903,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        'application/json': components['schemas']['AnalyticsBenchmarkApi.Status'];
+                        'application/json': components['schemas']['Status'];
                     };
                 };
             };
@@ -2010,7 +2010,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        'application/json': components['schemas']['CloudAuthenticationService.Status'];
+                        'application/json': components['schemas']['Status'];
                     };
                 };
             };
@@ -2056,7 +2056,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        'application/json': components['schemas']['CloudAuthenticationService.Status'];
+                        'application/json': components['schemas']['Status'];
                     };
                 };
             };
@@ -3669,9 +3669,7 @@ export interface paths {
          * Create Luau Execution Session Task
          * @description Creates a task but does not wait for the task to complete.
          *
-         *     To check whether a task has
-         *     completed, call the `GetLuauExecutionSessionTask` method and inspect the
-         *     `state` field of the returned resource.
+         *     To check whether a task has completed, call the `GetLuauExecutionSessionTask` method and inspect the `state` field of the returned resource.
          */
         post: operations['Cloud_CreateLuauExecutionSessionTask__Using_Universes'];
         delete?: never;
@@ -3738,9 +3736,7 @@ export interface paths {
          * Create Luau Execution Session Task
          * @description Creates a task but does not wait for the task to complete.
          *
-         *     To check whether a task has
-         *     completed, call the `GetLuauExecutionSessionTask` method and inspect the
-         *     `state` field of the returned resource.
+         *     To check whether a task has completed, call the `GetLuauExecutionSessionTask` method and inspect the `state` field of the returned resource.
          */
         post: operations['Cloud_CreateLuauExecutionSessionTask__Using_Universes_Places'];
         delete?: never;
@@ -4227,6 +4223,9 @@ export interface paths {
          * List Inventory Items
          * @description List the inventory items in a user's inventory.
          *
+         *     Only items the user owns are listed. Assets owned by a group the user belongs to aren't included.
+         *     `DECAL` items are decal IDs. Texture properties such as `Decal.Texture` need the decal's image ID.
+         *
          *     The inventory items returned depend on the target user’s choice under
          *     **Settings > Privacy > Who can see my inventory?**:
          *     * If the user granted inventory visibility to "Everyone," then any API key
@@ -4326,6 +4325,57 @@ export interface paths {
         get: operations['Cloud_GenerateUserThumbnail'];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/creator-asset-tooling-api/v1/deep-copy': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creates a deep copy of an asset. */
+        post: operations['DeepCopy_CreateDeepCopy'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/creator-asset-tooling-api/v1/dependencies': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gets the dependencies for an asset. */
+        post: operations['AssetDependencies_GetAssetDependencies'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/creator-asset-tooling-api/v1/status': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gets the status of an asset operation. */
+        post: operations['Status_GetStatus'];
         delete?: never;
         options?: never;
         head?: never;
@@ -10019,11 +10069,13 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Gets the auto-localization table for a game, creating it if it doesn't exist */
         post: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description The id of the game. */
                     gameId: number;
                 };
                 cookie?: never;
@@ -10798,6 +10850,23 @@ export interface paths {
         get?: never;
         /** Moves a universe regex to a new position among the regexes with the same status. */
         put: operations['LogAttributeService_Reorder'];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/marketplace-publishing-requirements-api/v1/requirements': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets publishing and pricing requirements for a given CreatorStore product and Creator */
+        get: operations['MarketplacePublishingRequirementsApi_GetRequirements'];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -12473,6 +12542,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{assetId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns channel information for PlayerGeneratedReviewsService.Models.Channels.Types.ExperienceDiscoveryPage channel. */
+        get: operations['GetChannelInformation_GetExperienceDiscoveryPageChannelInformation'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{assetId}/reviews': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns reviews for PlayerGeneratedReviewsService.Models.Channels.Types.ExperienceDiscoveryPage channel. */
+        get: operations['GetReviews_GetExperienceDiscoveryPageChannelReviews'];
+        put?: never;
+        /** Submit review controller for PlayerGeneratedReviewsService.Models.Channels.Types.ExperienceDiscoveryPage channel. */
+        post: operations['CreateReview_CreateExperienceDiscoveryPageChannelReview'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/player-generated-reviews-service/v1/channels/experience-discovery-page/assets/{assetId}/reviews/export': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns a csv file player to creator feedback. */
+        get: operations['ReportDownload_GetPlayerFeedbackReport'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/player-generated-reviews-service/v1/channels/experience-discovery-page/reviews/{reviewId}/report': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creates new report for specified review for PlayerGeneratedReviewsService.Models.Channels.Types.ExperienceDiscoveryPage channel. */
+        post: operations['ReportReview_ReportExperienceDiscoveryPageChannelReview'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/server-management/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/client-sessions/{sessionId}/logs': {
         parameters: {
             query?: never;
@@ -13958,6 +14096,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Retrieves an asset by ID, alias, or hash and redirects to its download location. */
         get: {
             parameters: {
                 query?: {
@@ -14638,6 +14777,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Retrieves a single download location for each asset in a batch. */
         post: {
             parameters: {
                 query?: never;
@@ -15365,11 +15505,13 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Gets the auto-localization table for a game, creating it if it doesn't exist */
         post: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description The id of the game. */
                     gameId: number;
                 };
                 cookie?: never;
@@ -15405,15 +15547,18 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
+        /** Sets the auto-localization table for a game */
         patch: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description The id of the game. */
                     gameId: number;
                 };
                 cookie?: never;
             };
+            /** @description The request body. */
             requestBody: {
                 content: {
                     'application/json': components['schemas']['Roblox.LocalizationTables.Api.SetAutolocalizationTableForGameRequest'];
@@ -27836,6 +27981,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Gets recent Robux revenue summary for a group. */
         get: operations['RevenueSummary_GetGroupRevenueSummary'];
         put?: never;
         post?: never;
@@ -29032,6 +29178,100 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v1/items/categories/batch': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Gets the category of each item, resolved against the same category hierarchy as GET v1/items/categories.
+         *     Targets that are not assets or bundles are ignored.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description The items to get categories for. */
+            requestBody: {
+                content: {
+                    'application/json': components['schemas']['Roblox.ItemConfiguration.Api.Models.Request.BatchGetItemCategoriesRequest'];
+                    'text/json': components['schemas']['Roblox.ItemConfiguration.Api.Models.Request.BatchGetItemCategoriesRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.ItemConfiguration.Api.Models.Response.BatchGetItemCategoriesResponse'];
+                        'text/json': components['schemas']['Roblox.ItemConfiguration.Api.Models.Response.BatchGetItemCategoriesResponse'];
+                    };
+                };
+                /**
+                 * @description 0: Unknown issues with configuration
+                 *     22: Too many targets were provided
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     7: The user is not the creator of the item
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Unknown issues with configuration */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 16: Request cancelled. */
+                408: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Unknown issues with configuration */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v1/items/price-floor': {
         parameters: {
             query?: never;
@@ -29583,6 +29823,13 @@ export interface paths {
                     };
                     content?: never;
                 };
+                /** @description Flooding detected */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
                 /** @description Internal server error */
                 500: {
                     headers: {
@@ -29658,9 +29905,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * Get list of Supported locales with user locus information for creators.
+         * @description Creators should see the full list of Roblox-supported languages.
+         *     Supports optional display locale for localized language and locale names.
+         */
         get: {
             parameters: {
                 query?: {
+                    /** @description The supported locale code to show language and locale names in. If omitted, the user's locale is used. */
                     displayValueLocale?: string;
                 };
                 header?: never;
@@ -29669,7 +29922,6 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description OK */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -29678,6 +29930,13 @@ export interface paths {
                         'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Locale.Api.SupportedLocaleLocus_'];
                         'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Locale.Api.SupportedLocaleLocus_'];
                     };
+                };
+                /** @description Internal server error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -41864,7 +42123,9 @@ export interface paths {
                         | 94
                         | 95
                         | 96
-                        | 97;
+                        | 97
+                        | 98
+                        | 99;
                     /** @description The number of results per request. */
                     limit?: 10 | 25 | 50 | 100;
                     /** @description The paging cursor for the previous or next page. */
@@ -45337,6 +45598,13 @@ export interface paths {
                     };
                     content?: never;
                 };
+                /** @description 0: An unknown error occured. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
             };
         };
         put?: never;
@@ -46397,6 +46665,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Retrieves the download locations for an asset by its alias (universe ID and asset name). */
         get: {
             parameters: {
                 query?: {
@@ -46490,6 +46759,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Retrieves the download locations for an asset by ID, alias, or hash. */
         get: {
             parameters: {
                 query?: {
@@ -46550,6 +46820,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Retrieves the download locations for an asset by its ID. */
         get: {
             parameters: {
                 query?: {
@@ -46572,6 +46843,7 @@ export interface paths {
                     'Roblox-Usage-Context'?: string;
                 };
                 path: {
+                    /** @description The ID of the asset to retrieve. */
                     assetId: number;
                 };
                 cookie?: never;
@@ -46602,6 +46874,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Retrieves the download locations for an asset by its ID and version number. */
         get: {
             parameters: {
                 query?: {
@@ -46624,7 +46897,9 @@ export interface paths {
                     'Roblox-Usage-Context'?: string;
                 };
                 path: {
+                    /** @description The ID of the asset to retrieve. */
                     assetId: number;
+                    /** @description The version of the asset to retrieve. */
                     versionNumber: number;
                 };
                 cookie?: never;
@@ -46657,6 +46932,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Retrieves every available download location for each asset in a batch. */
         post: {
             parameters: {
                 query?: never;
@@ -48594,6 +48870,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Fetches the transaction history for a group. */
         get: operations['TransactionHistory_GetGroupTransactions'];
         put?: never;
         post?: never;
@@ -53726,6 +54003,8 @@ export interface paths {
                         | 95
                         | 96
                         | 97
+                        | 98
+                        | 99
                     )[];
                     /** @description Filters moderated assets when enabled. */
                     filterDisapprovedAssets?: boolean;
@@ -53966,6 +54245,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Gets recent transaction totals for the authenticated user. */
         get: operations['TransactionRecords_GetUserRevenueSummary'];
         put?: never;
         post?: never;
@@ -53982,6 +54262,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Gets the transaction types that a user has used at any point in their account's lifetime. */
         get: operations['TransactionRecords_GetUsedTransactionTypes'];
         put?: never;
         post?: never;
@@ -53998,6 +54279,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Fetches the transaction history for the authenticated user. */
         get: operations['TransactionRecords_GetUserTransactions'];
         put?: never;
         post?: never;
@@ -54150,6 +54432,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Retrieves a download location, asset ID, and version number for each asset in a batch. */
         post: {
             parameters: {
                 query?: never;
@@ -54191,6 +54474,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Streams the download locations for a place's preload asset bundle as server-sent events. */
         post: {
             parameters: {
                 query?: never;
@@ -55647,6 +55931,11 @@ export interface components {
     schemas: {
         /** @description A join request ID. */
         AcceptGroupJoinRequestRequest: Record<string, never>;
+        /**
+         * @description Enums for access status
+         * @enum {string}
+         */
+        AccessStatus: 'Restricted' | 'OpenUse';
         /** @description Representation of an Account and its settings. */
         Account: {
             /** @description Gets or sets the tax treatment for this account. */
@@ -55738,6 +56027,7 @@ export interface components {
              */
             universeId: string;
         };
+        /** @description The user or group on the other side of a transaction, such as a buyer, trade partner, seller, or payout target. */
         AgentResponse: {
             /** Format: int64 */
             id?: number;
@@ -56135,12 +56425,6 @@ export interface components {
             webhookReceiverConfig?: components['schemas']['AlertStorage.WebhookReceiverConfig'];
             configState?: components['schemas']['AlertStorage.AlertConfigState'];
         };
-        'AnalyticsBenchmarkApi.Status': {
-            /** Format: int32 */
-            code?: number;
-            message?: string;
-            details?: components['schemas']['Any'][];
-        };
         /** @description A breakdown dimension value in a query result. */
         'AnalyticsQueryPublicApi.BreakdownValue': {
             /** @description The dimension name. */
@@ -56172,11 +56456,6 @@ export interface components {
             breakdowns?: components['schemas']['AnalyticsQueryPublicApi.BreakdownValue'][];
             /** @description The data points for this series. */
             dataPoints?: components['schemas']['AnalyticsQueryPublicApi.DataPoint'][];
-        };
-        Any: {
-            '@type': string;
-        } & {
-            [key: string]: unknown;
         };
         ApiEmptyResponseModel: Record<string, never>;
         /** @enum {string} */
@@ -56351,6 +56630,35 @@ export interface components {
          * @enum {string}
          */
         AssetAction: 'Invalid' | 'Edit' | 'Use' | 'Download' | 'CopyFromRcc' | 'UpdateFromRcc';
+        AssetConfigMetadataModel: {
+            /** @description A list of any asset config metadata restrictions in place */
+            restrictions?: components['schemas']['Restriction'][] | null;
+        };
+        /**
+         * @description Filter for the paginated GetAssetDependencies endpoint.
+         *     At most one field should be set per request.
+         */
+        AssetDependenciesChildFilter: {
+            /** @description Filter dependencies by the child asset type. */
+            childAssetType?: components['schemas']['CreatorAssetToolingApi.AssetType'] | null;
+            /** @description Filter dependencies by the child access reason. */
+            childAccessReason?: components['schemas']['ChildAccessReason'] | null;
+        };
+        /** @description Representation of an asset's core details. */
+        AssetDetails: {
+            /**
+             * Format: int64
+             * @description The id of the asset.
+             */
+            assetId: number;
+            /**
+             * Format: int64
+             * @description The version number of the asset.
+             */
+            versionNumber?: number | null;
+            /** @description The metadata of the asset. */
+            metadata: components['schemas']['AssetMetadata'] | null;
+        };
         /** @description Asset grant requests with additional options to grant to dependencies. */
         AssetGrantRequest: {
             /**
@@ -56365,6 +56673,17 @@ export interface components {
              * @description The version number of 'assetId' to use for determining asset dependencies.
              */
             parentVersionNumber?: number;
+        };
+        /** @description Representation of an asset's core metadata. */
+        AssetMetadata: {
+            /** @description The type of the asset. */
+            assetType: components['schemas']['CreatorAssetToolingApi.AssetType'];
+            /** @description The metadata of the asset. */
+            assetName: string | null;
+            /** @description The description of the asset. */
+            assetDescription: string | null;
+            /** @description The creator of the asset. */
+            creator: components['schemas']['CreatorAssetToolingApi.Creator'] | null;
         };
         /** @description The error object for results. */
         'AssetPermissions.Error': {
@@ -56540,11 +56859,160 @@ export interface components {
              */
             usageResetTime?: string | null;
         };
+        /** @enum {string} */
+        AssetSubType: 'Invalid' | 'Package';
+        /** @enum {string} */
+        AssetType:
+            | 'Invalid'
+            | 'Image'
+            | 'Tshirt'
+            | 'Audio'
+            | 'Mesh'
+            | 'Lua'
+            | 'Html'
+            | 'Text'
+            | 'Hat'
+            | 'Place'
+            | 'Model'
+            | 'Shirt'
+            | 'Pants'
+            | 'Decal'
+            | 'Avatar'
+            | 'Head'
+            | 'Face'
+            | 'Gear'
+            | 'Badge'
+            | 'GroupEmblem'
+            | 'Animation'
+            | 'Arms'
+            | 'Legs'
+            | 'Torso'
+            | 'RightArm'
+            | 'LeftArm'
+            | 'LeftLeg'
+            | 'RightLeg'
+            | 'Package'
+            | 'YoutubeVideo'
+            | 'GamePass'
+            | 'App'
+            | 'Code'
+            | 'Plugin'
+            | 'SolidModel'
+            | 'MeshPart'
+            | 'HairAccessory'
+            | 'FaceAccessory'
+            | 'NeckAccessory'
+            | 'ShoulderAccessory'
+            | 'FrontAccessory'
+            | 'BackAccessory'
+            | 'WaistAccessory'
+            | 'ClimbAnimation'
+            | 'DeathAnimation'
+            | 'FallAnimation'
+            | 'IdleAnimation'
+            | 'JumpAnimation'
+            | 'RunAnimation'
+            | 'SwimAnimation'
+            | 'WalkAnimation'
+            | 'PoseAnimation'
+            | 'LocalizationTableManifest'
+            | 'LocalizationTableTranslation'
+            | 'EmoteAnimation'
+            | 'Video'
+            | 'TexturePack'
+            | 'TshirtAccessory'
+            | 'ShirtAccessory'
+            | 'PantsAccessory'
+            | 'JacketAccessory'
+            | 'SweaterAccessory'
+            | 'ShortsAccessory'
+            | 'LeftShoeAccessory'
+            | 'RightShoeAccessory'
+            | 'DressSkirtAccessory'
+            | 'FontFamily'
+            | 'FontFace'
+            | 'MeshHiddenSurfaceRemoval'
+            | 'EyebrowAccessory'
+            | 'EyelashAccessory'
+            | 'MoodAnimation'
+            | 'DynamicHead'
+            | 'CodeSnippet'
+            | 'AdsVideo'
+            | 'OtaUpdate'
+            | 'Screenshot'
+            | 'RuntimePropertySet'
+            | 'StorePreviewVideo'
+            | 'GamePreviewVideo'
+            | 'CreatorExperienceConfig'
+            | 'FaceMakeup'
+            | 'LipMakeup'
+            | 'EyeMakeup';
+        /** @description An asset version. */
+        AssetVersion: {
+            /**
+             * @description The returned resource path of the asset version. Format: `assets/{assetId}/versions/{version}`.
+             * @example assets/123/versions/123
+             */
+            path?: string | null;
+            /**
+             * Format: date-time
+             * @description The timestamp when the asset version was created.
+             */
+            readonly createTime?: string | null;
+            readonly creationContext?: components['schemas']['CreationContext'];
+            readonly moderationResult?: components['schemas']['ModerationResult'];
+            /** @description Indicates whether the asset version is published. If omitted, the version is not published. */
+            published?: boolean;
+        };
+        /** @description Represents an asset. */
+        'AssetsUploadApi.Asset': {
+            /**
+             * @description The returned resource path of the asset. Format: `assets/{assetId}`. Example: `assets/2205400862`.
+             * @example assets/123
+             */
+            path?: string | null;
+            /** @description Revision ID of the asset. Equivalent to `versionNumber`. Every change of the asset automatically commits a new version. The format is an integer string. Example: `1`. */
+            readonly revisionId?: string | null;
+            /**
+             * Format: date-time
+             * @description The creation timestamp of the current revision.
+             */
+            readonly revisionCreateTime?: string | null;
+            /** @description The unique identifier of the asset. Required for [Update Asset](#Assets_UpdateAsset). */
+            assetId?: string;
+            /** @description Display name of the asset. Required for [Create Asset](#Assets_CreateAsset). */
+            displayName?: string | null;
+            /** @description The description of the asset. Limit to 1000 characters. Required for [Create Asset](#Assets_CreateAsset). */
+            description?: string | null;
+            /** @description The asset type. Required for [Create Asset](#Assets_CreateAsset). */
+            assetType?: components['schemas']['AssetsUploadApi.AssetType'];
+            creationContext?: components['schemas']['CreationContext'];
+            readonly moderationResult?: components['schemas']['ModerationResult'];
+            /** @description Whether to publish the asset version created by the request. To check whether the current revision is published, see `isPublished`. */
+            published?: boolean;
+            /** @description The resource path for the icon. The icon must be an image set to [Open Use](https://create.roblox.com/docs/projects/assets/privacy). To create an Open Use image, set `creationContext.assetPrivacy` to `OpenUse` in [Create Asset](#Assets_CreateAsset). */
+            icon?: string | null;
+            /** @description A list of previews, each with an asset path and alt text. Previews must be **Image** assets, except for Place assets, which can have one **GamePreviewVideo**, and for Model, MeshPart, and Plugin assets, which can have one **StorePreviewVideo**. Image previews must be set to [Open Use](https://create.roblox.com/docs/projects/assets/privacy). To create an Open Use image, set `creationContext.assetPrivacy` to `OpenUse` in [Create Asset](#Assets_CreateAsset). */
+            previews?: components['schemas']['Preview'][] | null;
+            state?: components['schemas']['State'];
+            facebookSocialLink?: components['schemas']['SocialLink'];
+            twitterSocialLink?: components['schemas']['SocialLink'];
+            youtubeSocialLink?: components['schemas']['SocialLink'];
+            twitchSocialLink?: components['schemas']['SocialLink'];
+            discordSocialLink?: components['schemas']['SocialLink'];
+            githubSocialLink?: components['schemas']['SocialLink'];
+            robloxSocialLink?: components['schemas']['SocialLink'];
+            guildedSocialLink?: components['schemas']['SocialLink'];
+            devForumSocialLink?: components['schemas']['SocialLink'];
+            tryAssetSocialLink?: components['schemas']['SocialLink'];
+            /** @description Whether the current revision of the asset is published. */
+            readonly isPublished?: boolean;
+        };
         /**
          * @description Type of the Asset.
          * @enum {string}
          */
-        AssetType:
+        'AssetsUploadApi.AssetType':
             | 'Unspecified'
             | 'Image'
             | 'Tshirt'
@@ -56636,67 +57104,6 @@ export interface components {
             | 'AnimatedImage'
             | 'ComputeFunction'
             | 'Voice';
-        /** @description An asset version. */
-        AssetVersion: {
-            /**
-             * @description The returned resource path of the asset version. Format: `assets/{assetId}/versions/{version}`.
-             * @example assets/123/versions/123
-             */
-            path?: string | null;
-            /**
-             * Format: date-time
-             * @description The timestamp when the asset version was created.
-             */
-            readonly createTime?: string | null;
-            readonly creationContext?: components['schemas']['CreationContext'];
-            readonly moderationResult?: components['schemas']['ModerationResult'];
-            /** @description Indicates whether the asset version is published. If omitted, the version is not published. */
-            published?: boolean;
-        };
-        /** @description Represents an asset. */
-        'AssetsUploadApi.Asset': {
-            /**
-             * @description The returned resource path of the asset. Format: `assets/{assetId}`. Example: `assets/2205400862`.
-             * @example assets/123
-             */
-            path?: string | null;
-            /** @description Revision ID of the asset. Equivalent to `versionNumber`. Every change of the asset automatically commits a new version. The format is an integer string. Example: `1`. */
-            readonly revisionId?: string | null;
-            /**
-             * Format: date-time
-             * @description The creation timestamp of the current revision.
-             */
-            readonly revisionCreateTime?: string | null;
-            /** @description The unique identifier of the asset. Required for [Update Asset](#Assets_UpdateAsset). */
-            assetId?: string;
-            /** @description Display name of the asset. Required for [Create Asset](#Assets_CreateAsset). */
-            displayName?: string | null;
-            /** @description The description of the asset. Limit to 1000 characters. Required for [Create Asset](#Assets_CreateAsset). */
-            description?: string | null;
-            /** @description The asset type. Required for [Create Asset](#Assets_CreateAsset). */
-            assetType?: components['schemas']['AssetType'];
-            creationContext?: components['schemas']['CreationContext'];
-            readonly moderationResult?: components['schemas']['ModerationResult'];
-            /** @description Whether to publish the asset version created by the request. To check whether the current revision is published, see `isPublished`. */
-            published?: boolean;
-            /** @description The resource path for the icon. The icon must be an image set to [Open Use](https://create.roblox.com/docs/projects/assets/privacy). To create an Open Use image, set `creationContext.assetPrivacy` to `OpenUse` in [Create Asset](#Assets_CreateAsset). */
-            icon?: string | null;
-            /** @description A list of previews, each with an asset path and alt text. Previews must be **Image** assets, except for Place assets, which can have one **GamePreviewVideo**, and for Model, MeshPart, and Plugin assets, which can have one **StorePreviewVideo**. Image previews must be set to [Open Use](https://create.roblox.com/docs/projects/assets/privacy). To create an Open Use image, set `creationContext.assetPrivacy` to `OpenUse` in [Create Asset](#Assets_CreateAsset). */
-            previews?: components['schemas']['Preview'][] | null;
-            state?: components['schemas']['State'];
-            facebookSocialLink?: components['schemas']['SocialLink'];
-            twitterSocialLink?: components['schemas']['SocialLink'];
-            youtubeSocialLink?: components['schemas']['SocialLink'];
-            twitchSocialLink?: components['schemas']['SocialLink'];
-            discordSocialLink?: components['schemas']['SocialLink'];
-            githubSocialLink?: components['schemas']['SocialLink'];
-            robloxSocialLink?: components['schemas']['SocialLink'];
-            guildedSocialLink?: components['schemas']['SocialLink'];
-            devForumSocialLink?: components['schemas']['SocialLink'];
-            tryAssetSocialLink?: components['schemas']['SocialLink'];
-            /** @description Whether the current revision of the asset is published. */
-            readonly isPublished?: boolean;
-        };
         /** @description Represents a creator. Only one creator ID is set, according to the creator type. */
         'AssetsUploadApi.Creator': {
             /** @description The user ID as a decimal string. Set when the asset is owned by a user. */
@@ -56704,19 +57111,6 @@ export interface components {
             /** @description The group ID as a decimal string. Set when the asset is owned by a group. */
             groupId?: string | null;
             experienceId?: string | null;
-        };
-        /** @description This resource represents a long-running operation that is the result of a network API call. */
-        'AssetsUploadApi.Operation': {
-            /**
-             * @description The server-assigned resource path. The default format is `operations/{operation_id}`.
-             * @example operations/some-operation
-             */
-            path?: string | null;
-            operationId: string;
-            /** @description If `false`, the operation is still in progress. If `true`, the operation is completed. */
-            done?: boolean;
-            error?: components['schemas']['AssetsUploadApi.Status'];
-            response?: components['schemas']['AssetsUploadApi.Asset'];
         };
         /** @description The logical error model explaining the error status. */
         'AssetsUploadApi.Status': {
@@ -57546,6 +57940,25 @@ export interface components {
         CancelTransferRequest: {
             resource: components['schemas']['Resource'];
         };
+        /**
+         * @description Represents the user's capabilities within a channel.
+         *     Details their permissions for submitting reviews, category options, and comments.
+         */
+        Capabilities: {
+            can_submit_review: boolean;
+            can_submit_category_options?: boolean;
+            can_submit_comment?: boolean;
+        };
+        /**
+         * @description Represents the review categories such as upvote, downvote, and star ratings.
+         *     Each category contains a list of review options with IDs and labels.
+         */
+        Category: {
+            type?: string | null;
+            label?: string | null;
+            allows_multiple_selections?: boolean;
+            options: components['schemas']['Option'][] | null;
+        };
         CategoryResponse: {
             /**
              * @description The event category type of an event.
@@ -57569,6 +57982,11 @@ export interface components {
          * @enum {integer}
          */
         ChannelContentPreference: 0 | 1 | 2;
+        /**
+         * @description ID of the channel.
+         * @enum {string}
+         */
+        ChannelId: 'Invalid' | 'ExperienceDiscoveryPage';
         /** @description Request format for POST /v1/channel-preference */
         ChannelPreferenceRequest: {
             /**
@@ -57716,6 +58134,14 @@ export interface components {
             /** @description Gets or sets the eligibility requirement results for the provided creator. */
             eligibilityRequirementResults?: components['schemas']['EligibilityRequirementResult'][] | null;
         };
+        /** @enum {string} */
+        ChildAccessReason:
+            | 'Invalid'
+            | 'NoPermission'
+            | 'SameCreator'
+            | 'OpenUse'
+            | 'Shared'
+            | 'HasPermissionReasonUnspecified';
         /** @description A log entry emitted by a client during a play session. */
         ClientLog: {
             /**
@@ -57780,11 +58206,24 @@ export interface components {
              */
             browserTrackerId?: number | null;
         };
-        'CloudAuthenticationService.Status': {
+        /**
+         * @description Represents configuration for the comment input field in the review form.
+         *     Includes detail likes the label, placeholder text, and character length restrictions.
+         */
+        Comment: {
+            label?: string | null;
+            placeholder_text?: string | null;
             /** Format: int32 */
-            code?: number;
-            message?: string;
-            details?: components['schemas']['Any'][];
+            minimum_length?: number | null;
+            /** Format: int32 */
+            maximum_length?: number | null;
+        };
+        /** @description Request model for reports */
+        CommentReportRequest: {
+            /** @description The report category */
+            category: string;
+            /** @description The report description */
+            description: string;
         };
         /**
          * @description Request body for
@@ -58122,6 +58561,25 @@ export interface components {
             /** @description CustomDashboard is the full dashboard response shape. */
             dashboard?: components['schemas']['CustomDashboard'] | (never | null);
         };
+        /** @description Request model for creating a deep copy. */
+        CreateDeepCopyRequest: {
+            /** @description The CreatorAssetToolingApi.Models.Assets.ExternalSourceAssetIdentifier of the asset that the operation was initiated for. */
+            sourceAssetIdentifier: components['schemas']['ExternalSourceAssetIdentifier'] | null;
+            /**
+             * @description The name that the destination asset will be given.
+             *     If not specified, the source asset name will be used.
+             */
+            destinationAssetName?: string | null;
+        };
+        /** @description Response for creating a deep copy operation. */
+        CreateDeepCopyResponse: {
+            /** @description The type of operation that was created or attempted to be created. */
+            operationType?: components['schemas']['OperationType'];
+            /** @description The unique identifier for the operation. */
+            operationId?: string | null;
+            /** @description The CreatorAssetToolingApi.Models.Responses.CreateDeepCopyResponse.OperationError, if the operation creation failed. */
+            operationError?: components['schemas']['CreatorAssetToolingApi.OperationError'] | null;
+        };
         /** @description Creates a new entry with the value provided. */
         CreateEntryRequest: {
             /**
@@ -58353,6 +58811,15 @@ export interface components {
              */
             idempotencyKey?: string | null;
         };
+        /** @description Represents request model for create review endpoint */
+        CreateReviewRequest: {
+            /** @description Review comment text */
+            comment?: string | null;
+            /** @description Category type (upvote, downvote, 1-star, etc.) */
+            category_type?: components['schemas']['ReviewCategoryType'];
+            /** @description List of category option IDs */
+            category_option_ids?: string[] | null;
+        };
         /** @description Request model for creating a save */
         CreateSaveRequest: {
             /** @description The type of asset being saved */
@@ -58464,6 +58931,128 @@ export interface components {
             creatorType: components['schemas']['CreatorType'];
             /** Format: int64 */
             creatorId: number;
+        };
+        /** @enum {string} */
+        'CreatorAssetToolingApi.AssetType':
+            | 'Invalid'
+            | 'Image'
+            | 'Tshirt'
+            | 'Audio'
+            | 'Mesh'
+            | 'Lua'
+            | 'Html'
+            | 'Text'
+            | 'Hat'
+            | 'Place'
+            | 'Model'
+            | 'Shirt'
+            | 'Pants'
+            | 'Decal'
+            | 'Avatar'
+            | 'Head'
+            | 'Face'
+            | 'Gear'
+            | 'Badge'
+            | 'GroupEmblem'
+            | 'Animation'
+            | 'Arms'
+            | 'Legs'
+            | 'Torso'
+            | 'RightArm'
+            | 'LeftArm'
+            | 'LeftLeg'
+            | 'RightLeg'
+            | 'Package'
+            | 'YoutubeVideo'
+            | 'GamePass'
+            | 'App'
+            | 'Code'
+            | 'Plugin'
+            | 'SolidModel'
+            | 'MeshPart'
+            | 'HairAccessory'
+            | 'FaceAccessory'
+            | 'NeckAccessory'
+            | 'ShoulderAccessory'
+            | 'FrontAccessory'
+            | 'BackAccessory'
+            | 'WaistAccessory'
+            | 'ClimbAnimation'
+            | 'DeathAnimation'
+            | 'FallAnimation'
+            | 'IdleAnimation'
+            | 'JumpAnimation'
+            | 'RunAnimation'
+            | 'SwimAnimation'
+            | 'WalkAnimation'
+            | 'PoseAnimation'
+            | 'LocalizationTableManifest'
+            | 'LocalizationTableTranslation'
+            | 'EmoteAnimation'
+            | 'Video'
+            | 'TexturePack'
+            | 'TshirtAccessory'
+            | 'ShirtAccessory'
+            | 'PantsAccessory'
+            | 'JacketAccessory'
+            | 'SweaterAccessory'
+            | 'ShortsAccessory'
+            | 'LeftShoeAccessory'
+            | 'RightShoeAccessory'
+            | 'DressSkirtAccessory'
+            | 'FontFamily'
+            | 'FontFace'
+            | 'MeshHiddenSurfaceRemoval'
+            | 'EyebrowAccessory'
+            | 'EyelashAccessory'
+            | 'MoodAnimation'
+            | 'DynamicHead'
+            | 'CodeSnippet'
+            | 'AdsVideo'
+            | 'OtaUpdate'
+            | 'Screenshot'
+            | 'RuntimePropertySet'
+            | 'StorePreviewVideo'
+            | 'GamePreviewVideo'
+            | 'CreatorExperienceConfig';
+        /** @description Representation of an asset creator. */
+        'CreatorAssetToolingApi.Creator': {
+            /**
+             * Format: int64
+             * @description The ID of the creator.
+             */
+            creatorId: number;
+            /** @description The type of the creator. */
+            creatorType: components['schemas']['CreatorType'];
+        };
+        /**
+         * @description Enum for customized error code in error responses.
+         * @enum {string}
+         */
+        'CreatorAssetToolingApi.ErrorCode':
+            | 'UnknownError'
+            | 'InvalidRequest'
+            | 'AssetNotFound'
+            | 'NotAuthorizedForOperation'
+            | 'AssetTypeNotEnabled'
+            | 'NotEnrolledInAssetPrivacy'
+            | 'NotAllowedToPublishSourceAsset'
+            | 'AssetNameModerated'
+            | 'UnableToDeepCopyAllExpectedDependencies'
+            | 'MaterialVariantPresent'
+            | 'BaseWrapPresent'
+            | 'OperationAlreadyInProgress';
+        /** @description The operation error object for results. */
+        'CreatorAssetToolingApi.OperationError': {
+            /** @description The customized operation error code. */
+            operationErrorCode: components['schemas']['CreatorAssetToolingApi.ErrorCode'];
+            /** @description The human-readable operation error message. */
+            operationErrorMessage?: string | null;
+        };
+        /** @description The operation error object for responses. */
+        'CreatorAssetToolingApi.OperationErrorResponse': {
+            /** @description The operation error object. */
+            operationError?: components['schemas']['CreatorAssetToolingApi.OperationError'] | null;
         };
         /**
          * @description Sort direction for list queries.
@@ -59637,6 +60226,16 @@ export interface components {
         } | null;
         /** @description A join request ID. */
         DeclineGroupJoinRequestRequest: Record<string, never>;
+        /** @description Represents the result of a successful deep copy operation. */
+        DeepCopiedAsset: {
+            /** @description The CreatorAssetToolingApi.Models.Assets.ExternalSourceAssetIdentifier of the source asset that was deeply copied. */
+            sourceAssetIdentifier: components['schemas']['ExternalSourceAssetIdentifier'] | null;
+            /**
+             * Format: int64
+             * @description The ID of the destination asset that was created.
+             */
+            destinationAssetId: number;
+        };
         /** @description Response to delete a custom matchmaking signal. */
         DeleteCustomMatchmakingSignalResponse: {
             scoringConfiguration: components['schemas']['MatchmakingScoringConfiguration'];
@@ -59794,6 +60393,47 @@ export interface components {
              *     items.
              */
             readId?: string | null;
+        };
+        /**
+         * @description This resource represents a long-running operation that is the result of a
+         *     network API call.
+         */
+        'Dmaas.Operation': {
+            /**
+             * @description The server-assigned path, which is only unique within the same service that
+             *     originally returns it. If you use the default HTTP mapping, the
+             *     `path` should be a resource path ending with `operations/{unique_id}`.
+             */
+            path?: string;
+            /**
+             * @description Service-specific metadata associated with the operation.  It typically
+             *     contains progress information and common metadata such as create time.
+             *     Some services might not provide such metadata.  Any method that returns a
+             *     long-running operation should document the metadata type, if any.
+             */
+            metadata?: components['schemas']['GoogleProtobufAny'];
+            /**
+             * @description If the value is `false`, it means the operation is still in progress.
+             *     If `true`, the operation is completed, and either `error` or `response` is
+             *     available.
+             */
+            done?: boolean;
+            /**
+             * @description The error result of the operation in case of failure or cancellation.
+             *     Mutually exclusive with `response`.
+             */
+            error?: components['schemas']['Status'];
+            /**
+             * @description The normal response of the operation in case of success.  If the original
+             *     method returns no data on success, such as `Delete`, the response is
+             *     `google.protobuf.Empty`.  If the original method is standard
+             *     `Get`/`Create`/`Update`, the response should be the resource.  For other
+             *     methods, the response should have the type `XxxResponse`, where `Xxx`
+             *     is the original method name.  For example, if the original method name
+             *     is `TakeSnapshot()`, the inferred response type is
+             *     `TakeSnapshotResponse`. Mutually exclusive with `error`.
+             */
+            response?: components['schemas']['GoogleProtobufAny'];
         };
         /** @description Response model containing the draft hash. */
         DraftHashResponse: {
@@ -60018,6 +60658,54 @@ export interface components {
          * @enum {string}
          */
         ExitReason: 'Crashed' | 'Ended' | 'Active';
+        /** @description Response model for experience review */
+        ExperienceReview: {
+            /** @description ID of the review */
+            id: string;
+            /**
+             * Format: int64
+             * @description The asset id the review is for
+             */
+            asset_id: number;
+            /**
+             * Format: int32
+             * @description The asset version the review is for
+             */
+            asset_version: number;
+            /** @description The text of the comment */
+            comment: string;
+            /** @description Category type of the comment */
+            category_type: string;
+            /** @description List of category options of the comment */
+            category_option_ids: string[];
+            /** @description Metadata associated with the review */
+            metadata: components['schemas']['ExperienceReviewMetadata'];
+            /**
+             * Format: int64
+             * @description The time the comment was created in UTC
+             */
+            created_utc: number;
+        };
+        /** @description Response model for experience review lists */
+        ExperienceReviewListResponse: {
+            /** @description List of reviews for the current page */
+            reviews: components['schemas']['ExperienceReview'][];
+            /** @description The pagination cursor */
+            next_cursor: string;
+            /** @description Whether more reviews exist */
+            has_more: boolean;
+        };
+        /** @description Response model for experience review metadata */
+        ExperienceReviewMetadata: {
+            /** @description Operating system type of reporting user. Example: iOS/Android/Windows/OSX/... */
+            operating_system_type: string;
+            /** @description Device type of reporting user. Example: Phone/Tablet/Computer/.. */
+            device_type: string;
+            /** @description Whether the reviewer is new to the experience */
+            is_new_user?: boolean | null;
+            /** @description Whether the reviewer is a paying user */
+            is_paying_user?: boolean | null;
+        };
         /** @description Application-layer error emitted on a failed experiment operation. */
         ExperimentApiError: {
             /**
@@ -60384,6 +61072,25 @@ export interface components {
              *     EXPERIMENT_PRODUCT_TYPE_MATCHMAKING
              */
             productType?: components['schemas']['ExperimentProductType'];
+        };
+        /**
+         * @description External representation of a source asset.
+         *
+         *     Unlike the CreatorAssetToolingApi.Models.Assets.InternalSourceAssetIdentifier, this representation does not require the version number.
+         *     If the version number is not specified, the latest version will be used.
+         */
+        ExternalSourceAssetIdentifier: {
+            /**
+             * Format: int64
+             * @description The ID of the asset that the operation was initiated for.
+             */
+            sourceAssetId: number;
+            /**
+             * Format: int32
+             * @description The version of the asset that the operation was initiated for.
+             *     If not specified, the latest version will be used.
+             */
+            sourceAssetVersionNumber?: number | null;
         };
         /**
          * @description The featuring status of a virtual event.
@@ -60964,9 +61671,79 @@ export interface components {
             /** @description Gets or sets the account settings. */
             account: components['schemas']['Account'];
         };
+        /** @description Paginated response for the asset dependencies endpoint. */
+        GetAssetDependenciesPageResponse: {
+            /** @description The dependency results for the current page. */
+            results: components['schemas']['GetAssetDependenciesResult'][] | null;
+            /**
+             * Format: int32
+             * @description The version number of the source asset that the dependencies were fetched for.
+             *     This is the resolved version (i.e., the latest published version if none was specified on the request).
+             */
+            sourceAssetVersionNumber: number;
+            /** @description Whether there are more results after this page. */
+            hasMore?: boolean;
+            /** @description Token to pass for the next page, or null if no more results. */
+            nextPageToken?: string | null;
+        };
+        /** @description Request model for getting the dependencies of an asset with pagination. */
+        GetAssetDependenciesRequest: {
+            /** @description The CreatorAssetToolingApi.Models.Assets.ExternalSourceAssetIdentifier of the asset that the dependencies should be returned for. */
+            sourceAssetIdentifier: components['schemas']['ExternalSourceAssetIdentifier'] | null;
+            /**
+             * Format: int32
+             * @description The maximum number of results per page (1-500).
+             */
+            pageSize: number;
+            /** @description Cursor from a previous response for fetching the next page. Null for the first page. */
+            pageToken?: string | null;
+            /** @description Optional filter. At most one field should be set. */
+            filter?: components['schemas']['AssetDependenciesChildFilter'] | null;
+        };
+        /** @description Individual asset dependency response object. */
+        GetAssetDependenciesResult: {
+            /** @description The details of the dependent asset. */
+            assetId: components['schemas']['AssetDetails'] | null;
+            /** @description The access status of the dependent asset. */
+            accessStatus: components['schemas']['AccessStatus'];
+            /** @description The reason this child is accessed by the parent (relationship metadata from the dependency record). */
+            accessReason?: components['schemas']['ChildAccessReason'] | null;
+        };
+        /**
+         * @description Represents the response model for retrieving channel information for a given user and asset.
+         *     Includes details about the channel, asset, capabilities, categories, comment, and review form metadata.
+         */
+        GetChannelInformationResponse: {
+            /** @description ID of the channel. */
+            channel_id: components['schemas']['ChannelId'];
+            /** Format: int64 */
+            asset_id: number;
+            /**
+             * @description Represents the user's capabilities within a channel.
+             *     Details their permissions for submitting reviews, category options, and comments.
+             */
+            capabilities: components['schemas']['Capabilities'] | null;
+            categories?: components['schemas']['Category'][] | null;
+            /**
+             * @description Represents configuration for the comment input field in the review form.
+             *     Includes detail likes the label, placeholder text, and character length restrictions.
+             */
+            comment?: components['schemas']['Comment'] | null;
+            /** @description Represents metadata for the review submission form, including disclaimers and button labels. */
+            metadata?: components['schemas']['Metadata'] | null;
+        };
         GetDashboardResponse: {
             /** @description CustomDashboard is the full dashboard response shape. */
             dashboard?: components['schemas']['CustomDashboard'] | (never | null);
+        };
+        /** @description Response for a deep copy operation status query. */
+        GetDeepCopyOperationStatusResponse: {
+            /** @description The status of the operation. */
+            status: components['schemas']['OperationStatus'];
+            /** @description The result of the operation, if the operation succeeded. */
+            result?: components['schemas']['DeepCopiedAsset'] | null;
+            /** @description The operation error, if the operation failed. */
+            operationError?: components['schemas']['CreatorAssetToolingApi.OperationError'] | null;
         };
         /**
          * @description Response body for
@@ -61062,6 +61839,24 @@ export interface components {
             /** @description Indicates whether joining games from this response is restricted. */
             gameJoinRestricted?: boolean;
         };
+        GetRequirementsResponse: {
+            /** @description Fields related to publishing */
+            publishing?: components['schemas']['PublishingModel'] | null;
+            /** @description Fields related to verification */
+            verification?: components['schemas']['VerificationModel'] | null;
+            /** @description Fields related to seller onboarding requirements */
+            sellerOnboarding?: components['schemas']['SellerOnboardingModel'] | null;
+            /** @description Fields related to pricing requirements */
+            pricing?: components['schemas']['PricingModel'] | null;
+            /** @description Fields related to open use requirements */
+            openUse?: components['schemas']['OpenUseModel'] | null;
+            /** @description Fields related to special Creator Store roles that the user may have */
+            roles?: components['schemas']['RolesModel'] | null;
+            /** @description Fields related to asset config metadata requirements (e.g. social links) */
+            assetConfigMetadata?: components['schemas']['AssetConfigMetadataModel'] | null;
+            /** @description A collection of quotas */
+            quotas?: components['schemas']['QuotaModel'][] | null;
+        };
         /** @description Response model for getting saves */
         GetSavesResponse: {
             /**
@@ -61102,6 +61897,19 @@ export interface components {
              */
             enabled?: boolean | null;
         };
+        /** @description Request model for getting the status of an operation. */
+        GetStatusRequest: {
+            /** @description The ID of the source target to copy from. */
+            operationType?: components['schemas']['OperationType'];
+            /** @description The Operation ID, if available. */
+            operationId?: string | null;
+            /**
+             * @description The CreatorAssetToolingApi.Models.Assets.ExternalSourceAssetIdentifier of the asset that the operation status is being requested for.
+             *
+             *     Used as a fallback to identify the operation if the Operation ID is not available.
+             */
+            sourceAssetIdentifier?: components['schemas']['ExternalSourceAssetIdentifier'] | null;
+        };
         /** @description Get Update Status response. */
         GetUpdateStatusResponse: {
             /** @description The status of the game update. */
@@ -61123,10 +61931,8 @@ export interface components {
             message?: string | null;
             readonly details?: components['schemas']['Google.Protobuf.WellKnownTypes.Any'][] | null;
         };
-        /** @description Contains an arbitrary serialized message along with a @type that describes the type of the serialized message. */
         GoogleProtobufAny: {
-            /** @description The type of the serialized message. */
-            '@type'?: string;
+            '@type': string;
         } & {
             [key: string]: unknown;
         };
@@ -61926,10 +62732,7 @@ export interface components {
              * @example universes/123/places/123/instances/0123456789abcdef0123456789abcdef
              */
             path?: string;
-            /**
-             * @description whether the instance has any children instance
-             * @example true
-             */
+            /** @description whether the instance has any children instance */
             readonly hasChildren?: boolean;
             /** @description the property details of the instance */
             engineInstance?: components['schemas']['roblox.engine.Instance'];
@@ -62517,12 +63320,12 @@ export interface components {
              * @description The LuauExecutionSessionTaskLogs from the specified
              *     LuauExecutionSessionTask.
              */
-            luauExecutionSessionTaskLogs?: components['schemas']['LuauExecutionSessionTaskLog'][];
+            luauExecutionSessionTaskLogs?: components['schemas']['LuauExecutionSessionTaskLog'][] | null;
             /**
              * @description A token that you can send as a `pageToken` parameter to retrieve the next
              *     page. If this field is omitted, there are no subsequent pages.
              */
-            nextPageToken?: string;
+            nextPageToken?: string | null;
         };
         /** @description The response for listing matchmaking player attribute definitions. */
         ListMatchmakingPlayerAttributeDefinitionsResponse: {
@@ -62618,6 +63421,31 @@ export interface components {
             doubleValue?: number | null;
             stringValue?: string | null;
         };
+        /** @description A single log message along with its associated metadata */
+        LogMessage: {
+            /** @description The log message */
+            message?: string | null;
+            /**
+             * Format: date-time
+             * @description The time at which the log message was produced
+             * @example 2023-07-05T12:34:56Z
+             */
+            createTime?: string | null;
+            /**
+             * @description The `MessageType` of the log message.
+             *
+             *     MESSAGE_TYPE_UNSPECIFIED
+             *
+             *     OUTPUT
+             *
+             *     INFO
+             *
+             *     WARNING
+             *
+             *     ERROR
+             */
+            messageType?: components['schemas']['LuauExecutionSessionTaskLogMessageType'];
+        };
         /**
          * Format: int32
          * @description Defines the various log severity types with values:
@@ -62675,40 +63503,36 @@ export interface components {
              *     * `universes/{universe_id}/places/{place_id}/versions/{place_version_id}/luau-execution-sessions/{luau_execution_session_id}/tasks/{luau_execution_session_task_id}`
              * @example universes/123/places/123/luau-execution-session-tasks/123e4567-e89b-12d3-a456-426655440000
              */
-            path?: string;
+            path?: string | null;
             /**
              * Format: date-time
              * @description Time when this task was created.
              * @example 2023-07-05T12:34:56Z
              */
-            readonly createTime?: string;
+            readonly createTime?: string | null;
             /**
              * Format: date-time
              * @description Time when this task's state last changed.
              * @example 2023-07-05T12:34:56Z
              */
-            readonly updateTime?: string;
+            readonly updateTime?: string | null;
             /** @description The user that created the API key that was used to create this task. */
-            readonly user?: string;
+            readonly user?: string | null;
             /**
-             * Format: enum
              * @description The task's state. See the State enum for information about each possible
              *     value.
              *
-             *     Possible values:
+             *     QUEUED
              *
-             *       | Value | Description |
-             *       | --- | --- |
-             *       | STATE_UNSPECIFIED | UNSPECIFIED |
-             *       | QUEUED | The Task is waiting to be processed. |
-             *       | PROCESSING | The Task has been picked up for processing. |
-             *       | CANCELLED | The Task has been stopped by the user. |
-             *       | COMPLETE | The Task has finished processing. The output field contains the output. |
-             *       | FAILED | The Task failed. The error field contains details about the error. |
-             * @example STATE_UNSPECIFIED
-             * @enum {string}
+             *     PROCESSING
+             *
+             *     CANCELLED
+             *
+             *     COMPLETE
+             *
+             *     FAILED
              */
-            readonly state?: 'STATE_UNSPECIFIED' | 'QUEUED' | 'PROCESSING' | 'CANCELLED' | 'COMPLETE' | 'FAILED';
+            readonly state?: components['schemas']['LuauExecutionSessionTaskState'];
             /**
              * @description The script to be run as part of this task.
              *
@@ -62719,8 +63543,10 @@ export interface components {
              *     local y = 4
              *     return x + y
              *     ```
+             *
+             *     The `BASIC` view excludes the `script` field.
              */
-            script?: string;
+            script?: string | null;
             /**
              * Format: duration
              * @description Limit for how long the script can run.
@@ -62731,23 +63557,23 @@ export interface components {
              *     Defaults to 5 minutes.
              * @example 3s
              */
-            timeout?: string;
+            timeout?: string | null;
             /**
              * @description Present when the task execution fails. Contains details about the error
              *     that caused the failure.
              */
-            error?: components['schemas']['LuauExecutionSessionTask_Error'];
+            error?: components['schemas']['LuauExecutionSessionTaskError'] | null;
             /**
              * @description Present when the task execution succeeds. Contains the output of the
              *     execution.
              */
-            output?: components['schemas']['LuauExecutionSessionTask_Output'];
+            output?: components['schemas']['LuauExecutionSessionTaskOutput'] | null;
             /**
              * @description Resource path of the binary input to this task. See the documentation for
              *     the
              *     `LuauExecutionSessionTaskBinaryInput` resource for usage details.
              */
-            binaryInput?: string;
+            binaryInput?: string | null;
             /**
              * @description If set to true, allows the task to output a large binary object in addition
              *     to standard return values.
@@ -62782,7 +63608,7 @@ export interface components {
              * @description URI for the binary output of this task. See the `enableBinaryOutput` field
              *     for usage details.
              */
-            readonly binaryOutputUri?: string;
+            readonly binaryOutputUri?: string | null;
         };
         /**
          * @description Represents a large binary input that can be given to a
@@ -62804,7 +63630,7 @@ export interface components {
          *     ```
          *
          *     Each `LuauExecutionSessionTaskBinaryInput` is valid for 15 minutes from the
-         *     time of creation. Within that time, in desired, you can use it to create
+         *     time of creation. Within that time, if desired, you can use it to create
          *     multiple tasks for the same universe.
          *
          *     The uploaded binary object must be no larger than 100 MiB.
@@ -62817,7 +63643,7 @@ export interface components {
              *     `universes/{universe_id}/luau-execution-session-task-binary-inputs/{luau_execution_session_task_binary_input_id}`
              * @example universes/123/luau-execution-session-task-binary-inputs/123e4567-e89b-12d3-a456-426655440000
              */
-            path?: string;
+            path?: string | null;
             /**
              * Format: int64
              * @description The size of the binary input object to be uploaded.
@@ -62826,8 +63652,47 @@ export interface components {
              */
             size?: number;
             /** @description Upload the binary input object using this URI. */
-            readonly uploadUri?: string;
+            readonly uploadUri?: string | null;
         };
+        /** @description Contains error details in case of failed execution. */
+        LuauExecutionSessionTaskError: {
+            /**
+             * @description An error code indicating the category of the error.
+             *
+             *     ERROR_CODE_UNSPECIFIED
+             *
+             *     SCRIPT_ERROR
+             *
+             *     DEADLINE_EXCEEDED
+             *
+             *     OUTPUT_SIZE_LIMIT_EXCEEDED
+             *
+             *     INTERNAL_ERROR
+             */
+            readonly code?: components['schemas']['LuauExecutionSessionTaskErrorCode'];
+            /** @description An error message containing more details about the error. */
+            readonly message?: string | null;
+        };
+        /**
+         * @description Indicates the category of a task execution error.
+         *
+         *     ERROR_CODE_UNSPECIFIED
+         *
+         *     SCRIPT_ERROR
+         *
+         *     DEADLINE_EXCEEDED
+         *
+         *     OUTPUT_SIZE_LIMIT_EXCEEDED
+         *
+         *     INTERNAL_ERROR
+         * @enum {string}
+         */
+        LuauExecutionSessionTaskErrorCode:
+            | 'ERROR_CODE_UNSPECIFIED'
+            | 'SCRIPT_ERROR'
+            | 'DEADLINE_EXCEEDED'
+            | 'OUTPUT_SIZE_LIMIT_EXCEEDED'
+            | 'INTERNAL_ERROR';
         /**
          * @description Represents a chunk of log messages generated by a
          *     `LuauExecutionSessionTask`.
@@ -62848,7 +63713,7 @@ export interface components {
              *     * `universes/{universe_id}/places/{place_id}/versions/{place_version_id}/luau-execution-sessions/{luau_execution_session_id}/tasks/{luau_execution_session_task_id}/logs/{luau_execution_session_task_log_id}`
              * @example universes/123/places/123/luau-execution-session-tasks/123e4567-e89b-12d3-a456-426655440000/logs/123
              */
-            path?: string;
+            path?: string | null;
             /**
              * @description A list of log messages generated by the task execution.
              *     Each call to the Luau `print()` function from the task's script's code
@@ -62856,7 +63721,7 @@ export interface components {
              *     newlines. This field is populated when the View is FLAT (which is the
              *     default).
              */
-            readonly messages?: string[];
+            readonly messages?: string[] | null;
             /**
              * @description A list of log messages generated by the task execution and associated
              *     metadata.
@@ -62864,72 +63729,65 @@ export interface components {
              *     results in a single list item here, even if the message itself contains
              *     newlines. This field is populated when the View is STRUCTURED.
              */
-            readonly structuredMessages?: components['schemas']['LuauExecutionSessionTaskLog_LogMessage'][];
+            readonly structuredMessages?: components['schemas']['LogMessage'][] | null;
         };
-        /** @description A single log message along with its associated metadata */
-        LuauExecutionSessionTaskLog_LogMessage: {
-            /** @description The log message */
-            message?: string;
-            /**
-             * Format: date-time
-             * @description The time at which the log message was produced
-             * @example 2023-07-05T12:34:56Z
-             */
-            createTime?: string;
-            /**
-             * Format: enum
-             * @description The `MessageType` of the log message.
-             *
-             *     Possible values:
-             *
-             *       | Value | Description |
-             *       | --- | --- |
-             *       | MESSAGE_TYPE_UNSPECIFIED | UNSPECIFIED |
-             *       | OUTPUT | Corresponds to the `MessageOutput` enum value of the engine API. |
-             *       | INFO | Corresponds to the `MessageInfo` enum value of the engine API. |
-             *       | WARNING | Corresponds to the `MessageWarning` enum value of the engine API. |
-             *       | ERROR | Corresponds to the `MessageError` enum value of the engine API. |
-             * @example MESSAGE_TYPE_UNSPECIFIED
-             * @enum {string}
-             */
-            messageType?: 'MESSAGE_TYPE_UNSPECIFIED' | 'OUTPUT' | 'INFO' | 'WARNING' | 'ERROR';
-        };
-        /** @description Contains error details in case of failed execution. */
-        LuauExecutionSessionTask_Error: {
-            /**
-             * Format: enum
-             * @description An error code indicating the category of the error.
-             *
-             *     Possible values:
-             *
-             *       | Value | Description |
-             *       | --- | --- |
-             *       | ERROR_CODE_UNSPECIFIED | UNSPECIFIED |
-             *       | SCRIPT_ERROR | The task's script raised an unhandled error. |
-             *       | DEADLINE_EXCEEDED | The task exceeded the maximum allowed execution duration. |
-             *       | OUTPUT_SIZE_LIMIT_EXCEEDED | The task's outputs were too large. |
-             *       | INTERNAL_ERROR | The Task failed due to an internal system error. |
-             * @example ERROR_CODE_UNSPECIFIED
-             * @enum {string}
-             */
-            readonly code?:
-                | 'ERROR_CODE_UNSPECIFIED'
-                | 'SCRIPT_ERROR'
-                | 'DEADLINE_EXCEEDED'
-                | 'OUTPUT_SIZE_LIMIT_EXCEEDED'
-                | 'INTERNAL_ERROR';
-            /** @description An error message containing more details about the error. */
-            readonly message?: string;
-        };
+        /**
+         * @description The type of a structured log message.
+         *
+         *     MESSAGE_TYPE_UNSPECIFIED
+         *
+         *     OUTPUT
+         *
+         *     INFO
+         *
+         *     WARNING
+         *
+         *     ERROR
+         * @enum {string}
+         */
+        LuauExecutionSessionTaskLogMessageType: 'MESSAGE_TYPE_UNSPECIFIED' | 'OUTPUT' | 'INFO' | 'WARNING' | 'ERROR';
+        /**
+         * @description View of a luau execution session task log.
+         *
+         *     FLAT
+         *
+         *     STRUCTURED
+         * @enum {string}
+         */
+        LuauExecutionSessionTaskLogView: 'FLAT' | 'STRUCTURED';
         /** @description Contains the output of a task's execution. */
-        LuauExecutionSessionTask_Output: {
+        LuauExecutionSessionTaskOutput: {
             /**
              * @description Return values from the script that was run. Return values that are not
              *     JSON serializable (such as Data Model Instances) will be returned as
              *     nulls.
              */
-            readonly results?: components['schemas']['GoogleProtobufValue'][];
+            readonly results?: unknown[] | null;
         };
+        /**
+         * @description A task's state.
+         *
+         *     QUEUED
+         *
+         *     PROCESSING
+         *
+         *     CANCELLED
+         *
+         *     COMPLETE
+         *
+         *     FAILED
+         * @enum {string}
+         */
+        LuauExecutionSessionTaskState: 'QUEUED' | 'PROCESSING' | 'CANCELLED' | 'COMPLETE' | 'FAILED';
+        /**
+         * @description View of a luau execution session task.
+         *
+         *     BASIC
+         *
+         *     FULL
+         * @enum {string}
+         */
+        LuauExecutionSessionTaskView: 'BASIC' | 'FULL';
         /**
          * @description Represents a product in the Creator Store. This resource is used to manage
          *     distribution and pricing of assets on the Creator Store.
@@ -63118,6 +63976,8 @@ export interface components {
             /** @description The quantity of currency. */
             quantity?: components['schemas']['MarketplaceFiatService.Decimal'];
         };
+        /** @enum {string} */
+        MarketplaceType: 'Invalid' | 'Creator';
         /** @description Matchmaking attribute aggregation object for matchmaking rules. */
         MatchmakingAttributeAggregation: {
             aggregationFunction?: components['schemas']['AttributeAggregationFunction'];
@@ -63482,6 +64342,13 @@ export interface components {
              */
             readonly count?: number;
         };
+        /** @description Represents metadata for the review submission form, including disclaimers and button labels. */
+        Metadata: {
+            form_title_label?: string | null;
+            disclaimer_label?: string | null;
+            submit_button_label?: string | null;
+            cancel_button_label?: string | null;
+        };
         /**
          * @description The time granularity of metric data points in a query.
          * @enum {string}
@@ -63758,45 +64625,6 @@ export interface components {
              */
             createdTime?: string | null;
         };
-        /**
-         * @description This resource represents a long-running operation that is the result of a
-         *     network API call.
-         */
-        'OCV2.Operations.Operation': {
-            /**
-             * @description The server-assigned path, which is only unique within the same service that
-             *     originally returns it. If you use the default HTTP mapping, the
-             *     `path` should be a resource path ending with `operations/{unique_id}`.
-             */
-            path?: string;
-            /**
-             * @description Service-specific metadata associated with the operation.  It typically
-             *     contains progress information and common metadata such as create time.
-             *     Some services might not provide such metadata.  Any method that returns a
-             *     long-running operation should document the metadata type, if any.
-             */
-            metadata?: components['schemas']['GoogleProtobufAny'];
-            /**
-             * @description If the value is `false`, it means the operation is still in progress.
-             *     If `true`, the operation is completed, and either `error` or `response` is
-             *     available.
-             * @example true
-             */
-            done?: boolean;
-            /** @description The error result of the operation in case of failure or cancellation. */
-            error?: components['schemas']['Status'];
-            /**
-             * @description The normal response of the operation in case of success.  If the original
-             *     method returns no data on success, such as `Delete`, the response is
-             *     `google.protobuf.Empty`.  If the original method is standard
-             *     `Get`/`Create`/`Update`, the response should be the resource.  For other
-             *     methods, the response should have the type `XxxResponse`, where `Xxx`
-             *     is the original method name.  For example, if the original method name
-             *     is `TakeSnapshot()`, the inferred response type is
-             *     `TakeSnapshotResponse`.
-             */
-            response?: components['schemas']['GoogleProtobufAny'];
-        };
         /** @description Provides a summary of the mesh characteristics of an object, such as triangle and vertex counts. */
         ObjectMeshSummary: {
             /**
@@ -63915,50 +64743,30 @@ export interface components {
             /** @description A list of messages that carry the error details.  There is a common set of message types for APIs to use. */
             details?: unknown[] | null;
         };
+        OpenUseModel: {
+            /** @description A list of any fiat open use requirements in place */
+            restrictions?: components['schemas']['Restriction'][] | null;
+            /** @description True if open use is allowed */
+            isAllowed?: boolean;
+        };
         /**
          * @description Operating system a session was played on. Sent and returned as Unknown, Android, iOS, Windows,
          *     OSX, Xbox, or PlayStation.
          * @enum {string}
          */
         OperatingSystem: 'Unknown' | 'Android' | 'iOS' | 'Windows' | 'OSX' | 'Xbox' | 'PlayStation';
-        /**
-         * @description This resource represents a long-running operation that is the result of a
-         *     network API call.
-         */
+        /** @description This resource represents a long-running operation that is the result of a network API call. */
         Operation: {
             /**
-             * @description The server-assigned path, which is only unique within the same service that
-             *     originally returns it. If you use the default HTTP mapping, the
-             *     `path` should be a resource path ending with `operations/{unique_id}`.
+             * @description The server-assigned resource path. The default format is `operations/{operation_id}`.
+             * @example operations/some-operation
              */
-            path?: string;
-            /**
-             * @description Service-specific metadata associated with the operation.  It typically
-             *     contains progress information and common metadata such as create time.
-             *     Some services might not provide such metadata.  Any method that returns a
-             *     long-running operation should document the metadata type, if any.
-             */
-            metadata?: components['schemas']['GoogleProtobufAny'];
-            /**
-             * @description If the value is `false`, it means the operation is still in progress.
-             *     If `true`, the operation is completed, and either `error` or `response` is
-             *     available.
-             * @example true
-             */
+            path?: string | null;
+            operationId: string;
+            /** @description If `false`, the operation is still in progress. If `true`, the operation is completed. */
             done?: boolean;
-            /** @description The error result of the operation in case of failure or cancellation. */
-            error?: components['schemas']['Status'];
-            /**
-             * @description The normal response of the operation in case of success.  If the original
-             *     method returns no data on success, such as `Delete`, the response is
-             *     `google.protobuf.Empty`.  If the original method is standard
-             *     `Get`/`Create`/`Update`, the response should be the resource.  For other
-             *     methods, the response should have the type `XxxResponse`, where `Xxx`
-             *     is the original method name.  For example, if the original method name
-             *     is `TakeSnapshot()`, the inferred response type is
-             *     `TakeSnapshotResponse`.
-             */
-            response?: components['schemas']['GoogleProtobufAny'];
+            error?: components['schemas']['AssetsUploadApi.Status'];
+            response?: components['schemas']['AssetsUploadApi.Asset'];
         };
         /** @description A completed long-running operation that failed with an error. */
         OperationError: {
@@ -63991,6 +64799,16 @@ export interface components {
             done?: boolean;
             metadata?: components['schemas']['OperationMetadata'];
         };
+        /**
+         * @description Enum for operation status.
+         * @enum {string}
+         */
+        OperationStatus: 'InProgress' | 'Succeeded' | 'PartiallySucceeded' | 'Failed';
+        /**
+         * @description Enum for operation type.
+         * @enum {string}
+         */
+        OperationType: 'DeepCopy';
         /**
          * @description Current operational status reported on an experiment or an async operation performed on one.
          *
@@ -64026,6 +64844,11 @@ export interface components {
             | 'OPERATIONAL_STATUS_RAMPING_UP'
             | 'OPERATIONAL_STATUS_SYNCING'
             | 'OPERATIONAL_STATUS_ROLLING_OUT';
+        /** @description Represents a review option within a category, containing an identifier and a label. */
+        Option: {
+            id: string | null;
+            label: string | null;
+        };
         /** @description A key-value entry in an ordered data store. */
         OrderedDataStoreEntry: {
             /**
@@ -64957,6 +65780,15 @@ export interface components {
             playerAttribute?: components['schemas']['MatchmakingAttributeReference'];
             curveType?: components['schemas']['MatchmakingSignalCurveType'];
         };
+        /** @description Standard error response model. */
+        'PlayerGeneratedReviewsService.ErrorResponse': {
+            /** @description The error code. */
+            code: components['schemas']['ReviewsError'];
+            /** @description The error message. */
+            message?: string | null;
+            /** @description The error detail. */
+            detail?: string | null;
+        };
         /** @description The player numerical signal configuration. */
         PlayerNumericalSignalConfiguration: {
             playerAttribute?: components['schemas']['MatchmakingAttributeReference'];
@@ -65064,6 +65896,12 @@ export interface components {
         };
         /** @enum {string} */
         PricingFeature: 'Invalid' | 'PriceOptimization' | 'UserFixedPrice' | 'RegionalPricing';
+        PricingModel: {
+            /** @description A list of any fiat pricing requirements in place */
+            restrictions?: components['schemas']['Restriction'][] | null;
+            /** @description True if pricing is allowed */
+            isAllowed?: boolean;
+        };
         /** @enum {string} */
         PrivateServerInviteResponseType:
             | 'Invalid'
@@ -65465,6 +66303,14 @@ export interface components {
          * @enum {integer}
          */
         PublishStatus: 0 | 1 | 2;
+        PublishingModel: {
+            /** @description A list of any publishing restrictions in place */
+            restrictions?: components['schemas']['Restriction'][] | null;
+            /** @description A list of allowed asset sub types */
+            allowedSubTypes?: components['schemas']['AssetSubType'][] | null;
+            /** @description True if publishing is allowed */
+            isAllowed?: boolean;
+        };
         /** @description QueryBenchmarkResult is the response object for the benchmark query. */
         QueryBenchmarkResult: {
             /** @description The benchmark series, one per percentile. */
@@ -65552,6 +66398,27 @@ export interface components {
              */
             objective?: 'BENCHMARK_OBJECTIVE_INVALID' | 'BENCHMARK_OBJECTIVE_MAXIMIZE' | 'BENCHMARK_OBJECTIVE_MINIMIZE';
         };
+        /** @enum {string} */
+        QuotaDurationType: 'Invalid' | 'Month' | 'Day';
+        QuotaModel: {
+            /** @description Quota duration */
+            duration?: components['schemas']['QuotaDurationType'];
+            /**
+             * Format: int64
+             * @description The quota usage
+             */
+            usage?: number;
+            /**
+             * Format: int64
+             * @description The quota capacity
+             */
+            capacity?: number;
+            /**
+             * Format: date-time
+             * @description The expiration time, if any
+             */
+            expirationTime?: string | null;
+        };
         /**
          * @description Quota type.
          * @enum {string}
@@ -65638,6 +66505,16 @@ export interface components {
             | 'JourneysConfig'
             | 'AntiCheatConfig'
             | 'DataCaptureConfig';
+        /** @enum {string} */
+        RequirementCheck:
+            | 'Invalid'
+            | 'SellerOnboarding'
+            | 'Publishing'
+            | 'Pricing'
+            | 'Roles'
+            | 'Sharing'
+            | 'OpenUse'
+            | 'AssetConfig';
         Resource: {
             resourceType: components['schemas']['ResourceType'];
             /** Format: int64 */
@@ -65743,45 +66620,151 @@ export interface components {
         };
         /** @description Empty response. May later contain a status. */
         RestartUniverseServersResponse: Record<string, never>;
+        /** @enum {string} */
+        Restriction:
+            | 'Invalid'
+            | 'Authorization'
+            | 'Verification'
+            | 'Quota'
+            | 'AssetType'
+            | 'SafetyStatus'
+            | 'KillSwitch'
+            | 'SellerAccountNotOnboarded'
+            | 'SellerAccountRestricted'
+            | 'UnsupportedAssetOwner'
+            | 'Chargebacks'
+            | 'Moderation'
+            | 'ModerationHistory'
+            | 'AssetModeration'
+            | 'AudioDuration'
+            | 'Packages'
+            | 'CompositeAssetSubcomponentsRestricted'
+            | 'PricedAsset'
+            | 'RightsClaim'
+            | 'CompositeAssetSubcomponentsEligibilityPending'
+            | 'UnsupportedSellerCountry'
+            | 'CompositeAssetLatestVersionUnverified'
+            | 'CompositeAssetBrokenUnknownPermissions'
+            | 'CompositeAssetBrokenDependenciesLimit'
+            | 'CompositeAssetBrokenReferencedAssetNotFound'
+            | 'NotOriginalCreatorOfGroupAsset'
+            | 'CompositeAssetRevertedToUnevaluatedVersion'
+            | 'TwoStepVerification'
+            | 'AgeVerification'
+            | 'SocialLinkCreate'
+            | 'SocialLinkView'
+            | 'NoPublishedVersion';
+        /** @description Robux revenue summary response. */
         RevenueSummaryResponse: {
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Number of Robux from recurring stipends.
+             */
             recurringRobuxStipend?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux from sale of goods.
+             */
             itemSaleRobux?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux purchased.
+             */
             purchasedRobux?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux obtained via trade.
+             */
             tradeSystemRobux?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Number of Robux in pending.
+             */
             pendingRobux?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux via group payouts.
+             */
             groupPayoutRobux?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux paid to the group by individual users.
+             */
             individualToGroupRobux?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux directly from Engagement-Based Payouts
+             */
             premiumPayouts?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux distributed from group payouts that came from Engagement-Based Payouts
+             */
             groupPremiumPayouts?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux attributed to Adjustments performed on the user/group's balance
+             */
             adjustmentRobux?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux distributed from group payouts that came from immersive ad earning Payouts
+             */
             immersiveAdPayouts?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux distributed from subscription payouts.
+             */
             subscriptionPayouts?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux that were debited from group balance as a result of subscription payments being refunded.
+             */
             subscriptionClawbacks?: number;
+            /** @description Is show immersive ad payout type on group summary page as default when amount is 0 */
             isShowImmersiveAdPayoutSummaryOnZeroEnabled?: boolean;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux via commissions (aka affiliate sales).
+             */
             commissionRobux?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Publishing advance rebates total.
+             */
             publishingAdvanceRebates?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux via affiliate payouts.
+             */
             groupAffiliatePayoutRobux?: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Robux via creator rewards payouts.
+             */
             creatorRewardsPayoutRobux?: number;
         };
-        /** @enum {string} */
+        /**
+         * @description Valid time frames to get Robux revenue summary by.
+         * @enum {string}
+         */
         RevenueSummaryTimeFrame: 'Day' | 'Week' | 'Month' | 'Year';
+        /** @enum {string} */
+        ReviewCategoryType: 'Undefined' | 'Upvote' | 'Downvote' | 'InExperience';
+        /** @enum {string} */
+        ReviewsError:
+            | 'Invalid'
+            | 'AlreadyExists'
+            | 'InvalidParameters'
+            | 'Forbidden'
+            | 'DoesNotExist'
+            | 'PermissionsCheckUnsuccessful'
+            | 'NotFound'
+            | 'InternalError'
+            | 'Unauthorized'
+            | 'InappropriateContent'
+            | 'TooManyRequests'
+            | 'ExportLimitExceeded';
         /** @description Represents a change in a revision, showing before and after values. */
         RevisionChange: {
             /** @description The value before the change. Null if the key was added. */
@@ -67552,6 +68535,8 @@ export interface components {
         };
         /** @description Response model for create outfit (V4). */
         'Roblox.Api.Avatar.Models.V4.Response.CreateOutfitDefinitionResponseV4': {
+            /** @description The id of the outfit that was created. */
+            id?: string;
             /** @description Whether all requested changes were successfully applied. */
             success?: boolean;
             validation?: components['schemas']['Roblox.Api.Avatar.Models.V4.Response.OutfitValidationResultV4'];
@@ -73562,7 +74547,7 @@ export interface components {
             name?: string;
             /**
              * Format: int32
-             * @description The asset type id of asset with id Roblox.Inventory.Api.V2.UserAssetItemModelV2.AssetId. ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97]
+             * @description The asset type id of asset with id Roblox.Inventory.Api.V2.UserAssetItemModelV2.AssetId. ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98, 'Experience' = 99]
              * @enum {integer}
              */
             assetType?:
@@ -73655,7 +74640,9 @@ export interface components {
                 | 94
                 | 95
                 | 96
-                | 97;
+                | 97
+                | 98
+                | 99;
             /**
              * Format: date-time
              * @description The created date time of the user asset.
@@ -74832,6 +75819,11 @@ export interface components {
                 | 98
                 | 99;
         };
+        /** @description Request model for POST v1/items/categories/batch. */
+        'Roblox.ItemConfiguration.Api.Models.Request.BatchGetItemCategoriesRequest': {
+            /** @description The items to get categories for. Targets that are not assets or bundles are ignored. */
+            targets?: components['schemas']['Roblox.ItemConfiguration.Api.TargetModel'][];
+        };
         /**
          * @description DTO of incoming request from the client to create bundle context
          *     which is necessary for bundle creation.
@@ -75294,6 +76286,11 @@ export interface components {
              */
             operationId?: string;
         };
+        /** @description Defines the response model for POST v1/items/categories/batch. */
+        'Roblox.ItemConfiguration.Api.Models.Response.BatchGetItemCategoriesResponse': {
+            /** @description The category of each requested asset or bundle, in request order. */
+            itemCategories?: components['schemas']['Roblox.ItemConfiguration.Api.Models.Response.ItemCategory'][];
+        };
         /**
          * @description This class encapsulates the settings for each asset type which
          *     is being added to the given bundle.
@@ -75542,6 +76539,11 @@ export interface components {
             metadataPermissions?: {
                 [key: string]: boolean;
             };
+        };
+        /** @description An item paired with the category it is assigned to. */
+        'Roblox.ItemConfiguration.Api.Models.Response.ItemCategory': {
+            target?: components['schemas']['Roblox.ItemConfiguration.Api.TargetModel'];
+            category?: components['schemas']['Roblox.ItemConfiguration.Api.Models.Response.CategoryNode'];
         };
         /** @description A publishing fee returned with the price floor. */
         'Roblox.ItemConfiguration.Api.Models.Response.PublishingFeeInfo': {
@@ -77953,7 +78955,7 @@ export interface components {
             id?: number;
             /**
              * Format: int32
-             * @description ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97]
+             * @description ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98]
              * @enum {integer}
              */
             type?:
@@ -78046,7 +79048,8 @@ export interface components {
                 | 94
                 | 95
                 | 96
-                | 97;
+                | 97
+                | 98;
             name?: string;
         };
         'Roblox.Web.Responses.RelatedEntityTypeResponse_Roblox.Platform.Badges.BadgeAwarderType_': {
@@ -78518,6 +79521,12 @@ export interface components {
             /** Format: double */
             standard?: number | null;
         };
+        /** @enum {string} */
+        Role: 'Invalid' | 'Reseller';
+        RolesModel: {
+            /** @description A list of special Creator Store roles that the user has */
+            roles?: components['schemas']['Role'][] | null;
+        };
         /** @description Request to roll back an asset to a previous version. */
         RollbackAssetVersionRequest: {
             /** @description The asset version path in the format of `assets/{assetId}/versions/{versionNumber}`. */
@@ -78571,6 +79580,17 @@ export interface components {
             before?: string[] | null;
             after?: string[] | null;
         };
+        /**
+         * @description Legacy
+         *
+         *     Server
+         *
+         *     Client
+         *
+         *     Plugin
+         * @enum {string}
+         */
+        RunContextType: 'Legacy' | 'Server' | 'Client' | 'Plugin';
         /**
          * Format: int32
          * @enum {integer}
@@ -78799,6 +79819,12 @@ export interface components {
             instance?: string | null;
         } & {
             [key: string]: unknown;
+        };
+        SellerOnboardingModel: {
+            /** @description A list of any seller onboarding requirements in place */
+            restrictions?: components['schemas']['Restriction'][] | null;
+            /** @description True if seller onboarding is allowed */
+            isAllowed?: boolean;
         };
         /** @description The server categorical signal configuration. */
         ServerCategoricalSignalConfiguration: {
@@ -79082,16 +80108,10 @@ export interface components {
          * @enum {string}
          */
         State: 'Unspecified' | 'Active' | 'Archived';
-        /** @description The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
         Status: {
-            /**
-             * Format: int32
-             * @description The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].
-             */
+            /** Format: int32 */
             code?: number;
-            /** @description A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client. */
             message?: string;
-            /** @description A list of messages that carry the error details.  There is a common set of message types for APIs to use. */
             details?: components['schemas']['GoogleProtobufAny'][];
         };
         StringExclusiveStartKeyCursor: {
@@ -79431,20 +80451,47 @@ export interface components {
         };
         /** Format: date-time */
         Timestamp: string;
+        /** @description Base class that represents the item in the transaction. */
         TransactionDetailsResponse: Record<string, never>;
+        /** @description Response model for a virtual economy transaction record. */
         TransactionRecordResponse: {
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The ID of the transaction.
+             */
             id?: number;
+            /** @description The hashed database id of the transaction. */
             idHash?: string | null;
+            /** @description The type of the transaction */
             transactionType?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description The timestamp the transaction occurred.
+             */
             created?: string;
+            /** @description Whether or not the transaction is pending. */
             isPending?: boolean;
+            /** @description The other agent in the transaction. Can be a user or a group. */
             agent?: components['schemas']['AgentResponse'] | null;
+            /**
+             * @description Who received the gift, on a gifted purchase only. On a purchase, agent is the seller, so this field names
+             *     the recipient. It's null on every other transaction, including the seller's Sale transaction for the same
+             *     gift, and can be null on a gifted purchase too. When it's null, show the transaction without a recipient
+             *     name instead of hiding it.
+             */
             recipient?: components['schemas']['AgentResponse'] | null;
+            /** @description The transaction details. Includes different information based on transaction type. */
             details?: components['schemas']['TransactionDetailsResponse'] | null;
+            /** @description The transaction's currency amount and type. */
             currency?: components['schemas']['GenericCurrencyResponse'] | null;
+            /** @description The Purchase Token. Populated only for Virtual Purchasing records. */
             purchaseToken?: string | null;
+            /**
+             * @description A more specific subtype within the transaction type, or null if there isn't one. The current values are
+             *     TransferCommission and Gift. Gift appears on both the buyer's Purchase transaction and the seller's Sale
+             *     transaction, so use transactionType to tell whether the user gained or spent Robux. Treat an unrecognized
+             *     value as null.
+             */
             transactionSubtype?: string | null;
             robuxRateBreakdown?: components['schemas']['RobuxRateBreakdown'] | null;
         };
@@ -79455,16 +80502,29 @@ export interface components {
         };
         /** @enum {string} */
         'TransactionRecordsApi.SortOrder': 'Asc' | 'Desc';
+        /** @description Response model for a virtual economy transaction. */
         TransactionResponse: {
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description The id
+             */
             id?: number;
+            /** @description The hashed id */
             idHash?: string | null;
-            /** Format: date-time */
+            /**
+             * Format: date-time
+             * @description The timestamp the transaction occurred.
+             */
             created?: string;
+            /** @description Whether or not the transaction is pending. */
             isPending?: boolean;
+            /** @description The other agent in the transaction. Can be a user or a group. */
             agent?: components['schemas']['AgentResponse'] | null;
+            /** @description The transaction details. Includes different information based on transaction type. */
             details?: components['schemas']['TransactionDetailsResponse'] | null;
+            /** @description The transaction's currency amount and type. */
             currency?: components['schemas']['GenericCurrencyResponse'] | null;
+            /** @description The Purchase Token. Populated only for Virtual Purchasing records. */
             purchaseToken?: string | null;
         };
         TransactionResponseApiPageResponse: {
@@ -79477,6 +80537,7 @@ export interface components {
          * @enum {string}
          */
         TransactionStatus: 'Invalid' | 'Pending' | 'Successful' | 'Failed';
+        /** @description Response model for a virtual economy transaction totals. */
         TransactionTotalsResponse: {
             /** Format: int64 */
             salesTotal?: number;
@@ -79545,9 +80606,14 @@ export interface components {
             /** Format: int64 */
             creatorRewardsPayoutsTotal?: number;
             /** Format: int64 */
+            adRewardsTotal?: number;
+            /** Format: int64 */
             subscriptionReferralPayoutsTotal?: number;
         };
-        /** @enum {string} */
+        /**
+         * @description Transaction types.
+         * @enum {string}
+         */
         TransactionType:
             | 'Undefined'
             | 'Sale'
@@ -79582,35 +80648,65 @@ export interface components {
             | 'CurrencySubscriptionStipend'
             | 'SubscriptionReferralPayout'
             | 'CreatorRewardsPayout'
-            | 'Gifts';
+            | 'Gifts'
+            | 'AdRewards';
+        /** @description Response model detailing the transaction types a user has used in their account lifetime. */
         TransactionUsedTypesResponse: {
+            /** @description Whether or not the user has purchased goods */
             HasPurchase?: boolean;
+            /** @description Whether or not the user has sold goods */
             HasSale?: boolean;
+            /** @description Whether or not the user has made affiliate payout */
             HasAffiliatePayout?: boolean;
+            /** @description Whether or not the user has made affiliate sales (commissions) */
             HasAffiliateSale?: boolean;
+            /** @description Whether or not the user has received group payouts */
             HasGroupPayout?: boolean;
+            /** @description Whether or not the user has purchased currency */
             HasCurrencyPurchase?: boolean;
+            /** @description Whether or not the user has given or received robux in a trade */
             HasTradeRobux?: boolean;
+            /** @description Whether or not the user has received a stipend from their Premium membership */
             HasPremiumStipend?: boolean;
+            /** @description Whether or not the user has received engagement payouts */
             HasEngagementPayout?: boolean;
+            /** @description Whether or not the user has received group engagement payouts */
             HasGroupEngagementPayout?: boolean;
+            /** @description Whether or not the user has spent on Ads */
             HasAdSpend?: boolean;
+            /** @description Whether or not the user has cashed out through DevEx before */
             HasDevEx?: boolean;
+            /** @description Whether or not the user has had Pending Robux funds */
             HasPendingRobux?: boolean;
             HasIndividualToGroup?: boolean;
+            /** @description Whether or not the user has had CS adjust their funds */
             HasCSAdjustment?: boolean;
+            /** @description Whether or not the user has received ads revshare payouts */
             HasAdsRevsharePayout?: boolean;
+            /** @description Whether or not the user has received group ads revshare payouts */
             HasGroupAdsRevsharePayout?: boolean;
+            /** @description Whether or not the user has received subscriptions revshare payouts */
             HasSubscriptionsRevsharePayout?: boolean;
+            /** @description Whether or not the user has received group subscriptions revshare payouts */
             HasGroupSubscriptionsRevsharePayout?: boolean;
+            /** @description Whether or not the user has publishing advance rebates. */
             HasPublishingAdvanceRebates?: boolean;
+            /** @description Whether or not the user has licensing payments. */
             HasLicensingPayment?: boolean;
+            /** @description Whether or not the user has currency transfer records. */
             HasTransfer?: boolean;
+            /** @description Whether or not the user has roblox select transactions. */
             HasRobloxSelectTransfer?: boolean;
+            /** @description Whether or not the user has received private server engagement payouts. */
             HasPrivateServerEngagementPayout?: boolean;
+            /** @description Whether or not the user has received creator rewards payouts. */
             HasCreatorRewardsPayout?: boolean;
+            /** @description Whether or not the user has received subscription referral payouts. */
             HasSubscriptionReferralPayout?: boolean;
+            /** @description Whether the user has accepted any gift, i.e. has at least one gift receipt. */
             HasGifts?: boolean;
+            /** @description Whether the user has received any ad reward grant. */
+            HasAdRewards?: boolean;
         };
         /**
          * @description Contains the text to be translated, the source language (optional), and a
@@ -80749,6 +81845,18 @@ export interface components {
              */
             weight?: number;
         };
+        VerificationModel: {
+            /** @description True if considered "marketplace verified" */
+            isVerified?: boolean;
+            /** @description The explicit verification status */
+            status?: components['schemas']['VerificationStatus'];
+            /** @description The list of supported verification types */
+            supportedTypes?: components['schemas']['VerificationType'][] | null;
+        };
+        /** @enum {string} */
+        VerificationStatus: 'Invalid' | 'Unverified' | 'Verified';
+        /** @enum {string} */
+        VerificationType: 'Invalid' | 'Id' | 'Phone' | 'AgeEstimation';
         /** @description A response model specific to multi-get user. */
         VerifiedBadgeUserResponse: {
             /** Format: int64 */
@@ -80954,38 +82062,43 @@ export interface components {
         };
         /** @description Contains instance type-specific details about a data model instance. */
         'roblox.engine.InstanceDetails': {
-            /** @description A simple container used to hold and organize Roblox instances. */
+            /**
+             * @description A simple container used to hold and organize Roblox instances.
+             *     Mutually exclusive with `LocalScript`, `ModuleScript`, and `Script`.
+             */
             Folder?: components['schemas']['roblox.engine.Folder'];
-            /** @description A LocalScript is a Lua code container that runs its contents on the client (player's device) instead of the server. */
+            /**
+             * @description A LocalScript is a Lua code container that runs its contents on the client (player's device) instead of the server.
+             *     Mutually exclusive with `Folder`, `ModuleScript`, and `Script`.
+             */
             LocalScript?: components['schemas']['roblox.engine.LocalScript'];
-            /** @description A ModuleScript is a type of Lua source container that runs once and must return exactly one value. */
+            /**
+             * @description A ModuleScript is a type of Lua source container that runs once and must return exactly one value.
+             *     Mutually exclusive with `Folder`, `LocalScript`, and `Script`.
+             */
             ModuleScript?: components['schemas']['roblox.engine.ModuleScript'];
-            /** @description A Script is a Lua code container that can access server-side objects, properties, and events, such as to award badges to players using BadgeService, while LocalScripts on the client cannot. */
+            /**
+             * @description A Script is a Lua code container that can access server-side objects, properties, and events, such as to award badges to players using BadgeService, while LocalScripts on the client cannot.
+             *     Mutually exclusive with `Folder`, `LocalScript`, and `ModuleScript`.
+             */
             Script?: components['schemas']['roblox.engine.Script'];
         };
         /** @description A LocalScript is a Lua code container that runs its contents on the client (player's device) instead of the server. */
         'roblox.engine.LocalScript': {
-            /**
-             * @description Determines whether a BaseScript will run or not.
-             * @example true
-             */
+            /** @description Determines whether a BaseScript will run or not. */
             Enabled?: boolean;
             /**
-             * Format: enum
              * @description Determines the context under which the script will run.
              *
-             *     Possible values:
+             *     Legacy
              *
-             *       | Value | Description |
-             *       | --- | --- |
-             *       | Legacy | Runs in legacy script containers dependent on the type of script used, such as LocalScript or Script. |
-             *       | Server | Runs on the server. |
-             *       | Client | Runs on the client. |
-             *       | Plugin | Runs as a descendant of Plugin instances. |
-             * @example Legacy
-             * @enum {string}
+             *     Server
+             *
+             *     Client
+             *
+             *     Plugin
              */
-            RunContext?: 'Legacy' | 'Server' | 'Client' | 'Plugin';
+            RunContext?: components['schemas']['RunContextType'];
             /** @description The code to be executed. */
             Source?: string;
         };
@@ -80996,27 +82109,20 @@ export interface components {
         };
         /** @description A Script is a Lua code container that can access server-side objects, properties, and events, such as to award badges to players using BadgeService, while LocalScripts on the client cannot. */
         'roblox.engine.Script': {
-            /**
-             * @description Determines whether the BaseScript will run or not.
-             * @example true
-             */
+            /** @description Determines whether the BaseScript will run or not. */
             Enabled?: boolean;
             /**
-             * Format: enum
              * @description Determines the context in which the script will run.
              *
-             *     Possible values:
+             *     Legacy
              *
-             *       | Value | Description |
-             *       | --- | --- |
-             *       | Legacy | Runs in legacy script containers dependent on the type of script used, such as LocalScript or Script. |
-             *       | Server | Runs on the server. |
-             *       | Client | Runs on the client. |
-             *       | Plugin | Runs as a descendant of Plugin instances. |
-             * @example Legacy
-             * @enum {string}
+             *     Server
+             *
+             *     Client
+             *
+             *     Plugin
              */
-            RunContext?: 'Legacy' | 'Server' | 'Client' | 'Plugin';
+            RunContext?: components['schemas']['RunContextType'];
             /** @description The code to be executed. */
             Source?: string;
         };
@@ -83661,7 +84767,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['AssetsUploadApi.Operation'];
+                    'application/json': components['schemas']['Operation'];
                 };
             };
             /** @description Invalid argument. Failed to parse the request or the file. */
@@ -83810,7 +84916,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['AssetsUploadApi.Operation'];
+                    'application/json': components['schemas']['Operation'];
                 };
             };
             /** @description Invalid argument. Failed to parse the request or the file. */
@@ -84244,7 +85350,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['AssetsUploadApi.Operation'];
+                    'application/json': components['schemas']['Operation'];
                 };
             };
             /** @description Invalid argument. Failed to parse the request or the file. */
@@ -84412,9 +85518,9 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'text/plain': components['schemas']['AssetsUploadApi.Operation'];
-                    'application/json': components['schemas']['AssetsUploadApi.Operation'];
-                    'text/json': components['schemas']['AssetsUploadApi.Operation'];
+                    'text/plain': components['schemas']['Operation'];
+                    'application/json': components['schemas']['Operation'];
+                    'text/json': components['schemas']['Operation'];
                 };
             };
             /** @description Bad Request */
@@ -85924,13 +87030,15 @@ export interface operations {
             header?: never;
             path: {
                 /** @description The universe ID. */
-                universe_id: string;
+                universe_id: number;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
                 'application/json': components['schemas']['LuauExecutionSessionTaskBinaryInput'];
+                'text/json': components['schemas']['LuauExecutionSessionTaskBinaryInput'];
+                'application/*+json': components['schemas']['LuauExecutionSessionTaskBinaryInput'];
             };
         };
         responses: {
@@ -85942,6 +87050,34 @@ export interface operations {
                 content: {
                     'application/json': components['schemas']['LuauExecutionSessionTaskBinaryInput'];
                 };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -86577,7 +87713,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Operation'];
+                    'application/json': components['schemas']['Dmaas.Operation'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Status'];
                 };
             };
         };
@@ -86599,6 +87744,13 @@ export interface operations {
             };
             cookie?: never;
         };
+        /**
+         * @description The instance to update.
+         *
+         *     The instance's `path` field is used to identify the instance to update.
+         *
+         *     Format: `universes/{universe_id}/places/{place_id}/instances/{instance_id}`
+         */
         requestBody: {
             content: {
                 'application/json': components['schemas']['Instance'];
@@ -86611,7 +87763,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Operation'];
+                    'application/json': components['schemas']['Dmaas.Operation'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Status'];
                 };
             };
         };
@@ -86640,7 +87801,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['OCV2.Operations.Operation'];
+                    'application/json': components['schemas']['Dmaas.Operation'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Status'];
                 };
             };
         };
@@ -86684,7 +87854,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Operation'];
+                    'application/json': components['schemas']['Dmaas.Operation'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Status'];
                 };
             };
         };
@@ -86695,15 +87874,17 @@ export interface operations {
             header?: never;
             path: {
                 /** @description The universe ID. */
-                universe_id: string;
+                universe_id: number;
                 /** @description The place ID. */
-                place_id: string;
+                place_id: number;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
                 'application/json': components['schemas']['LuauExecutionSessionTask'];
+                'text/json': components['schemas']['LuauExecutionSessionTask'];
+                'application/*+json': components['schemas']['LuauExecutionSessionTask'];
             };
         };
         responses: {
@@ -86715,6 +87896,48 @@ export interface operations {
                 content: {
                     'application/json': components['schemas']['LuauExecutionSessionTask'];
                 };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -86840,17 +88063,19 @@ export interface operations {
             header?: never;
             path: {
                 /** @description The universe ID. */
-                universe_id: string;
+                universe_id: number;
                 /** @description The place ID. */
-                place_id: string;
+                place_id: number;
                 /** @description The version ID. */
-                version_id: string;
+                version_id: number;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
                 'application/json': components['schemas']['LuauExecutionSessionTask'];
+                'text/json': components['schemas']['LuauExecutionSessionTask'];
+                'application/*+json': components['schemas']['LuauExecutionSessionTask'];
             };
         };
         responses: {
@@ -86862,6 +88087,48 @@ export interface operations {
                 content: {
                     'application/json': components['schemas']['LuauExecutionSessionTask'];
                 };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -86875,24 +88142,20 @@ export interface operations {
                  *
                  *     Defaults to BASIC.
                  *
-                 *     Possible values:
+                 *     BASIC
                  *
-                 *       | Value | Description |
-                 *       | --- | --- |
-                 *       | VIEW_UNSPECIFIED | The luau execution session task view is not specified; the default will be used. |
-                 *       | BASIC | Excludes the `script` field. |
-                 *       | FULL | Includes all fields. |
+                 *     FULL
                  */
-                view?: 'VIEW_UNSPECIFIED' | 'BASIC' | 'FULL';
+                view?: components['schemas']['LuauExecutionSessionTaskView'];
             };
             header?: never;
             path: {
                 /** @description The universe ID. */
-                universe_id: string;
+                universe_id: number;
                 /** @description The place ID. */
-                place_id: string;
+                place_id: number;
                 /** @description The version ID. */
-                version_id: string;
+                version_id: number;
                 /** @description The luau-execution-session ID. */
                 luau_execution_session_id: string;
                 /** @description The task ID. */
@@ -86911,25 +88174,39 @@ export interface operations {
                     'application/json': components['schemas']['LuauExecutionSessionTask'];
                 };
             };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     Cloud_ListLuauExecutionSessionTaskLogs: {
         parameters: {
             query?: {
-                /**
-                 * @description The maximum number of luau execution session task logs to return. The
-                 *     service might return fewer than this value. If unspecified, at most 10000
-                 *     luau execution session task logs are returned. The maximum value is 10000
-                 *     and higher values are set to 10000.
-                 */
-                maxPageSize?: number;
-                /**
-                 * @description A page token, received from a previous call, to retrieve a subsequent page.
-                 *
-                 *     When paginating, all other parameters provided to the subsequent call must
-                 *     match the call that provided the page token.
-                 */
-                pageToken?: string;
                 /**
                  * @description The view in which to retrieve the luau execution session task log.
                  *
@@ -86937,24 +88214,28 @@ export interface operations {
                  *
                  *     Defaults to FLAT.
                  *
-                 *     Possible values:
+                 *     FLAT
                  *
-                 *       | Value | Description |
-                 *       | --- | --- |
-                 *       | VIEW_UNSPECIFIED | The luau execution session task log view is not specified; the default will be used. |
-                 *       | FLAT | If this view is selected, the `messages` field will be populated (and the `structuredMessages` field will not). Each entry of the `messages` array contains only the log message, without additional medata. This is the default. |
-                 *       | STRUCTURED | If this view is selected, the `structuredMessages` field will be populated (and the `messages` field will not). Each entry of the `structuredMessages` array contains the log message plus additional metadata (see `LogMessage` for details). |
+                 *     STRUCTURED
                  */
-                view?: 'VIEW_UNSPECIFIED' | 'FLAT' | 'STRUCTURED';
+                view?: components['schemas']['LuauExecutionSessionTaskLogView'];
+                /** @description The maximum number of luau execution session task logs to return. The service might return fewer than this value. If unspecified, at most 10000 luau execution session task logs are returned. The maximum value is 10000 and higher values are set to 10000. */
+                maxPageSize?: number;
+                /**
+                 * @description A page token, received from a previous call, to retrieve a subsequent page.
+                 *
+                 *     When paginating, all other parameters provided to the subsequent call must match the call that provided the page token.
+                 */
+                pageToken?: string;
             };
             header?: never;
             path: {
                 /** @description The universe ID. */
-                universe_id: string;
+                universe_id: number;
                 /** @description The place ID. */
-                place_id: string;
+                place_id: number;
                 /** @description The version ID. */
-                version_id: string;
+                version_id: number;
                 /** @description The luau-execution-session ID. */
                 luau_execution_session_id: string;
                 /** @description The task ID. */
@@ -86972,6 +88253,34 @@ export interface operations {
                 content: {
                     'application/json': components['schemas']['ListLuauExecutionSessionTaskLogsResponse'];
                 };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -87482,6 +88791,137 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['OpenCloudUsers.Operation'];
+                };
+            };
+        };
+    };
+    DeepCopy_CreateDeepCopy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The CreatorAssetToolingApi.Models.Requests.CreateDeepCopyRequest. */
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['CreateDeepCopyRequest'];
+                'text/json': components['schemas']['CreateDeepCopyRequest'];
+                'application/*+json': components['schemas']['CreateDeepCopyRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['CreateDeepCopyResponse'];
+                    'application/json': components['schemas']['CreateDeepCopyResponse'];
+                    'text/json': components['schemas']['CreateDeepCopyResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['CreatorAssetToolingApi.OperationErrorResponse'];
+                    'application/json': components['schemas']['CreatorAssetToolingApi.OperationErrorResponse'];
+                    'text/json': components['schemas']['CreatorAssetToolingApi.OperationErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['CreateDeepCopyResponse'];
+                    'application/json': components['schemas']['CreateDeepCopyResponse'];
+                    'text/json': components['schemas']['CreateDeepCopyResponse'];
+                };
+            };
+        };
+    };
+    AssetDependencies_GetAssetDependencies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The CreatorAssetToolingApi.Models.Requests.GetAssetDependenciesRequest. */
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['GetAssetDependenciesRequest'];
+                'text/json': components['schemas']['GetAssetDependenciesRequest'];
+                'application/*+json': components['schemas']['GetAssetDependenciesRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['GetAssetDependenciesPageResponse'];
+                    'application/json': components['schemas']['GetAssetDependenciesPageResponse'];
+                    'text/json': components['schemas']['GetAssetDependenciesPageResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['CreatorAssetToolingApi.OperationErrorResponse'];
+                    'application/json': components['schemas']['CreatorAssetToolingApi.OperationErrorResponse'];
+                    'text/json': components['schemas']['CreatorAssetToolingApi.OperationErrorResponse'];
+                };
+            };
+        };
+    };
+    Status_GetStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The CreatorAssetToolingApi.Models.Requests.GetStatusRequest. */
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['GetStatusRequest'];
+                'text/json': components['schemas']['GetStatusRequest'];
+                'application/*+json': components['schemas']['GetStatusRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['GetDeepCopyOperationStatusResponse'];
+                    'application/json': components['schemas']['GetDeepCopyOperationStatusResponse'];
+                    'text/json': components['schemas']['GetDeepCopyOperationStatusResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['CreatorAssetToolingApi.OperationErrorResponse'];
+                    'application/json': components['schemas']['CreatorAssetToolingApi.OperationErrorResponse'];
+                    'text/json': components['schemas']['CreatorAssetToolingApi.OperationErrorResponse'];
                 };
             };
         };
@@ -89867,6 +91307,39 @@ export interface operations {
             };
         };
     };
+    MarketplacePublishingRequirementsApi_GetRequirements: {
+        parameters: {
+            query?: {
+                /** @description The type of marketplace to query for */
+                MarketplaceType?: components['schemas']['MarketplaceType'];
+                /** @description The asset type */
+                AssetType?: components['schemas']['AssetType'];
+                /** @description The asset sub-type, if any */
+                AssetSubTypes?: components['schemas']['AssetSubType'][];
+                /** @description The asset id */
+                AssetId?: number;
+                /** @description The asset version number */
+                AssetVersionNumber?: number;
+                /** @description The requirement checks */
+                RequirementChecks?: components['schemas']['RequirementCheck'][];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRequirementsResponse'];
+                };
+            };
+        };
+    };
     CrossServerMessaging_Publish: {
         parameters: {
             query?: never;
@@ -91260,6 +92733,233 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['OperationErrorResponse'];
+                };
+            };
+        };
+    };
+    GetChannelInformation_GetExperienceDiscoveryPageChannelInformation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assetId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetChannelInformationResponse'];
+                };
+            };
+        };
+    };
+    GetReviews_GetExperienceDiscoveryPageChannelReviews: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+                startTime?: string;
+                endTime?: string;
+                categoryType?: components['schemas']['ReviewCategoryType'];
+                hasComment?: boolean;
+            };
+            header?: never;
+            path: {
+                assetId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ExperienceReviewListResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PlayerGeneratedReviewsService.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PlayerGeneratedReviewsService.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PlayerGeneratedReviewsService.ErrorResponse'];
+                };
+            };
+        };
+    };
+    CreateReview_CreateExperienceDiscoveryPageChannelReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assetId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateReviewRequest'];
+                'application/json': components['schemas']['CreateReviewRequest'];
+                'text/json': components['schemas']['CreateReviewRequest'];
+                'application/*+json': components['schemas']['CreateReviewRequest'];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ReportDownload_GetPlayerFeedbackReport: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+                startTime?: string;
+                endTime?: string;
+                categoryType?: components['schemas']['ReviewCategoryType'];
+                hasComment?: boolean;
+                deviceType?: string[];
+                operatingSystemType?: string[];
+            };
+            header?: never;
+            path: {
+                assetId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/csv': string;
+                };
+            };
+        };
+    };
+    ReportReview_ReportExperienceDiscoveryPageChannelReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reviewId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CommentReportRequest'];
+                'application/json': components['schemas']['CommentReportRequest'];
+                'text/json': components['schemas']['CommentReportRequest'];
+                'application/*+json': components['schemas']['CommentReportRequest'];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PlayerGeneratedReviewsService.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PlayerGeneratedReviewsService.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PlayerGeneratedReviewsService.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PlayerGeneratedReviewsService.ErrorResponse'];
                 };
             };
         };
@@ -94694,7 +96394,9 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The group id to get Robux summary for. */
                 groupId: number;
+                /** @description The time frame to get the revenue summary for. */
                 timeFrame: components['schemas']['RevenueSummaryTimeFrame'];
             };
             cookie?: never;
@@ -95062,11 +96764,14 @@ export interface operations {
     TransactionHistory_GetGroupTransactions: {
         parameters: {
             query?: {
+                /** @description The paging cursor and the number of records to get. */
                 exclusiveStartRequest?: components['schemas']['Int64ExclusiveStartKeyCursor'];
+                /** @description The type of transactions to get. */
                 transactionType?: components['schemas']['TransactionType'];
             };
             header?: never;
             path: {
+                /** @description The group ID. */
                 groupId: number;
             };
             cookie?: never;
@@ -95087,13 +96792,21 @@ export interface operations {
     TransactionRecords_GetUserRevenueSummary: {
         parameters: {
             query?: {
+                /**
+                 * @description The transaction types to total, as a bit field. Applies when transactionType is Summary. Omit it to total the
+                 *     types the user has transactions of, set it to 0 to total every type, or set bits to total only those types.
+                 */
                 usedTypes?: number;
+                /** @description The time frame to get transaction totals for. */
                 timeFrame?: components['schemas']['RevenueSummaryTimeFrame'];
+                /** @description The type of transactions to total. */
                 transactionType?: components['schemas']['TransactionType'];
+                /** @description Ignored. Transaction totals aren't paged. */
                 exclusiveStartCursor?: components['schemas']['Int64ExclusiveStartKeyCursor'];
             };
             header?: never;
             path: {
+                /** @description The user ID. Must be the authenticated user. */
                 userId: number;
             };
             cookie?: never;
@@ -95116,6 +96829,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description The user ID. Must be the authenticated user. */
                 userId: number;
             };
             cookie?: never;
@@ -95136,12 +96850,16 @@ export interface operations {
     TransactionRecords_GetUserTransactions: {
         parameters: {
             query?: {
+                /** @description The paging cursor and the number of records to get. */
                 exclusiveStartCursor?: components['schemas']['Int64ExclusiveStartKeyCursor'];
+                /** @description The type of transactions to get. */
                 transactionType?: components['schemas']['TransactionType'];
+                /** @description Filters transactions by item pricing type. If omitted, the server default is used. */
                 itemPricingType?: components['schemas']['ItemPricingType'];
             };
             header?: never;
             path: {
+                /** @description The user ID. Must be the authenticated user. */
                 userId: number;
             };
             cookie?: never;
@@ -95164,6 +96882,8 @@ export interface operations {
             query?: {
                 /** @description Optional field mask (comma-separated; omit or use * for all fields). */
                 fields?: string;
+                /** @description Optional game event view to return. Defaults to BASIC. Case-insensitive. */
+                view?: string;
             };
             header?: never;
             path: {

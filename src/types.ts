@@ -13003,6 +13003,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/studio-plugin-api/v1/plugins': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets plugin details by ids.
+         * @description Returns metadata for the requested third-party plugins.
+         */
+        get: operations['Plugins_GetPlugins'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/thumbnail-personalization-api/v1/universes/{universeId}/personalization': {
         parameters: {
             query?: never;
@@ -45598,13 +45618,6 @@ export interface paths {
                     };
                     content?: never;
                 };
-                /** @description 0: An unknown error occured. */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
             };
         };
         put?: never;
@@ -56989,7 +57002,7 @@ export interface components {
             creationContext?: components['schemas']['CreationContext'];
             readonly moderationResult?: components['schemas']['ModerationResult'];
             /** @description Whether to publish the asset version created by the request. To check whether the current revision is published, see `isPublished`. */
-            published?: boolean;
+            published?: boolean | null;
             /** @description The resource path for the icon. The icon must be an image set to [Open Use](https://create.roblox.com/docs/projects/assets/privacy). To create an Open Use image, set `creationContext.assetPrivacy` to `OpenUse` in [Create Asset](#Assets_CreateAsset). */
             icon?: string | null;
             /** @description A list of previews, each with an asset path and alt text. Previews must be **Image** assets, except for Place assets, which can have one **GamePreviewVideo**, and for Model, MeshPart, and Plugin assets, which can have one **StorePreviewVideo**. Image previews must be set to [Open Use](https://create.roblox.com/docs/projects/assets/privacy). To create an Open Use image, set `creationContext.assetPrivacy` to `OpenUse` in [Create Asset](#Assets_CreateAsset). */
@@ -65817,6 +65830,40 @@ export interface components {
                   scriptCount?: number;
               } & components['schemas']['Asset'])
             | null;
+        /** @description Represents information about a plugin. */
+        PluginResponse: {
+            /**
+             * Format: int64
+             * @description The plugin Id.
+             */
+            id?: number;
+            /** @description The plugin name. */
+            name?: string | null;
+            /** @description The plugin description. */
+            description?: string | null;
+            /** @description Whether or not the plugin allows comments to be posted. */
+            commentsEnabled?: boolean;
+            /**
+             * Format: int64
+             * @description plugin version id
+             */
+            versionId?: number | null;
+            /**
+             * Format: date-time
+             * @description The time the plugin was created.
+             */
+            created?: string;
+            /**
+             * Format: date-time
+             * @description The last time the plugin was updated.
+             */
+            updated?: string;
+        };
+        /** @description The API standard array response */
+        PluginResponseApiListResponse: {
+            /** @description The data of the array. */
+            data?: components['schemas']['PluginResponse'][] | null;
+        };
         /**
          * @description A pre-signed upload URL which allows anyone with this URL to upload a file with limited HTTP method and file size.
          *
@@ -83746,15 +83793,6 @@ export interface operations {
                     'application/json': components['schemas']['ErrorEnvelope'];
                 };
             };
-            /** @description Not available */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['ErrorEnvelope'];
-                };
-            };
             /** @description Internal server error */
             500: {
                 headers: {
@@ -94987,6 +95025,38 @@ export interface operations {
             };
             /** @description Service Unavailable */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    Plugins_GetPlugins: {
+        parameters: {
+            query?: {
+                /** @description The plugin ids. */
+                pluginIds?: number[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['PluginResponseApiListResponse'];
+                    'application/json': components['schemas']['PluginResponseApiListResponse'];
+                    'text/json': components['schemas']['PluginResponseApiListResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };

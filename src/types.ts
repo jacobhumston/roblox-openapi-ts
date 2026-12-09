@@ -3935,14 +3935,28 @@ export interface paths {
         };
         /**
          * List Keys
-         * @description Lists the keys in the map with pagination. Values are not returned; use the batch get endpoint to fetch values for the returned keys.
+         * @description Lists the keys in the map with pagination. Each returned item has only `path` and `id`; use
+         *     Batch Get Memory Store Hash Map Items to fetch values.
+         *
+         *     A page can be empty while `nextPageToken` is still set, so keep paging until `nextPageToken` is
+         *     omitted. Listing isn't a point-in-time snapshot and can return the same key more than once, so
+         *     de-duplicate keys on the client.
+         *
+         *     Each page scans up to 5 partitions of the map and costs one request unit per partition scanned.
+         *
+         *     See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-map#read-an-entire-hash-map) for an example that reads every item.
          */
         get: {
             parameters: {
                 query?: {
-                    /** @description Approximate maximum number of items to return per page (up to 200). A page may contain somewhat more; use pageToken to continue. */
+                    /**
+                     * @description The approximate maximum number of keys to return. A page might contain fewer
+                     *     or slightly more keys than this value. If unspecified, at most 1 key is
+                     *     returned. The maximum value is 200 and higher values are set to 200.
+                     * @example 100
+                     */
                     maxPageSize?: number;
-                    /** @description Token to retrieve next page of results. */
+                    /** @description A page token, received from a previous call, to retrieve a subsequent page. */
                     pageToken?: string;
                 };
                 header?: never;
@@ -3962,7 +3976,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        'application/json': components['schemas']['Ums.UmsService.Models.OpenCloud.OpenCloudListKeysHashMapItemsResponse'];
+                        'application/json': components['schemas']['ListMemoryStoreHashMapItemsResponse'];
                     };
                 };
             };
@@ -3970,12 +3984,23 @@ export interface paths {
         put?: never;
         /**
          * Create Memory Store Hash Map Item
-         * @description Creates the specified map item if it doesn't exist.
+         * @description Creates the specified map item if it doesn't exist. Fails if an item with the same ID already exists;
+         *     use Update with `allowMissing` to create or overwrite.
+         *
+         *     See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-map) for examples.
          */
         post: {
             parameters: {
                 query: {
-                    /** @description The ID to use for the memory store hash map item, which will become the final component of the item's resource path. This value should be a 1-128 character string that supports alphanumeric and special characters. This ID is case sensitive. The ID must be url encoded if it contains any url breaking special characters. */
+                    /**
+                     * @description The ID to use for the memory store hash map item, which will become the
+                     *     final component of the memory store hash map item's resource path.
+                     *
+                     *     This value should be a 1-128 character string that supports alphanumeric
+                     *     and special characters. This id is case sensitive. The id must be url
+                     *     encoded if it contains any url breaking special characters.
+                     * @example Hello!
+                     */
                     id: string;
                 };
                 header?: never;
@@ -3987,10 +4012,10 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            /** @description Hash map request item. */
+            /** @description The hash map item to create. */
             requestBody?: {
                 content: {
-                    'application/json': components['schemas']['Ums.UmsService.Models.OpenCloud.OpenCloudHashMapItem'];
+                    'application/json': components['schemas']['MemoryStoreHashMapItem'];
                 };
             };
             responses: {
@@ -4000,7 +4025,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        'application/json': components['schemas']['Ums.UmsService.Models.OpenCloud.OpenCloudHashMapItem'];
+                        'application/json': components['schemas']['MemoryStoreHashMapItem'];
                     };
                 };
             };
@@ -4021,6 +4046,8 @@ export interface paths {
         /**
          * Get Memory Store Hash Map Item
          * @description Gets and returns the value of the given key in the map.
+         *
+         *     See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-map) for examples.
          */
         get: {
             parameters: {
@@ -4044,7 +4071,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        'application/json': components['schemas']['Ums.UmsService.Models.OpenCloud.OpenCloudHashMapItem'];
+                        'application/json': components['schemas']['MemoryStoreHashMapItem'];
                     };
                 };
             };
@@ -4054,6 +4081,8 @@ export interface paths {
         /**
          * Delete Memory Store Hash Map Item
          * @description Deletes the specified item from the map.
+         *
+         *     See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-map) for examples.
          */
         delete: {
             parameters: {
@@ -4084,12 +4113,18 @@ export interface paths {
         head?: never;
         /**
          * Update Memory Store Hash Map Item
-         * @description Updates the specified map item.
+         * @description Updates the value and TTL of the specified map item. If `etag` is provided in the body, the update
+         *     only succeeds if it matches the item's current `etag`.
+         *
+         *     See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-map) for examples.
          */
         patch: {
             parameters: {
                 query?: {
-                    /** @description If set to true, and the memory store hash map item is not found, a memory store hash map item is created. */
+                    /**
+                     * @description If set to true, and the memory store hash map item is not found, a memory store hash map item is created.
+                     *     Can't be combined with `etag`.
+                     */
                     allowMissing?: boolean;
                 };
                 header?: never;
@@ -4106,7 +4141,7 @@ export interface paths {
             /** @description The item to update. */
             requestBody?: {
                 content: {
-                    'application/json': components['schemas']['Ums.UmsService.Models.OpenCloud.OpenCloudHashMapItem'];
+                    'application/json': components['schemas']['MemoryStoreHashMapItem'];
                 };
             };
             responses: {
@@ -4116,7 +4151,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        'application/json': components['schemas']['Ums.UmsService.Models.OpenCloud.OpenCloudHashMapItem'];
+                        'application/json': components['schemas']['MemoryStoreHashMapItem'];
                     };
                 };
             };
@@ -4134,7 +4169,11 @@ export interface paths {
         put?: never;
         /**
          * Batch Get Memory Store Hash Map Items
-         * @description Retrieves the items for the provided keys. Keys that are not found are omitted from the response.
+         * @description Retrieves the items for 1-200 keys. Keys that are not found or have expired are omitted from the response.
+         *
+         *     Costs one request unit per requested key, including keys that aren't found and duplicate keys.
+         *
+         *     See the [Open Cloud hash maps guide](https://create.roblox.com/docs/cloud/guides/memory-stores/hash-map#read-an-entire-hash-map) for an example that reads every item.
          */
         post: {
             parameters: {
@@ -4151,7 +4190,7 @@ export interface paths {
             /** @description The keys to retrieve. */
             requestBody?: {
                 content: {
-                    'application/json': components['schemas']['Ums.UmsService.Models.OpenCloud.OpenCloudBatchGetHashMapItemsRequest'];
+                    'application/json': components['schemas']['BatchGetMemoryStoreHashMapItemsRequest'];
                 };
             };
             responses: {
@@ -4161,7 +4200,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        'application/json': components['schemas']['Ums.UmsService.Models.OpenCloud.OpenCloudBatchGetHashMapItemsResponse'];
+                        'application/json': components['schemas']['BatchGetMemoryStoreHashMapItemsResponse'];
                     };
                 };
             };
@@ -5190,6 +5229,12 @@ export interface paths {
                         expectedCost?: number;
                         /** @description Whether or not the badge should be created in the active state. */
                         isActive?: boolean;
+                        /**
+                         * @description The client's key for this create attempt. Optional; when passed it must be a UUID.
+                         *     A resend with the same key is not charged again. It fails rather than returning the first badge,
+                         *     so check whether the first create succeeded before retrying with a new key.
+                         */
+                        idempotencyKey?: string;
                     };
                 };
             };
@@ -5210,6 +5255,8 @@ export interface paths {
                  *     15: Invalid badge description.
                  *     16: Payment source is invalid.
                  *     18: Expected badge cost is different from the actual badge cost.
+                 *     29: The request is missing or contains invalid form data.
+                 *     30: The idempotency key must be a UUID.
                  */
                 400: {
                     headers: {
@@ -9942,80 +9989,6 @@ export interface paths {
         };
         trace?: never;
     };
-    '/legacy-groups/v1/groups/{groupId}/status': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Sets group status */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description The group Id. */
-                    groupId: number;
-                };
-                cookie?: never;
-            };
-            /** @description The Roblox.Groups.Api.PostGroupStatusRequest. */
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Groups.Api.PostGroupStatusRequest'];
-                    'text/json': components['schemas']['Roblox.Groups.Api.PostGroupStatusRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Groups.Api.ShoutResponse'];
-                        'text/json': components['schemas']['Roblox.Groups.Api.ShoutResponse'];
-                    };
-                };
-                /**
-                 * @description 1: Group is invalid or does not exist.
-                 *     7: Missing group status content.
-                 *     32: Description was filtered.
-                 */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: Authorization has been denied for this request. */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /**
-                 * @description 0: Token Validation Failed
-                 *     6: You are not authorized to set the status of this group
-                 */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        trace?: never;
-    };
     '/legacy-groups/v1/user/groups/pending': {
         parameters: {
             query?: never;
@@ -13209,6 +13182,281 @@ export interface paths {
          * @description Search Creator Store for assets.
          */
         post: operations['Toolbox_SearchCreatorStoreAssets'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/universe-analytics-insights/v2/universes/{universeId}/insights': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    cursor?: string;
+                    insightTypes?: components['schemas']['InsightType'][];
+                    createdBeforeUtcTime?: string;
+                    /**
+                     * @description This is a list of string that is delimited by the insight_type and the variant name with a colon.
+                     *     e.g. INSIGHT_TYPE_SUMMARY_REPORT:v3
+                     */
+                    variants?: string[];
+                    limit?: number;
+                };
+                header?: never;
+                path: {
+                    universeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['GetInsightsResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['UniverseAnalyticsInsightsApi.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/universe-analytics-insights/v2/universes/{universeId}/insights/benchmark-scorecard': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    metric?: string;
+                    /** @description Optional. When set, returns the scorecard for this exact date instead of the latest available. */
+                    benchmarkTime?: string;
+                };
+                header?: never;
+                path: {
+                    universeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['GetBenchmarkScorecardResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['UniverseAnalyticsInsightsApi.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/universe-analytics-insights/v2/universes/{universeId}/insights/metrics-summary': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    universeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    'application/json': components['schemas']['GenerateMetricsSummaryRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['GenerateMetricsSummaryResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['UniverseAnalyticsInsightsApi.Status'];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/universe-analytics-insights/v2/universes/{universeId}/insights/snooze': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: {
+                    /** @description Represents the different types of insights. */
+                    insightType?:
+                        | 'INSIGHT_TYPE_INVALID'
+                        | 'INSIGHT_TYPE_BENCHMARK'
+                        | 'INSIGHT_TYPE_PERCENT_CHANGE'
+                        | 'INSIGHT_TYPE_PERIOD_HIGH'
+                        | 'INSIGHT_TYPE_EXPERIENCE_QUALITY'
+                        | 'INSIGHT_TYPE_LOW_END_ANDROID_CRASH_RATE'
+                        | 'INSIGHT_TYPE_SUMMARY_REPORT'
+                        | 'INSIGHT_TYPE_PLAYER_FEEDBACK_REPORT'
+                        | 'INSIGHT_TYPE_PLAYER_FEEDBACK_REPORT_7_DAYS'
+                        | 'INSIGHT_TYPE_SUMMARY_REPORT_7_DAYS'
+                        | 'INSIGHT_TYPE_PLAYER_FEEDBACK_REPORT_28_DAYS'
+                        | 'INSIGHT_TYPE_UNIQUE_ABUSE_REPORT_SUBMITTERS_1K_PLAYTIME_HOURS'
+                        | 'INSIGHT_TYPE_METRICS_SUMMARY'
+                        | 'INSIGHT_TYPE_ADS_PERFORMANCE_7_DAYS'
+                        | 'INSIGHT_TYPE_EXTENDED_SERVICES_COMPUTE'
+                        | 'INSIGHT_TYPE_EXTENDED_SERVICES_VIDEO'
+                        | 'INSIGHT_TYPE_PROMPT_CATEGORIES_SUMMARY';
+                    snoozeKey?: string;
+                    snoozeDuration?: string;
+                };
+                header?: never;
+                path: {
+                    universeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['SnoozeInsightResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['UniverseAnalyticsInsightsApi.Status'];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/universe-analytics-insights/v2/universes/{universeId}/insights/{id}/detail': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Returns detailed data for one insight.
+         * @description Validates universe read access, loads the insight, and returns a decorated payload when insights are enabled.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    universeId: number;
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['GetInsightResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['UniverseAnalyticsInsightsApi.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -18738,7 +18986,6 @@ export interface paths {
                  *     65: Unexpected Place Ids.
                  *     76: The item is delisted.
                  *     111: Asset cannot be published because it has been used in Commerce products.
-                 *     119: Item is not a rentable type.
                  *     122: Invalid name.
                  *     123: Invalid description.
                  *     146: Agreement is not publishable.
@@ -18922,13 +19169,6 @@ export interface paths {
                 };
                 /** @description 0: Token Validation Failed */
                 403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 3: Service Unavailable */
-                404: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -19797,93 +20037,6 @@ export interface paths {
                     content?: never;
                 };
                 /** @description 3: Service Unavailable */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/v1/collectibles/rental-pricing/preview': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Gets the rental pricing preview for a collectible item. Can include regional pricing if enabled. */
-        get: {
-            parameters: {
-                query: {
-                    /** @description The type of the target item. */
-                    TargetType: 0 | 1 | 2 | 3;
-                    /** @description The id of the target item. */
-                    TargetId: number;
-                    /** @description The publishing type of the target item. */
-                    PublishingType: 0 | 1 | 2;
-                    /** @description The minimum price of the item in Robux. */
-                    MinimumPrice: number;
-                    /** @description The price offset of the item in Robux above the price floor. */
-                    PriceOffset: number;
-                    /** @description Whether to include regional pricing in the preview response. */
-                    IncludeRegionalPricing: boolean;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.ItemConfiguration.Api.Models.Response.GetRentalPricingPreviewResponse'];
-                        'text/json': components['schemas']['Roblox.ItemConfiguration.Api.Models.Response.GetRentalPricingPreviewResponse'];
-                    };
-                };
-                /**
-                 * @description 1: Invalid target type
-                 *     58: Invalid publishing type.
-                 */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: Authorization has been denied for this request. */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /**
-                 * @description 18: User does not own the item
-                 *     72: The Item is moderated.
-                 */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /**
-                 * @description 3: Service Unavailable
-                 *     71: The Item is not found.
-                 */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -27347,11 +27500,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Checks whether the authenticated user can add funds to the specified group. */
         get: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description The group Id to check add funds access for. */
                     groupId: number;
                 };
                 cookie?: never;
@@ -27399,11 +27554,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Gets the add funds rate limit for the specified group, and the date funds were last added if it is still within that limit. */
         get: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description The group Id to get the add funds rate limit for. */
                     groupId: number;
                 };
                 cookie?: never;
@@ -27442,6 +27599,526 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/announcements': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists the published announcements of a group, newest first, one page at a time. The page
+         *     size can be 10 or 25. Other page sizes return 400. The sortOrder parameter has no effect. To
+         *     get specific announcements, pass up to 25 IDs in announcementIds. The response is then one
+         *     page with only those announcements. IDs that do not exist, belong to another group, or are
+         *     drafts are left out. The caller must have permission to view the group's announcements. A
+         *     caller who is not signed in has the guest role of the group. If announcement history is not
+         *     available for the group, the list is empty, but lookup by announcementIds still works.
+         *     Returns 405 when announcements are not available for the group.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Optional. The IDs of the announcements to get. When set, paging is not used. */
+                    announcementIds: string[];
+                    /** @description Optional. The format of the text: plainText, slate, or markdown. If omitted, the text is Slate when rich text is on for the group, and plain text otherwise. */
+                    contentFormat?: string;
+                    /** @description The number of results per request. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description The order the results are sorted in. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.AnnouncementResponseModel_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.AnnouncementResponseModel_'];
+                    };
+                };
+                /**
+                 * @description 2: Group is invalid or does not exist.
+                 *     3: Announcement is invalid or does not exist.
+                 *     23: Limit is invalid.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 20: Insufficient permissions to complete the request. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 21: The requested resource was not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 22: The operation is temporarily unavailable. Please try again later. */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: An unknown error occurred. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/announcements/drafts': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates an announcement draft in a group. Publish the draft to make it visible. The caller
+         *     must be able to post announcements in the group. Each user can have one unpublished draft per
+         *     group, and a limited number across all groups. Drafts cannot be deleted. To post again, edit
+         *     and publish the existing draft. The text filter checks the title and the text. An optional
+         *     image must be an Image asset that the caller created. Upload it with the Assets API first. Any
+         *     other image fails the request with 500. This is a known issue. A draft cannot be published
+         *     until moderation approves its image. Returns 405 when announcements are not available for the
+         *     group.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            /** @description The title, the text, and an optional image of the announcement. */
+            requestBody: {
+                content: {
+                    'application/json': components['schemas']['Roblox.Groups.Api.CreateAnnouncementDraftRequest'];
+                    'text/json': components['schemas']['Roblox.Groups.Api.CreateAnnouncementDraftRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.AnnouncementDraftResponseModel'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.AnnouncementDraftResponseModel'];
+                    };
+                };
+                /**
+                 * @description 2: Group is invalid or does not exist.
+                 *     4: Title is invalid.
+                 *     5: Message content is invalid.
+                 *     9: Asset ID is invalid.
+                 *     10: Form ID is invalid.
+                 *     12: The request is invalid.
+                 *     13: The provided content was moderated.
+                 *     14: The text content was moderated.
+                 *     15: The image was rejected by moderation.
+                 *     18: User draft limit has been exceeded.
+                 *     19: Community draft limit has been exceeded.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     20: Insufficient permissions to complete the request.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 21: The requested resource was not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 22: The operation is temporarily unavailable. Please try again later. */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: An unknown error occurred.
+                 *     1: An internal error occurred.
+                 */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/announcements/drafts/{draftId}/publish': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Publishes a draft that the caller wrote, so that callers who can view the group's
+         *     announcements can see it. The caller must be able to post announcements in the group. The
+         *     text filter checks the text again. A draft cannot be published until moderation approves its
+         *     image. Try again after the image is approved. Other callers' drafts return 403. An ID that
+         *     does not exist or is not a draft returns 400. By default, members who turned on announcement
+         *     notifications get a notification. Publishing is recorded in the group's audit log. Returns 405
+         *     when announcements are not available for the group.
+         */
+        post: {
+            parameters: {
+                query: {
+                    /** @description Optional. Whether to notify members. The default is true. */
+                    sendNotifications: boolean;
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the draft. */
+                    draftId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.AnnouncementResponseModel'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.AnnouncementResponseModel'];
+                    };
+                };
+                /**
+                 * @description 2: Group is invalid or does not exist.
+                 *     3: Announcement is invalid or does not exist.
+                 *     12: The request is invalid.
+                 *     13: The provided content was moderated.
+                 *     14: The text content was moderated.
+                 *     15: The image was rejected by moderation.
+                 *     16: The draft has not been approved for publishing.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     20: Insufficient permissions to complete the request.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 21: The requested resource was not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 22: The operation is temporarily unavailable. Please try again later. */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: An unknown error occurred.
+                 *     1: An internal error occurred.
+                 */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/announcements/{announcementId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Deletes a published announcement from a group. Any caller who can post announcements in the
+         *     group can delete any announcement in it, not only their own. A poll on the announcement is
+         *     deleted too. Drafts cannot be deleted. An ID that does not exist or is a draft returns 400. An
+         *     ID from another group returns 403. Deleting is recorded in the group's audit log. Returns 405
+         *     when announcements are not available for the group.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the announcement. */
+                    announcementId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 2: Group is invalid or does not exist.
+                 *     3: Announcement is invalid or does not exist.
+                 *     12: The request is invalid.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     20: Insufficient permissions to complete the request.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 21: The requested resource was not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 22: The operation is temporarily unavailable. Please try again later. */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: An unknown error occurred.
+                 *     1: An internal error occurred.
+                 */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Edits an announcement or a draft that the caller wrote. Only the author can edit. Other
+         *     callers get 403, and so does an ID from another group. The caller must still be able to post
+         *     announcements in the group. Fields that are not set do not change. An ID that does not exist
+         *     returns 400. The title of a published announcement cannot change. The text filter checks new
+         *     text again. A new image must be an Image asset that the caller created. Any other image fails
+         *     the request with 500. This is a known issue. While moderation reviews a new image, readers
+         *     still see the old image. Returns 405 when announcements are not available for the group.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the announcement or draft. */
+                    announcementId: string;
+                };
+                cookie?: never;
+            };
+            /** @description The fields to change. */
+            requestBody: {
+                content: {
+                    'application/json': components['schemas']['Roblox.Groups.Api.UpdateAnnouncementRequest'];
+                    'text/json': components['schemas']['Roblox.Groups.Api.UpdateAnnouncementRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.UpdateAnnouncementResponseModel'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.UpdateAnnouncementResponseModel'];
+                    };
+                };
+                /**
+                 * @description 2: Group is invalid or does not exist.
+                 *     3: Announcement is invalid or does not exist.
+                 *     4: Title is invalid.
+                 *     5: Message content is invalid.
+                 *     9: Asset ID is invalid.
+                 *     10: Form ID is invalid.
+                 *     12: The request is invalid.
+                 *     13: The provided content was moderated.
+                 *     14: The text content was moderated.
+                 *     15: The image was rejected by moderation.
+                 *     17: Cannot rename a published announcement.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     20: Insufficient permissions to complete the request.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 21: The requested resource was not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 22: The operation is temporarily unavailable. Please try again later. */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: An unknown error occurred.
+                 *     1: An internal error occurred.
+                 */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         trace?: never;
     };
     '/v1/groups/{groupId}/audit-log': {
@@ -28059,6 +28736,352 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/roles/{roleId}/users/{userId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Removes one role from a member of a group. The member stays in the group and keeps their other roles. To remove a member from the group, use a different endpoint.
+         *     Only the group owner or a user with permission to change member ranks can call it. Unless the caller is the owner, the role must be below the highest role of the caller in the role list.
+         *     The base Member role and the Guest role cannot be removed. If the member does not have the role, the call succeeds and changes nothing.
+         *     Callers get an error when the group is locked, or when another role change for the member is in progress.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the role to remove. */
+                    roleId: number;
+                    /** @description The ID of the member. */
+                    userId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
+                    };
+                };
+                /**
+                 * @description 0: Unknown error.
+                 *     41: Could not create group due to roleSet creation failure.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     19: You have insufficient permissions for this request.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 1: The group is invalid or does not exist.
+                 *     3: The user is invalid or does not exist.
+                 *     15: User is not a member of the group.
+                 *     41: Could not create group due to roleSet creation failure.
+                 */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Unknown error. */
+                412: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Something went wrong. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/rolesets/create': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Creates a role in a group. Only the group owner or a user with permission to create roles can call it.
+         *     The new role goes directly above the base Member role in the role list. In older groups that still have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older groups keep 255 for the owner role.
+         *     Role names must be unique in the group. The name goes through text filtering. Creating a role is free.
+         *     Callers get an error when the group is locked, when the group has the maximum number of roles, or when another role in the group is being created or moved at the same time.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            /** @description The role to create. */
+            requestBody: {
+                content: {
+                    'application/json': components['schemas']['Roblox.Groups.Api.Models.Request.CreateRoleSetRequest'];
+                    'text/json': components['schemas']['Roblox.Groups.Api.Models.Request.CreateRoleSetRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.GroupRoleResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.GroupRoleResponse'];
+                    };
+                };
+                /**
+                 * @description 5: Role name already exists.
+                 *     6: Rank value is out of bounds.
+                 *     7: The role name is too long.
+                 *     8: The role description is too long.
+                 *     10: This group does not exist.
+                 *     12: Limit for roles have been reached on this group.
+                 *     13: Text was moderated.
+                 *     14: Role name can not be empty.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     9: You do not have permissions to perform this action.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 23: The operation is temporarily unavailable. Please try again later. */
+                412: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/rolesets/{rolesetId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Deletes a role from a group. Only the group owner or a user with permission to delete roles can call it. Unless the caller is the owner, the role must be below the highest role of the caller in the role list.
+         *     The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted either. Callers get an error when the group would have too few roles left, or when the group is locked.
+         *     If another role delete in the group is in progress, the role may not be deleted, and the call still succeeds. Get the roles of the group to confirm.
+         *     A 504 response does not mean that the delete failed. Get the roles of the group before you retry.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the role. */
+                    rolesetId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
+                    };
+                };
+                /**
+                 * @description 10: This group does not exist.
+                 *     15: This role does not exist.
+                 *     17: Cannot remove any more roles
+                 *     18: Cannot delete this role.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     9: You do not have permissions to perform this action.
+                 *     16: There are users in this role.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        /**
+         * Updates a role in a group. Only the group owner or a user with permission to edit roles can call it. Unless the caller is the owner, the role must be below the highest role of the caller in the role list.
+         *     Send all fields on every call: name and rank are required, even when they do not change.
+         *     The rank is updated first, then the other fields. If the call fails, get the role again: the rank may already be updated.
+         *     The Guest role cannot be updated, and the rank of the base Member role cannot change. The name goes through text filtering.
+         *     Callers get an error when the group is locked.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the role. */
+                    rolesetId: number;
+                };
+                cookie?: never;
+            };
+            /** @description The new values of the role. */
+            requestBody: {
+                content: {
+                    'application/json': components['schemas']['Roblox.Groups.Api.Models.Request.UpdateRoleSetRequest'];
+                    'text/json': components['schemas']['Roblox.Groups.Api.Models.Request.UpdateRoleSetRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.GroupRoleResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.GroupRoleResponse'];
+                    };
+                };
+                /**
+                 * @description 5: Role name already exists.
+                 *     6: Rank value is out of bounds.
+                 *     7: The role name is too long.
+                 *     8: The role description is too long.
+                 *     10: This group does not exist.
+                 *     13: Text was moderated.
+                 *     14: Role name can not be empty.
+                 *     15: This role does not exist.
+                 *     25: Cannot update Member role color.
+                 *     29: Cannot update Member role privacy.
+                 *     30: Invalid role color.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     9: You do not have permissions to perform this action.
+                 *     19: Cannot update Guest role.
+                 *     24: Cannot update membership relationship rank.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         trace?: never;
     };
     '/v1/groups/{groupId}/settings': {
@@ -38523,6 +39546,12 @@ export interface paths {
                         expectedCost?: number;
                         /** @description Whether or not the badge should be created in the active state. */
                         isActive?: boolean;
+                        /**
+                         * @description The client's key for this create attempt. Optional; when passed it must be a UUID.
+                         *     A resend with the same key is not charged again. It fails rather than returning the first badge,
+                         *     so check whether the first create succeeded before retrying with a new key.
+                         */
+                        idempotencyKey?: string;
                     };
                 };
             };
@@ -38543,6 +39572,8 @@ export interface paths {
                  *     15: Invalid badge description.
                  *     16: Payment source is invalid.
                  *     18: Expected badge cost is different from the actual badge cost.
+                 *     29: The request is missing or contains invalid form data.
+                 *     30: The idempotency key must be a UUID.
                  */
                 400: {
                     headers: {
@@ -38586,6 +39617,120 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Updates the order of a set of badges.
+         * @description Reorders badges for a universe when reordering is enabled and the caller is authorized.
+         */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The universe Id. */
+                    universeId: number;
+                };
+                cookie?: never;
+            };
+            /** @description The request body. */
+            requestBody: {
+                content: {
+                    'application/json': components['schemas']['Roblox.Badges.Api.UpdateBadgesOrderRequest'];
+                    'text/json': components['schemas']['Roblox.Badges.Api.UpdateBadgesOrderRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
+                    };
+                };
+                /**
+                 * @description 5: Too many badge Ids.
+                 *     19: A bin provided for reordering is invalid.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Authorization has been denied for this request.
+                 *     20: The target universe is not allowed to reorder badges.
+                 */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: Token Validation Failed
+                 *     12: You do not have permission to manage this game's badges.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 1: Badge is invalid or does not exist.
+                 *     3: The game is invalid or does not exist.
+                 *     21: The requested operation is currently unavailable.
+                 */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        trace?: never;
+    };
+    '/v1/universes/{universeId}/badges/is-authorized-to-reorder': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Returns whether the requesting user is authorized to reorder badges for the given universe.
+         * @description Used by clients to show reorder UI only when feature flags and permissions allow it.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Universe id. */
+                    universeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -45613,6 +46758,13 @@ export interface paths {
                 };
                 /** @description 1: User not found. */
                 400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: An unknown error occured. */
+                401: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -55942,6 +57094,10 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** @description Evidence for abuse report insights. */
+        AbuseReportEvidence: {
+            breakdowns?: components['schemas']['UniverseAnalyticsInsightsApi.BreakdownValue'][];
+        };
         /** @description A join request ID. */
         AcceptGroupJoinRequestRequest: Record<string, never>;
         /**
@@ -56033,12 +57189,31 @@ export interface components {
             /** @description The creator user's ID. */
             userId?: string;
         };
+        /** @description Evidence for ads performance insights. */
+        AdsPerformanceEvidence: {
+            /**
+             * Format: int32
+             * @description Analysis period in days (typically 7 for L7 analysis)
+             */
+            periodDays?: number;
+            /**
+             * Format: int64
+             * @description Total plays from sponsored ads
+             */
+            adsPlaysL7?: number;
+            /** @description Chart showing daily ads plays trend */
+            chart?: components['schemas']['Chart'];
+        };
         AdvertisableUniverse: {
             /**
              * @description The identifier of an experience the caller can advertise, as a decimal string.
              *     Resolve its name via the Open Cloud Universe API.
              */
             universeId: string;
+        };
+        /** @description Insight for age guidelines. */
+        AgeGuidelinesInsight: {
+            hasAgeGuidelines?: boolean;
         };
         /** @description The user or group on the other side of a transaction, such as a buyer, trade partner, seller, or payout target. */
         AgentResponse: {
@@ -57204,6 +58379,19 @@ export interface components {
             /** @description Indicates which music charts to filter from. */
             musicChartType?: components['schemas']['MusicChartType'];
         } | null;
+        /** @description Request to retrieve multiple hash map items by key. */
+        BatchGetMemoryStoreHashMapItemsRequest: {
+            /** @description The keys of the items to retrieve. Must contain 1-200 keys. */
+            keys?: string[] | null;
+        };
+        /**
+         * @description The hash map items retrieved for the requested keys. Keys that are not
+         *     found are omitted from the response.
+         */
+        BatchGetMemoryStoreHashMapItemsResponse: {
+            /** @description The retrieved hash map items. */
+            items?: components['schemas']['MemoryStoreHashMapItem'][] | null;
+        };
         BatchGetStatusRequest: {
             /** @description The campaign IDs to look up. Required. At most 100 per request. */
             campaignIds: string[];
@@ -57236,6 +58424,22 @@ export interface components {
             successAssetIds?: number[] | null;
             /** @description The list of grants that had errors. */
             errors?: components['schemas']['GrantPermissionError'][] | null;
+        };
+        /** @description The data definition for benchmark signal. */
+        BenchmarkData: {
+            /** Format: int32 */
+            currentPercentile?: number;
+            /** Format: double */
+            currentValue?: number;
+        };
+        /** @description Evidence for benchmark insights. */
+        BenchmarkEvidence: {
+            /** Format: double */
+            currentValue?: number;
+            /** Format: int32 */
+            currentPercentile?: number;
+            /** @description This represents a chart that will be displayed in the frontend. */
+            chart?: components['schemas']['Chart'];
         };
         /**
          * Format: string
@@ -57312,6 +58516,31 @@ export interface components {
             | 'BENCHMARK_TYPE_GENRE'
             | 'BENCHMARK_TYPE_SIMILARITY'
             | 'BENCHMARK_TYPE_TOP_EXPERIENCES';
+        /** @description Data for a specific benchmark type containing the universe's percentile ranking and percentile thresholds. */
+        BenchmarkTypeData: {
+            /**
+             * Format: string
+             * @description Internal identifier for the benchmark type.
+             * @enum {string}
+             */
+            benchmarkType?: 'BENCHMARK_TYPE_INVALID' | 'BENCHMARK_TYPE_GENRE' | 'BENCHMARK_TYPE_SIMILARITY';
+            /**
+             * Format: int32
+             * @description The universe's percentile ranking within this benchmark type (0-100).
+             */
+            currentPercentile?: number;
+            /** @description Percentile threshold values for this benchmark type (e.g., P50, P90). */
+            percentileMap?: {
+                [key: string]: number;
+            };
+            /** @description Human-readable genre name for genre-based benchmarks (only populated for BENCHMARK_TYPE_GENRE). */
+            genre?: string;
+            /**
+             * @description The latest date/time when this benchmark type's data was collected.
+             *     Different benchmark types may have different timestamps due to batch processing timing.
+             */
+            benchmarkTime?: string;
+        };
         /** @description Response object for a billing statement. */
         BillDetailsResponse: {
             /** @description Gets or sets the account state. */
@@ -57541,6 +58770,11 @@ export interface components {
             /** @description The value of the dimension. */
             value?: string;
         };
+        /**
+         * Format: string
+         * @enum {string}
+         */
+        BreakdownFunction: 'BREAKDOWN_FUNCTION_INVALID' | 'BREAKDOWN_FUNCTION_TOP_N';
         /** @description BreakdownValue the breakdown in the query result. */
         BreakdownValue: {
             /** @description The name of the dimension. */
@@ -58049,6 +59283,40 @@ export interface components {
              *     2 = Unknown
              */
             channelContentPreference: components['schemas']['ChannelContentPreference'];
+        };
+        /** @description This represents a chart that will be displayed in the frontend. */
+        Chart: {
+            /**
+             * @description The key used to render a chart:
+             *     https://github.rbx.com/Roblox/creator-dashboard/blob/master/apps/creator-hub/modules/experience-analytics-shared/constants/RAQIV2PredefinedChartKey.ts
+             */
+            key?: string;
+            /**
+             * @description The context used to override the chart key:
+             *     https://github.rbx.com/Roblox/creator-dashboard/blob/master/apps/creator-hub/modules/experience-analytics-shared/types/RAQIV2ChartSpec.ts
+             */
+            context?: components['schemas']['ChartContext'];
+        };
+        /** @description Represents the override for the evidence. */
+        ChartContext: {
+            startUtcTime?: string;
+            endUtcTime?: string;
+            breakdown?: string[];
+            filter?: components['schemas']['UniverseAnalyticsInsightsApi.QueryFilter'][];
+            /**
+             * Format: string
+             * @enum {string}
+             */
+            granularity?:
+                | 'METRIC_GRANULARITY_INVALID'
+                | 'METRIC_GRANULARITY_DEFAULT_GRANULARITY'
+                | 'METRIC_GRANULARITY_ONE_MINUTE'
+                | 'METRIC_GRANULARITY_ONE_HOUR'
+                | 'METRIC_GRANULARITY_ONE_DAY'
+                | 'METRIC_GRANULARITY_ONE_WEEK'
+                | 'METRIC_GRANULARITY_NONE'
+                | 'METRIC_GRANULARITY_HALF_HOUR'
+                | 'METRIC_GRANULARITY_ONE_MONTH';
         };
         /** @description ChartOverlays toggles optional chart adornments (display only, not query inputs). */
         ChartOverlays: {
@@ -60249,6 +61517,14 @@ export interface components {
              */
             destinationAssetId: number;
         };
+        /** @description Insight for default icon. */
+        DefaultIconInsight: {
+            isDefaultIcon?: boolean;
+        };
+        /** @description Insight for default thumbnail. */
+        DefaultThumbnailInsight: {
+            isDefaultThumbnail?: boolean;
+        };
         /** @description Response to delete a custom matchmaking signal. */
         DeleteCustomMatchmakingSignalResponse: {
             scoringConfiguration: components['schemas']['MatchmakingScoringConfiguration'];
@@ -60671,6 +61947,25 @@ export interface components {
          * @enum {string}
          */
         ExitReason: 'Crashed' | 'Ended' | 'Active';
+        /** @description Evidence for experience quality insights. */
+        ExperienceQualityEvidence: {
+            experienceQualityInsights?: components['schemas']['ExperienceQualityInsight'][];
+        };
+        /** @description Container for experience quality insight which may have its own metadata. */
+        ExperienceQualityInsight: {
+            /** @description Insight for default icon. */
+            defaultIconInsight?: components['schemas']['DefaultIconInsight'];
+            /** @description Insight for default thumbnail. */
+            defaultThumbnailInsight?: components['schemas']['DefaultThumbnailInsight'];
+            /** @description Insight for root place default name. */
+            rootPlaceDefaultNameInsight?: components['schemas']['RootPlaceDefaultNameInsight'];
+            /** @description Insight for root place default or empty description. */
+            rootPlaceDefaultOrEmptyDescriptionInsight?: components['schemas']['RootPlaceDefaultOrEmptyDescriptionInsight'];
+            /** @description Insight for age guidelines. */
+            ageGuidelinesInsight?: components['schemas']['AgeGuidelinesInsight'];
+            /** @description Insight for root place similar to template. */
+            rootPlaceSimilarToTemplateInsight?: components['schemas']['RootPlaceSimilarToTemplateInsight'];
+        };
         /** @description Response model for experience review */
         ExperienceReview: {
             /** @description ID of the review */
@@ -61104,6 +62399,16 @@ export interface components {
              *     If not specified, the latest version will be used.
              */
             sourceAssetVersionNumber?: number | null;
+        };
+        /** @description An attribute of the feature. */
+        FeatureAttribute: {
+            key?: string;
+            value?: string;
+            description?: string;
+        };
+        /** @description A list of feature attributes. */
+        FeatureAttributes: {
+            values?: components['schemas']['FeatureAttribute'][];
         };
         /**
          * @description The featuring status of a virtual event.
@@ -61600,6 +62905,25 @@ export interface components {
         GameVoteResponseApiArrayResponse: {
             data?: components['schemas']['GameVoteResponse'][] | null;
         };
+        /** @description The request to generate a metrics summary. */
+        GenerateMetricsSummaryRequest: {
+            /** Format: int64 */
+            universeId?: number;
+            /** @description Input for the workflow to generate a summary. */
+            input?: components['schemas']['MetricsSummaryInput'];
+        };
+        /** @description The response to generate a metrics summary. */
+        GenerateMetricsSummaryResponse: {
+            id?: string;
+            done?: boolean;
+            /**
+             * @deprecated
+             * @description The report generated associated with this insight.
+             */
+            report?: components['schemas']['Report'];
+            /** @description The message that represents a single insight. */
+            insight?: components['schemas']['Insight'];
+        };
         /** @description Response for generating mock server signal values. */
         GenerateMockServerSignalValuesResponse: {
             /** @description The mock server signal values. */
@@ -61679,6 +63003,20 @@ export interface components {
             amount?: number;
             type?: components['schemas']['CurrencyType'];
         };
+        /** @description The data definition that represents a chart associated with GenericSignalData. */
+        GenericSignalChart: {
+            query?: components['schemas']['RaqiQuery'];
+        };
+        /**
+         * @description The data definition for generic signal type that is meant to be a flexible signal that can be used for free form
+         *     text signal.
+         */
+        GenericSignalData: {
+            name?: string;
+            title?: string;
+            content?: string;
+            charts?: components['schemas']['GenericSignalChart'][];
+        };
         /** @description Response structure for GetAccount endpoints. */
         GetAccountResponse: {
             /** @description Gets or sets the account settings. */
@@ -61721,6 +63059,50 @@ export interface components {
             accessStatus: components['schemas']['AccessStatus'];
             /** @description The reason this child is accessed by the parent (relationship metadata from the dependency record). */
             accessReason?: components['schemas']['ChildAccessReason'] | null;
+        };
+        GetBenchmarkScorecardResponse: {
+            /**
+             * @deprecated
+             * @description Legacy fields (for backwards compatibility) - DEPRECATED
+             */
+            metricTime?: string;
+            /**
+             * Format: double
+             * @deprecated
+             */
+            currentValue?: number;
+            /**
+             * Format: int32
+             * @deprecated
+             */
+            currentPercentile?: number;
+            /**
+             * Format: double
+             * @deprecated
+             */
+            percentChange?: number;
+            /** @deprecated */
+            percentileMap?: {
+                [key: string]: number;
+            };
+            /** @description New fields for multi-benchmark support */
+            availableBenchmarks?: components['schemas']['BenchmarkTypeData'][];
+            /**
+             * Format: string
+             * @description Which benchmark type to use by default.
+             * @enum {string}
+             */
+            recommendedType?: 'BENCHMARK_TYPE_INVALID' | 'BENCHMARK_TYPE_GENRE' | 'BENCHMARK_TYPE_SIMILARITY';
+            /** @description When this benchmark data was collected. */
+            benchmarkTime?: string;
+            /**
+             * Format: double
+             * @description Shared data that's the same across all benchmark types
+             *     Current value of the metric (e.g., 1200 DAU).
+             */
+            metricCurrentValue?: number;
+            /** Format: double */
+            metricPercentChange?: number;
         };
         /**
          * @description Represents the response model for retrieving channel information for a given user and asset.
@@ -61778,6 +63160,17 @@ export interface components {
         GetExperimentStatsResponse: {
             /** @description The async operation containing the experiment stats. */
             operation?: components['schemas']['ExperimentStatsOperation'] | null;
+        };
+        /** @description The response message for GetInsight. */
+        GetInsightResponse: {
+            /** @description The message that represents a single insight. */
+            insight?: components['schemas']['Insight'];
+        };
+        /** @description The response message for GetInsights. */
+        GetInsightsResponse: {
+            insights?: components['schemas']['Insight'][];
+            nextCursor?: string;
+            previousCursor?: string;
         };
         /**
          * @description Represents metadata about the long-running operation corresponding to a
@@ -62736,6 +64129,86 @@ export interface components {
              */
             amount?: number;
         };
+        /** @description The message that represents a single insight. */
+        Insight: {
+            id?: string;
+            /** Format: int64 */
+            universeId?: number;
+            /**
+             * Format: string
+             * @description Represents the different types of insights.
+             * @enum {string}
+             */
+            insightType?:
+                | 'INSIGHT_TYPE_INVALID'
+                | 'INSIGHT_TYPE_BENCHMARK'
+                | 'INSIGHT_TYPE_PERCENT_CHANGE'
+                | 'INSIGHT_TYPE_PERIOD_HIGH'
+                | 'INSIGHT_TYPE_EXPERIENCE_QUALITY'
+                | 'INSIGHT_TYPE_LOW_END_ANDROID_CRASH_RATE'
+                | 'INSIGHT_TYPE_SUMMARY_REPORT'
+                | 'INSIGHT_TYPE_PLAYER_FEEDBACK_REPORT'
+                | 'INSIGHT_TYPE_PLAYER_FEEDBACK_REPORT_7_DAYS'
+                | 'INSIGHT_TYPE_SUMMARY_REPORT_7_DAYS'
+                | 'INSIGHT_TYPE_PLAYER_FEEDBACK_REPORT_28_DAYS'
+                | 'INSIGHT_TYPE_UNIQUE_ABUSE_REPORT_SUBMITTERS_1K_PLAYTIME_HOURS'
+                | 'INSIGHT_TYPE_METRICS_SUMMARY'
+                | 'INSIGHT_TYPE_ADS_PERFORMANCE_7_DAYS'
+                | 'INSIGHT_TYPE_EXTENDED_SERVICES_COMPUTE'
+                | 'INSIGHT_TYPE_EXTENDED_SERVICES_VIDEO'
+                | 'INSIGHT_TYPE_PROMPT_CATEGORIES_SUMMARY';
+            createdUtcTime?: string;
+            recommendations?: components['schemas']['Recommendation'][];
+            snoozeKey?: string;
+            variant?: string;
+            /**
+             * @deprecated
+             * @description DEPRECATED FIELDS
+             */
+            benchmarkEvidence?: components['schemas']['BenchmarkEvidence'];
+            /** @description Evidence for percent change insights. */
+            percentChangeEvidence?: components['schemas']['PercentChangeEvidence'];
+            /** @description Evidence for period high insights. */
+            periodHighEvidence?: components['schemas']['PeriodHighEvidence'];
+            /**
+             * @deprecated
+             * @description Evidence for experience quality insights.
+             */
+            experienceQualityEvidence?: components['schemas']['ExperienceQualityEvidence'];
+            /** @description Evidence for low end Android crash rate insights. */
+            lowEndAndroidCrashRateEvidence?: components['schemas']['LowEndAndroidCrashRateEvidence'];
+            /** @description Evidence for generated overview report insights. */
+            summaryReportEvidence?: components['schemas']['SummaryReportEvidence'];
+            /** @description Evidence for abuse report insights. */
+            abuseReportEvidence?: components['schemas']['AbuseReportEvidence'];
+            /** @description Evidence for MetricsSummary insights. */
+            metricsSummaryEvidence?: components['schemas']['MetricsSummaryEvidence'];
+            /** @description Evidence for ads performance insights. */
+            adsPerformanceEvidence?: components['schemas']['AdsPerformanceEvidence'];
+        };
+        /**
+         * Format: string
+         * @description Represents the different types of insights.
+         * @enum {string}
+         */
+        InsightType:
+            | 'INSIGHT_TYPE_INVALID'
+            | 'INSIGHT_TYPE_BENCHMARK'
+            | 'INSIGHT_TYPE_PERCENT_CHANGE'
+            | 'INSIGHT_TYPE_PERIOD_HIGH'
+            | 'INSIGHT_TYPE_EXPERIENCE_QUALITY'
+            | 'INSIGHT_TYPE_LOW_END_ANDROID_CRASH_RATE'
+            | 'INSIGHT_TYPE_SUMMARY_REPORT'
+            | 'INSIGHT_TYPE_PLAYER_FEEDBACK_REPORT'
+            | 'INSIGHT_TYPE_PLAYER_FEEDBACK_REPORT_7_DAYS'
+            | 'INSIGHT_TYPE_SUMMARY_REPORT_7_DAYS'
+            | 'INSIGHT_TYPE_PLAYER_FEEDBACK_REPORT_28_DAYS'
+            | 'INSIGHT_TYPE_UNIQUE_ABUSE_REPORT_SUBMITTERS_1K_PLAYTIME_HOURS'
+            | 'INSIGHT_TYPE_METRICS_SUMMARY'
+            | 'INSIGHT_TYPE_ADS_PERFORMANCE_7_DAYS'
+            | 'INSIGHT_TYPE_EXTENDED_SERVICES_COMPUTE'
+            | 'INSIGHT_TYPE_EXTENDED_SERVICES_VIDEO'
+            | 'INSIGHT_TYPE_PROMPT_CATEGORIES_SUMMARY';
         /** @description Represents a data model instance. */
         Instance: {
             /**
@@ -62934,6 +64407,41 @@ export interface components {
         };
         /** @enum {string} */
         ItemPricingType: 'Undefined' | 'All' | 'PaidAndLimited';
+        /**
+         * Format: string
+         * @enum {string}
+         */
+        KindOneofCase: 'None' | 'NullValue' | 'NumberValue' | 'StringValue' | 'BoolValue' | 'StructValue' | 'ListValue';
+        /** @description The data definition for KPI change signal. */
+        KpiChangeData: {
+            /** Format: double */
+            currentValue?: number;
+            /** Format: double */
+            previousValue?: number;
+            /** Format: double */
+            absoluteChange?: number;
+            /** Format: double */
+            percentChange?: number;
+            /** Format: double */
+            impact?: number;
+            /** Format: int32 */
+            benchmarkComparisonRank?: number;
+            /** Format: double */
+            benchmarkPercentChange?: number;
+            impactOverallDimensions?: components['schemas']['UniverseAnalyticsInsightsApi.BreakdownValue'][];
+            /**
+             * Format: string
+             * @description The significance level of the signal.
+             * @enum {string}
+             */
+            significance?:
+                | 'SIGNIFICANCE_LEVEL_INVALID'
+                | 'SIGNIFICANCE_LEVEL_INSUFFICIENT_DATA'
+                | 'SIGNIFICANCE_LEVEL_NOT_SIGNIFICANT'
+                | 'SIGNIFICANCE_LEVEL_SIGNIFICANT';
+            breakdowns?: components['schemas']['UniverseAnalyticsInsightsApi.BreakdownValue'][];
+            filters?: components['schemas']['UniverseAnalyticsInsightsApi.QueryFilter'][];
+        };
         /** @description Request model for launching a game restart. */
         LaunchRestartRequest: {
             /**
@@ -63355,6 +64863,16 @@ export interface components {
             /** @description All ServerAttributeDefinitions for a universe. */
             serverAttributeSchema?: components['schemas']['MatchmakingServerAttributeDefinition'][] | null;
         };
+        /** @description A page of keys from a memory store hash map. */
+        ListMemoryStoreHashMapItemsResponse: {
+            /** @description The items on this page. Only `path` and `id` are set. */
+            items?: components['schemas']['MemoryStoreHashMapItem'][] | null;
+            /**
+             * @description A token that you can send as a pageToken parameter to retrieve the next page.
+             *     If this field is omitted, there are no subsequent pages.
+             */
+            nextPageToken?: string | null;
+        };
         /** @description A list of MemoryStoreSortedMapItems in the parent collection. */
         ListMemoryStoreSortedMapItemsResponse: {
             /** @description The MemoryStoreSortedMapItems from the specified MemoryStoreSortedMap. */
@@ -63425,6 +64943,9 @@ export interface components {
              */
             nextPageToken?: string;
         };
+        ListValue: {
+            readonly values?: components['schemas']['Value'][] | null;
+        };
         /** @description Literal constant for an RPN operand. */
         LiteralValueDto: {
             booleanValue?: boolean | null;
@@ -63466,6 +64987,33 @@ export interface components {
          * @enum {integer}
          */
         LogSeverity: 0 | 1 | 2 | 3;
+        /** @description Evidence for low end Android crash rate insights. */
+        LowEndAndroidCrashRateEvidence: {
+            /**
+             * @deprecated
+             * @description DEPRECATED FIELDS
+             */
+            mostCrashedPlaceName?: string;
+            /**
+             * Format: double
+             * @description Crash rates of low-end Android devices in the most crashed place
+             */
+            crashRate?: number;
+            /** Format: double */
+            lowEndAndroidCrashRate?: number;
+            /**
+             * Format: double
+             * @description CCUs across all places within the universe
+             */
+            ccu?: number;
+            /** Format: double */
+            lowEndAndroidCcu?: number;
+            /**
+             * Format: int64
+             * @description Place ID of the most crashed place that this insight is for.
+             */
+            mostCrashedPlaceId?: number;
+        };
         /**
          * @description A `LuauExecutionSessionTask` ("task" for short) executes a given Luau script
          *     in the context of a specific version of a place.
@@ -64250,6 +65798,44 @@ export interface components {
              */
             done?: boolean | null;
         };
+        /** @description Represents an item within a hash map structure. */
+        MemoryStoreHashMapItem: {
+            /**
+             * @description The resource path of the memory store hash map item.
+             *
+             *     Format:
+             *     `cloud/v2/universes/{universe_id}/memory-store/hash-maps/{memory_store_hash_map_id}/items/{memory_store_hash_map_item_id}`
+             * @example cloud/v2/universes/123/memory-store/hash-maps/some-memory-store-hash-map-id/items/some-memory-store-hash-map-item-id
+             */
+            path?: string | null;
+            /**
+             * @description The value of the item. Any JSON value except null: a number, a string, a boolean, an object, or an array.
+             *     The size limit is 32 KB.
+             */
+            value?: unknown;
+            /**
+             * @description The server generated tag of an item.
+             *
+             *     When updating an item, if `etag` is provided, the update only succeeds if
+             *     it matches the current tag of the item. It can't be combined with `allowMissing`.
+             */
+            etag?: string | null;
+            /**
+             * Format: date-time
+             * @description The expiration time of the item.
+             * @example 2023-07-05T12:34:56Z
+             */
+            readonly expireTime?: string | null;
+            /**
+             * Format: duration
+             * @description Required on create and update. It must be a number ending in `s`, greater than 0 and at most `3888000s`.
+             *     The response reports expiration as `expireTime`, not `ttl`.
+             * @example 3600s
+             */
+            ttl?: string | null;
+            /** @description The key of the item. Case sensitive. */
+            id?: string | null;
+        };
         /** @description Represents an item within a queue structure. */
         MemoryStoreQueueItem: {
             /**
@@ -64376,6 +65962,24 @@ export interface components {
             breakdownValue?: components['schemas']['BreakdownValue'][];
             /** @description The data points for the breakdown. */
             dataPoints?: components['schemas']['DataPoint'][];
+        };
+        /** @description Evidence for MetricsSummary insights. */
+        MetricsSummaryEvidence: {
+            /** @description Input for the workflow to generate a summary. */
+            input?: components['schemas']['MetricsSummaryInput'];
+            /** @description The report generated associated with this insight. */
+            report?: components['schemas']['Report'];
+            workflowId?: string;
+            /** @description Denormalized from input for snooze and retrieval; mirrors MetricsSummaryInput.page_key when set. */
+            pageKey?: string;
+        };
+        /** @description Input for the workflow to generate a summary. */
+        MetricsSummaryInput: {
+            startUtcTime?: string;
+            endUtcTime?: string;
+            queries?: components['schemas']['RaqiQuery'][];
+            /** @description Dashboard/page identifier (e.g. FE debugPageName). Used for workflow dedup, snooze keys, and per-page prompts. */
+            pageKey?: string;
         };
         /** @description Mock server signal values. */
         MockServerSignalValues: {
@@ -64610,6 +66214,11 @@ export interface components {
             data?: components['schemas']['MyPrivateServersData'][] | null;
         };
         /**
+         * Format: string
+         * @enum {string}
+         */
+        NullValue: 'NULL_VALUE';
+        /**
          * @description An inclusive numeric range. Omit either bound to leave that side open. Neither bound may be
          *     negative, and `min` cannot be greater than `max`.
          */
@@ -64666,6 +66275,14 @@ export interface components {
             supportsTargeting: boolean;
             /** @description Why the objective is unavailable. Present only when available is false. */
             unavailableReasons?: components['schemas']['Reason'][];
+        };
+        /** @description The data definition for onboarding funnel signal [DEPRECATED]. */
+        OnboardingFunnelData: {
+            /** Format: int32 */
+            dropoffPercentage?: number;
+            /** Format: int32 */
+            firstEligibleStep?: number;
+            firstEligibleStepName?: string;
         };
         OpenCloudErrorOfCustomDashboardError: {
             /** Format: int32 */
@@ -64919,6 +66536,20 @@ export interface components {
             /** @description Field on which model validation failed. */
             field?: string | null;
         };
+        /** @description The data definition for outlier signal. */
+        OutlierData: {
+            segmentMetricName?: string;
+            /** Format: double */
+            segmentSize?: number;
+            /** Format: double */
+            segmentMetricPercentChange?: number;
+            /** Format: double */
+            overallSize?: number;
+            /** Format: double */
+            overallMetricPercentChange?: number;
+            breakdowns?: components['schemas']['UniverseAnalyticsInsightsApi.BreakdownValue'][];
+            filters?: components['schemas']['UniverseAnalyticsInsightsApi.QueryFilter'][];
+        };
         /** @enum {string} */
         'OwnershipTransferApi.ErrorCode':
             | 'InternalError'
@@ -65062,6 +66693,25 @@ export interface components {
              */
             expYear?: number | null;
         };
+        /** @description Evidence for percent change insights. */
+        PercentChangeEvidence: {
+            /** Format: int32 */
+            periodDays?: number;
+            /** Format: double */
+            currentValue?: number;
+            /** Format: double */
+            previousValue?: number;
+            /** Format: double */
+            percentChange?: number;
+            /** @description This represents a chart that will be displayed in the frontend. */
+            chart?: components['schemas']['Chart'];
+            /** Format: int32 */
+            rank?: number;
+            /** Format: int32 */
+            benchmarkComparisonRank?: number;
+            /** Format: double */
+            benchmarkPercentChange?: number;
+        };
         PerformanceEstimateBudget: {
             /** @description Supplied daily budget in micro-USD, as a decimal string. Omitted when predicting a budget. */
             dailyAmountMicroUsd?: string;
@@ -65160,6 +66810,18 @@ export interface components {
          * @enum {string}
          */
         Period: 'UNSPECIFIED' | 'MONTH' | 'DAY';
+        /** @description Evidence for period high insights. */
+        PeriodHighEvidence: {
+            /** Format: int32 */
+            periodDays?: number;
+            /** @description This represents a chart that will be displayed in the frontend. */
+            chart?: components['schemas']['Chart'];
+            /**
+             * Format: double
+             * @description Shows the current value used to generate the metric.
+             */
+            currentValue?: number;
+        };
         /**
          * @description The lifecycle status of a thumbnail personalization configuration.
          * @enum {string}
@@ -65793,6 +67455,19 @@ export interface components {
             playerAttribute?: components['schemas']['MatchmakingAttributeReference'];
             curveType?: components['schemas']['MatchmakingSignalCurveType'];
         };
+        /** @description The data definition for example data in the player feedback summary section. */
+        PlayerFeedbackExampleData: {
+            playerFeedbackExample?: string;
+        };
+        /** @description The data definition for example sections in the player feedback summary section. */
+        PlayerFeedbackExampleSection: {
+            tag?: string;
+            playerFeedbackExampleData?: components['schemas']['PlayerFeedbackExampleData'][];
+        };
+        /** @description The data definition for examples for the player feedback summary signal. */
+        PlayerFeedbackExamples: {
+            playerFeedbackExampleSection?: components['schemas']['PlayerFeedbackExampleSection'][];
+        };
         /** @description Standard error response model. */
         'PlayerGeneratedReviewsService.ErrorResponse': {
             /** @description The error code. */
@@ -65864,6 +67539,28 @@ export interface components {
             /** @description The data of the array. */
             data?: components['schemas']['PluginResponse'][] | null;
         };
+        /** @description The parameters used to fit a power curve. */
+        PowerCurve: {
+            /** Format: double */
+            coefficient?: number;
+            /** Format: double */
+            exponent?: number;
+            /** Format: double */
+            rSquared?: number;
+            /** Format: int32 */
+            pointCount?: number;
+        };
+        /**
+         * Format: string
+         * @description The different results from power curve analysis.
+         * @enum {string}
+         */
+        PowerCurveAnalysisResult:
+            | 'POWER_CURVE_ANALYSIS_RESULT_INVALID'
+            | 'POWER_CURVE_ANALYSIS_RESULT_UNDER_PERFORMING'
+            | 'POWER_CURVE_ANALYSIS_RESULT_OVER_PERFORMING'
+            | 'POWER_CURVE_ANALYSIS_RESULT_UNDER_PERFORMING_UNTIL'
+            | 'POWER_CURVE_ANALYSIS_RESULT_OVER_PERFORMING_UNTIL';
         /**
          * @description A pre-signed upload URL which allows anyone with this URL to upload a file with limited HTTP method and file size.
          *
@@ -66363,6 +68060,15 @@ export interface components {
             /** @description The benchmark series, one per percentile. */
             values?: components['schemas']['MetricValue'][];
         };
+        QueryBreakdown: {
+            dimensions?: string[];
+            /**
+             * Format: string
+             * @enum {string}
+             */
+            function?: 'BREAKDOWN_FUNCTION_INVALID' | 'BREAKDOWN_FUNCTION_TOP_N';
+            functionParams?: string[];
+        };
         /** @description Contains query correction information for a search query. */
         QueryCorrection: {
             /** @description The suggested spelling correction for the original search query. */
@@ -66471,6 +68177,57 @@ export interface components {
          * @enum {string}
          */
         QuotaType: 'UNSPECIFIED' | 'RATE_LIMIT_UPLOAD' | 'RATE_LIMIT_CREATOR_STORE_DISTRIBUTE';
+        RaqiQuery: {
+            /**
+             * Format: string
+             * @enum {string}
+             */
+            resourceType?:
+                | 'RESOURCE_TYPE_INVALID'
+                | 'RESOURCE_TYPE_UNIVERSE'
+                | 'RESOURCE_TYPE_CREATOR'
+                | 'RESOURCE_TYPE_GROUP'
+                | 'RESOURCE_TYPE_ORGANIZATION'
+                | 'RESOURCE_TYPE_AD_ACCOUNT_ID';
+            resourceId?: string;
+            metric?: string;
+            /**
+             * Format: string
+             * @enum {string}
+             */
+            granularity?:
+                | 'METRIC_GRANULARITY_INVALID'
+                | 'METRIC_GRANULARITY_DEFAULT_GRANULARITY'
+                | 'METRIC_GRANULARITY_ONE_MINUTE'
+                | 'METRIC_GRANULARITY_ONE_HOUR'
+                | 'METRIC_GRANULARITY_ONE_DAY'
+                | 'METRIC_GRANULARITY_ONE_WEEK'
+                | 'METRIC_GRANULARITY_NONE'
+                | 'METRIC_GRANULARITY_HALF_HOUR'
+                | 'METRIC_GRANULARITY_ONE_MONTH';
+            breakdown?: components['schemas']['QueryBreakdown'][];
+            filter?: components['schemas']['UniverseAnalyticsInsightsApi.QueryFilter'][];
+            startTime?: string;
+            endTime?: string;
+            /** Format: int32 */
+            limit?: number;
+            pseudoDimensionValues?: string[];
+            requestSummary?: boolean;
+        };
+        /**
+         * @description The data definition for ratio KPI change signals.
+         *     Numerator/denominator metric definition will be inferred from the `metric` field in parent Signal message.
+         *     e.g. D1 retention = L0 returning users / L1 new users.
+         */
+        RatioKpiChangeAttributionData: {
+            /** Format: float */
+            percentChange?: number;
+            /** Format: float */
+            denominatorPercentChange?: number;
+            denominatorTopContributors?: components['schemas']['UniverseAnalyticsInsightsApi.BreakdownValue'][];
+            contributorDenominatorPercentChanges?: number[];
+            contributorAverages?: number[];
+        };
         /** @description Returns the specified number of items at the front of the queue. */
         ReadMemoryStoreQueueItemsResponse: {
             /** @description The items read from the queue */
@@ -66492,6 +68249,177 @@ export interface components {
             /** @description The related resource, for example `billing-accounts/123`. */
             resource?: string;
         };
+        /** @description Represents an action that we recommend for the creator as an insight. */
+        Recommendation: {
+            /**
+             * Format: string
+             * @description Types of recommendations to show to the creator.
+             * @enum {string}
+             */
+            recommendationType?:
+                | 'RECOMMENDATION_TYPE_INVALID'
+                | 'RECOMMENDATION_TYPE_TRACK_ONBOARDING_FUNNEL'
+                | 'RECOMMENDATION_TYPE_TRACK_ONBOARDING_PROGRESSION_FUNNEL'
+                | 'RECOMMENDATION_TYPE_TRACK_PROGRESSION_FUNNEL'
+                | 'RECOMMENDATION_TYPE_LEARN_NEW_USER_EXPERIENCE'
+                | 'RECOMMENDATION_TYPE_LEARN_ENGAGEMENT'
+                | 'RECOMMENDATION_TYPE_LEARN_CLEAR_GOALS'
+                | 'RECOMMENDATION_TYPE_LEARN_FIRST_TIME_PURCHASES'
+                | 'RECOMMENDATION_TYPE_LEARN_REPEAT_PURCHASES'
+                | 'RECOMMENDATION_TYPE_LEARN_DISCOVERY'
+                | 'RECOMMENDATION_TYPE_LEARN_LONG_TERM_CREATOR_CONTENT'
+                | 'RECOMMENDATION_TYPE_MONITOR_ONBOARDING_FUNNEL'
+                | 'RECOMMENDATION_TYPE_MONITOR_ONBOARDING_PROGRESSION_FUNNEL'
+                | 'RECOMMENDATION_TYPE_MONITOR_PROGRESSION_FUNNEL'
+                | 'RECOMMENDATION_TYPE_MONITOR_DEV_PRODUCTS_AND_ECONOMY'
+                | 'RECOMMENDATION_TYPE_MONITOR_CONVERSION_RATE'
+                | 'RECOMMENDATION_TYPE_UPDATE_THUMBNAILS'
+                | 'RECOMMENDATION_TYPE_EXPLORE_DISCOVERY_METRICS'
+                | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_D1_RETENTION'
+                | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_D7_RETENTION'
+                | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_SESSION_TIME'
+                | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_PAYER_CONVERSION'
+                | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_ARPPU'
+                | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_PTR'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_REVENUE'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_REVENUE'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_DAU'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_DAU'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_NEW_USERS'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_NEW_USERS'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_SESSION_TIME'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_SESSION_TIME'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_D1_RETENTION'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_D1_RETENTION'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_D7_RETENTION'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_D7_RETENTION'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_D30_RETENTION'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_D30_RETENTION'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_PAYER_CONVERSION'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_PAYER_CONVERSION'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_ARPPU'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_ARPPU'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_PTR'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_PTR'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_RFY_QPTR'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_RFY_QPTR'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_AVG_PLAY_TIME'
+                | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_AVG_PLAY_TIME'
+                | 'RECOMMENDATION_TYPE_LOW_END_ANDROID_CRASH_RATE'
+                | 'RECOMMENDATION_TYPE_PERFORMANCE_ENABLE_STREAMING'
+                | 'RECOMMENDATION_TYPE_VIEW_PLAYER_FEEDBACK'
+                | 'RECOMMENDATION_TYPE_DEFAULT_ICON'
+                | 'RECOMMENDATION_TYPE_DEFAULT_THUMBNAIL'
+                | 'RECOMMENDATION_TYPE_ROOT_PLACE_DEFAULT_NAME'
+                | 'RECOMMENDATION_TYPE_ROOT_PLACE_DEFAULT_OR_EMPTY_DESCRIPTION'
+                | 'RECOMMENDATION_TYPE_AGE_GUIDELINES'
+                | 'RECOMMENDATION_TYPE_ROOT_PLACE_SIMILAR_TO_TEMPLATE'
+                | 'RECOMMENDATION_TYPE_PRODUCT_THUMBNAIL_PERSONALIZATION'
+                | 'RECOMMENDATION_TYPE_PRODUCT_CUSTOM_EVENTS'
+                | 'RECOMMENDATION_TYPE_PRODUCT_ECONOMY_EVENTS'
+                | 'RECOMMENDATION_TYPE_PRODUCT_FUNNEL_EVENTS'
+                | 'RECOMMENDATION_TYPE_PRODUCT_AUTO_TRANSLATION'
+                | 'RECOMMENDATION_TYPE_PRODUCT_AUTO_TEXT_CAPTURE'
+                | 'RECOMMENDATION_TYPE_PRODUCT_PACKAGES_MISSIONS'
+                | 'RECOMMENDATION_TYPE_PRODUCT_PACKAGES_STARTER_PACK'
+                | 'RECOMMENDATION_TYPE_PRODUCT_PACKAGES_GENERIC'
+                | 'RECOMMENDATION_TYPE_PRODUCT_PACKAGES_SEASON_PASS'
+                | 'RECOMMENDATION_TYPE_PRODUCT_PACKAGES_ENGAGEMENT_REWARDS'
+                | 'RECOMMENDATION_TYPE_PRODUCT_REGIONAL_PRICING'
+                | 'RECOMMENDATION_TYPE_PRODUCT_STUDIO_PUBLISH'
+                | 'RECOMMENDATION_TYPE_PRODUCT_PRICE_OPTIMIZATION'
+                | 'RECOMMENDATION_TYPE_PRODUCT_PRODUCT_INTELLIGENCE_APIS'
+                | 'RECOMMENDATION_TYPE_PRODUCT_EXPERIMENTATION_FUNNELS'
+                | 'RECOMMENDATION_TYPE_PRODUCT_MANAGED_PRICING'
+                | 'RECOMMENDATION_TYPE_EXTENDED_SERVICES_COMPUTE_BOOSTED_CORE'
+                | 'RECOMMENDATION_TYPE_EXTENDED_SERVICES_VIDEO'
+                | 'RECOMMENDATION_TYPE_VIEW_ADS_ACQUISITION_METRICS';
+            /** @description A list of feature attributes. */
+            attributes?: components['schemas']['FeatureAttributes'];
+        };
+        /**
+         * Format: string
+         * @description Types of recommendations to show to the creator.
+         * @enum {string}
+         */
+        RecommendationType:
+            | 'RECOMMENDATION_TYPE_INVALID'
+            | 'RECOMMENDATION_TYPE_TRACK_ONBOARDING_FUNNEL'
+            | 'RECOMMENDATION_TYPE_TRACK_ONBOARDING_PROGRESSION_FUNNEL'
+            | 'RECOMMENDATION_TYPE_TRACK_PROGRESSION_FUNNEL'
+            | 'RECOMMENDATION_TYPE_LEARN_NEW_USER_EXPERIENCE'
+            | 'RECOMMENDATION_TYPE_LEARN_ENGAGEMENT'
+            | 'RECOMMENDATION_TYPE_LEARN_CLEAR_GOALS'
+            | 'RECOMMENDATION_TYPE_LEARN_FIRST_TIME_PURCHASES'
+            | 'RECOMMENDATION_TYPE_LEARN_REPEAT_PURCHASES'
+            | 'RECOMMENDATION_TYPE_LEARN_DISCOVERY'
+            | 'RECOMMENDATION_TYPE_LEARN_LONG_TERM_CREATOR_CONTENT'
+            | 'RECOMMENDATION_TYPE_MONITOR_ONBOARDING_FUNNEL'
+            | 'RECOMMENDATION_TYPE_MONITOR_ONBOARDING_PROGRESSION_FUNNEL'
+            | 'RECOMMENDATION_TYPE_MONITOR_PROGRESSION_FUNNEL'
+            | 'RECOMMENDATION_TYPE_MONITOR_DEV_PRODUCTS_AND_ECONOMY'
+            | 'RECOMMENDATION_TYPE_MONITOR_CONVERSION_RATE'
+            | 'RECOMMENDATION_TYPE_UPDATE_THUMBNAILS'
+            | 'RECOMMENDATION_TYPE_EXPLORE_DISCOVERY_METRICS'
+            | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_D1_RETENTION'
+            | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_D7_RETENTION'
+            | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_SESSION_TIME'
+            | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_PAYER_CONVERSION'
+            | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_ARPPU'
+            | 'RECOMMENDATION_TYPE_LOWEST_BENCHMARK_PTR'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_REVENUE'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_REVENUE'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_DAU'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_DAU'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_NEW_USERS'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_NEW_USERS'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_SESSION_TIME'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_SESSION_TIME'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_D1_RETENTION'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_D1_RETENTION'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_D7_RETENTION'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_D7_RETENTION'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_D30_RETENTION'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_D30_RETENTION'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_PAYER_CONVERSION'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_PAYER_CONVERSION'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_ARPPU'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_ARPPU'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_PTR'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_PTR'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_RFY_QPTR'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_RFY_QPTR'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_DECREASE_AVG_PLAY_TIME'
+            | 'RECOMMENDATION_TYPE_PERCENT_CHANGE_INCREASE_AVG_PLAY_TIME'
+            | 'RECOMMENDATION_TYPE_LOW_END_ANDROID_CRASH_RATE'
+            | 'RECOMMENDATION_TYPE_PERFORMANCE_ENABLE_STREAMING'
+            | 'RECOMMENDATION_TYPE_VIEW_PLAYER_FEEDBACK'
+            | 'RECOMMENDATION_TYPE_DEFAULT_ICON'
+            | 'RECOMMENDATION_TYPE_DEFAULT_THUMBNAIL'
+            | 'RECOMMENDATION_TYPE_ROOT_PLACE_DEFAULT_NAME'
+            | 'RECOMMENDATION_TYPE_ROOT_PLACE_DEFAULT_OR_EMPTY_DESCRIPTION'
+            | 'RECOMMENDATION_TYPE_AGE_GUIDELINES'
+            | 'RECOMMENDATION_TYPE_ROOT_PLACE_SIMILAR_TO_TEMPLATE'
+            | 'RECOMMENDATION_TYPE_PRODUCT_THUMBNAIL_PERSONALIZATION'
+            | 'RECOMMENDATION_TYPE_PRODUCT_CUSTOM_EVENTS'
+            | 'RECOMMENDATION_TYPE_PRODUCT_ECONOMY_EVENTS'
+            | 'RECOMMENDATION_TYPE_PRODUCT_FUNNEL_EVENTS'
+            | 'RECOMMENDATION_TYPE_PRODUCT_AUTO_TRANSLATION'
+            | 'RECOMMENDATION_TYPE_PRODUCT_AUTO_TEXT_CAPTURE'
+            | 'RECOMMENDATION_TYPE_PRODUCT_PACKAGES_MISSIONS'
+            | 'RECOMMENDATION_TYPE_PRODUCT_PACKAGES_STARTER_PACK'
+            | 'RECOMMENDATION_TYPE_PRODUCT_PACKAGES_GENERIC'
+            | 'RECOMMENDATION_TYPE_PRODUCT_PACKAGES_SEASON_PASS'
+            | 'RECOMMENDATION_TYPE_PRODUCT_PACKAGES_ENGAGEMENT_REWARDS'
+            | 'RECOMMENDATION_TYPE_PRODUCT_REGIONAL_PRICING'
+            | 'RECOMMENDATION_TYPE_PRODUCT_STUDIO_PUBLISH'
+            | 'RECOMMENDATION_TYPE_PRODUCT_PRICE_OPTIMIZATION'
+            | 'RECOMMENDATION_TYPE_PRODUCT_PRODUCT_INTELLIGENCE_APIS'
+            | 'RECOMMENDATION_TYPE_PRODUCT_EXPERIMENTATION_FUNNELS'
+            | 'RECOMMENDATION_TYPE_PRODUCT_MANAGED_PRICING'
+            | 'RECOMMENDATION_TYPE_EXTENDED_SERVICES_COMPUTE_BOOSTED_CORE'
+            | 'RECOMMENDATION_TYPE_EXTENDED_SERVICES_VIDEO'
+            | 'RECOMMENDATION_TYPE_VIEW_ADS_ACQUISITION_METRICS';
         /**
          * @description RegexOperation defines the operation type for a regex pattern, such as whether to ignore matching logs or to group them under a specific output.
          * @enum {string}
@@ -66516,8 +68444,29 @@ export interface components {
              */
             order?: number;
         };
+        /** @description The report generated associated with this insight. */
+        Report: {
+            /** @description The sections within this report. */
+            sections?: components['schemas']['ReportSection'][];
+        };
         ReportNotificationRequest: {
             notificationId?: string | null;
+        };
+        /** @description The single section of a report. */
+        ReportSection: {
+            /** @description The text to display as report content for a single section. */
+            content?: string;
+            /** @description The signals used to determine UI to display in the canvas. */
+            signals?: components['schemas']['Signal'][];
+            /** @description Recommendations to include under the section content. */
+            recommendations?: components['schemas']['Recommendation'][];
+            /** @description Metadata for this section. */
+            metadata?: components['schemas']['ReportSectionMetadata'];
+        };
+        /** @description Metadata associated with a report section. */
+        ReportSectionMetadata: {
+            /** Format: int32 */
+            newSignalCount?: number;
         };
         /**
          * @description Public API repository identifier. Only values exposed by the public API are included;
@@ -66701,6 +68650,26 @@ export interface components {
             | 'SocialLinkCreate'
             | 'SocialLinkView'
             | 'NoPublishedVersion';
+        /** @description The data definition for retention power curve signal. */
+        RetentionPowerCurveData: {
+            /** @description The parameters used to fit a power curve. */
+            universeCurve?: components['schemas']['PowerCurve'];
+            /** @description The parameters used to fit a power curve. */
+            benchmarkCurve?: components['schemas']['PowerCurve'];
+            /**
+             * Format: string
+             * @description The different results from power curve analysis.
+             * @enum {string}
+             */
+            result?:
+                | 'POWER_CURVE_ANALYSIS_RESULT_INVALID'
+                | 'POWER_CURVE_ANALYSIS_RESULT_UNDER_PERFORMING'
+                | 'POWER_CURVE_ANALYSIS_RESULT_OVER_PERFORMING'
+                | 'POWER_CURVE_ANALYSIS_RESULT_UNDER_PERFORMING_UNTIL'
+                | 'POWER_CURVE_ANALYSIS_RESULT_OVER_PERFORMING_UNTIL';
+            /** Format: double */
+            xIntercept?: number;
+        };
         /** @description Robux revenue summary response. */
         RevenueSummaryResponse: {
             /**
@@ -70917,6 +72886,21 @@ export interface components {
             statistics?: components['schemas']['Roblox.Web.Responses.Badges.BadgeAwardStatisticsResponse'];
             awardingUniverse?: components['schemas']['Roblox.Badges.Api.UniverseResponse'];
         };
+        /** @description An ordering bin that contains the new upper and lower bounds, as badge ids, to move a set of badge ids between. */
+        'Roblox.Badges.Api.BadgesOrderingBin': {
+            /**
+             * Format: int64
+             * @description The badge id of the badge whose rank will be used as the upper bound for re-ordering
+             */
+            UpperBound?: number;
+            /** @description An list of badge ids in the order in which they should appear between the upper and lower bounds */
+            Ids?: number[];
+            /**
+             * Format: int64
+             * @description The badge id of the badge whose rank will be used as the lower bound for re-ordering
+             */
+            LowerBound?: number;
+        };
         /** @description Response for the GetBadgesByUser endpoint. */
         'Roblox.Badges.Api.GetBadgesByUserResponse': {
             creator?: components['schemas']['Roblox.Badges.Api.BadgeCreatorResponse'];
@@ -70969,6 +72953,11 @@ export interface components {
             description?: string;
             /** @description The new enabled state of the badge. */
             enabled?: boolean;
+        };
+        /** @description A request model used for updating badge information. */
+        'Roblox.Badges.Api.UpdateBadgesOrderRequest': {
+            /** @description The table that contains definitions for reordering badges */
+            orderingBins?: components['schemas']['Roblox.Badges.Api.BadgesOrderingBin'][];
         };
         /** @description A model to represent asset favorites. */
         'Roblox.Catalog.Api.AssetFavoriteModel': {
@@ -73852,6 +75841,210 @@ export interface components {
             /** @description Localized body text for the upsell. */
             bodyText?: string;
         };
+        /** @description The vote counts of a poll. */
+        'Roblox.Groups.Api.AggregatedResultsResponseModel': {
+            /**
+             * Format: int64
+             * @description The number of users who voted.
+             */
+            totalResponses?: number;
+            /** @description The vote counts of each question. */
+            fieldResults?: components['schemas']['Roblox.Groups.Api.FieldResultResponseModel'][];
+        };
+        /** @description An announcement draft. Only its author can see, edit, or publish it. */
+        'Roblox.Groups.Api.AnnouncementDraftResponseModel': {
+            /** @description The ID of the draft. Use it to publish or edit the draft. */
+            id?: string;
+            /** @description The title of the draft. */
+            name?: string;
+            draftMetadata?: components['schemas']['Roblox.Groups.Client.DraftMetadataModel'];
+            /**
+             * Format: int64
+             * @description The user ID of the author.
+             */
+            createdBy?: number;
+            creatorInfo?: components['schemas']['Roblox.Groups.Client.CommentCreatorInfoModel'];
+            /**
+             * Format: date-time
+             * @description When the draft was created (UTC).
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description When the draft was last edited (UTC).
+             */
+            updatedAt?: string;
+            /**
+             * Format: date-time
+             * @description Always null. Drafts cannot be deleted.
+             */
+            deletedAt?: string;
+            message?: components['schemas']['Roblox.Groups.Api.AnnouncementMessageResponseModel'];
+        };
+        /** @description The body of an announcement: its text, image, and reactions. */
+        'Roblox.Groups.Api.AnnouncementMessageResponseModel': {
+            /** @description The ID of the message. */
+            id?: string;
+            content?: components['schemas']['Roblox.Groups.Client.CommentContentModel'];
+            /** @description The reactions on the announcement. */
+            reactions?: components['schemas']['Roblox.Groups.Client.CommentReactionModel'][];
+            media?: components['schemas']['Roblox.Groups.Client.MediaAttachmentModel'];
+            form?: components['schemas']['Roblox.Groups.Api.CustomFormsModel'];
+            contentToDisplay?: components['schemas']['Roblox.Groups.Client.CommentContentModel'];
+        };
+        /** @description A published announcement of a group. */
+        'Roblox.Groups.Api.AnnouncementResponseModel': {
+            /** @description The ID of the announcement. */
+            id?: string;
+            /** @description The title of the announcement. */
+            name?: string;
+            /**
+             * Format: int64
+             * @description The ID of the group.
+             */
+            groupId?: number;
+            /**
+             * Format: int64
+             * @description The user ID of the author.
+             */
+            createdBy?: number;
+            creatorInfo?: components['schemas']['Roblox.Groups.Client.CommentCreatorInfoModel'];
+            /**
+             * Format: date-time
+             * @description When the announcement was published (UTC).
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description When the announcement was last edited (UTC).
+             */
+            updatedAt?: string;
+            /**
+             * Format: date-time
+             * @description Always null. Deleted announcements are not returned.
+             */
+            deletedAt?: string;
+            message?: components['schemas']['Roblox.Groups.Api.AnnouncementMessageResponseModel'];
+            /** @description A short ID for links to the announcement. */
+            shortId?: string;
+            /** @description Whether the caller has not read the announcement yet. */
+            isUnread?: boolean;
+            /** @description The title to show the caller, translated when a translation is available. */
+            nameToDisplay?: string;
+        };
+        /** @description A request model for creating an announcement draft. */
+        'Roblox.Groups.Api.CreateAnnouncementDraftRequest': {
+            /** @description The title of the announcement: 3 to 130 characters. */
+            title?: string;
+            /**
+             * @description The text of the announcement, in plain text: 3 to 1000 characters. Not needed when slate is
+             *     set and rich text is on for the group.
+             */
+            content?: string;
+            /**
+             * @description Optional. The text of the announcement as rich text, in Slate JSON. Returns 400 when rich text
+             *     is off for the group. Use content then.
+             */
+            slate?: string;
+            /**
+             * Format: int64
+             * @description Optional. The asset ID of an image to show with the announcement. It must be an Image asset
+             *     that the caller created. Upload it with the Assets API first.
+             */
+            assetId?: number;
+            /**
+             * Format: int64
+             * @description Optional. The ID of a poll to attach. The poll must belong to this group. Returns 400
+             *     when it does not.
+             */
+            formId?: number;
+        };
+        /** @description A question of a poll. */
+        'Roblox.Groups.Api.CustomFormsFieldModel': {
+            /** @description The ID of the question. */
+            fieldId?: string;
+            /**
+             * @description The type of the question, for example single choice. ['Invalid' = 0, 'Radio' = 1, 'Checkbox' = 2]
+             * @enum {string}
+             */
+            type?: 'Invalid' | 'Radio' | 'Checkbox';
+            /** @description The text of the question. */
+            label?: string;
+            /** @description The answers that callers can choose. */
+            options?: components['schemas']['Roblox.Groups.Api.CustomFormsOptionModel'][];
+        };
+        /** @description A poll: its questions, its results, and the caller's answer. */
+        'Roblox.Groups.Api.CustomFormsModel': {
+            /**
+             * Format: int64
+             * @description The ID of the poll.
+             */
+            formId?: number;
+            /**
+             * @description The product that owns the poll. ['Invalid' = 0, 'Announcements' = 1]
+             * @enum {string}
+             */
+            vertical?: 'Invalid' | 'Announcements';
+            /** @description The ID of the group. */
+            groupId?: string;
+            /** @description The title of the poll. */
+            title?: string;
+            /** @description The description of the poll. */
+            description?: string;
+            /**
+             * Format: int64
+             * @description The user ID of the poll's creator.
+             */
+            createdBy?: number;
+            /**
+             * Format: date-time
+             * @description When the poll was created (UTC).
+             */
+            createdTime?: string;
+            /**
+             * @description The type of the form. ['Invalid' = 0, 'Poll' = 1]
+             * @enum {string}
+             */
+            formType?: 'Invalid' | 'Poll';
+            formSpecs?: components['schemas']['Roblox.Groups.Api.CustomFormsSpecsModel'];
+            results?: components['schemas']['Roblox.Groups.Api.AggregatedResultsResponseModel'];
+            userResponse?: components['schemas']['Roblox.Groups.Api.UserResponseResponseModel'];
+        };
+        /** @description An answer that callers can choose for a question. */
+        'Roblox.Groups.Api.CustomFormsOptionModel': {
+            /** @description The ID of the answer. */
+            optionId?: string;
+            /** @description The text of the answer. */
+            label?: string;
+        };
+        /** @description A section of a poll, with its questions. */
+        'Roblox.Groups.Api.CustomFormsSectionModel': {
+            /** @description The ID of the section. */
+            id?: string;
+            /** @description The header of the section. */
+            header?: string;
+            /** @description The questions in the section. */
+            fieldSpecs?: components['schemas']['Roblox.Groups.Api.CustomFormsFieldModel'][];
+        };
+        /** @description The questions of a poll. */
+        'Roblox.Groups.Api.CustomFormsSpecsModel': {
+            /** @description The sections of the poll. */
+            sections?: components['schemas']['Roblox.Groups.Api.CustomFormsSectionModel'][];
+        };
+        /** @description The vote counts of one question. */
+        'Roblox.Groups.Api.FieldResultResponseModel': {
+            /** @description The ID of the question. */
+            fieldId?: string;
+            /** @description The text of the question. */
+            label?: string;
+            /**
+             * @description The type of the question. ['Invalid' = 0, 'Radio' = 1, 'Checkbox' = 2]
+             * @enum {string}
+             */
+            fieldType?: 'Invalid' | 'Radio' | 'Checkbox';
+            /** @description The vote counts of each answer. */
+            optionResults?: components['schemas']['Roblox.Groups.Api.OptionResultResponseModel'][];
+        };
         /** @description The lock status of a group and the freeze status of each feature. */
         'Roblox.Groups.Api.GetGroupFeaturesResponse': {
             /** @description Whether the group is locked. */
@@ -73976,7 +76169,7 @@ export interface components {
             /** @description The name of the role. */
             name?: string;
             /**
-             * @description The description of the role.
+             * @description Deprecated. The description of the role. It may be empty.
              *     Not all endpoints return it. Some endpoints return it only to callers who can change member ranks in the group. When not returned, the field is absent.
              */
             description?: string;
@@ -74018,7 +76211,7 @@ export interface components {
             /** @description The name of the role. */
             name?: string;
             /**
-             * @description The description of the role.
+             * @description Deprecated. The description of the role. It may be empty.
              *     Not all endpoints return it. Some endpoints return it only to callers who can change member ranks in the group. When not returned, the field is absent.
              */
             description?: string;
@@ -74093,6 +76286,48 @@ export interface components {
             /** @description Whether the group gives its lowest non-guest role to new members automatically. */
             hasLegacyAutoAssignRole?: boolean;
             communityTier?: components['schemas']['Roblox.Groups.Client.CommunityTierInfoResponse'];
+        };
+        /** @description A role to create. */
+        'Roblox.Groups.Api.Models.Request.CreateRoleSetRequest': {
+            /** @description The name of the role. Required. It must be unique in the group. */
+            name?: string;
+            /** @description Deprecated. The description of the role. Responses may return it empty, and updates may be ignored. */
+            description?: string;
+            /**
+             * Format: int32
+             * @description The rank of the role, from 1 to 255. Experiences can read it with GetRankInGroup. It does not set the position of the role in the role list.
+             */
+            rank?: number;
+            /** @description Ignored. Creating a role is free. */
+            usingGroupFunds?: boolean;
+            /**
+             * @description Optional. When true, only members with permission to see private roles can see the role.
+             *     Defaults to false. Requires permission to manage roles.
+             */
+            isPrivate?: boolean;
+        };
+        /** @description The new values of a role. */
+        'Roblox.Groups.Api.Models.Request.UpdateRoleSetRequest': {
+            /** @description The name of the role. Required on every call, even when it does not change. It must be unique in the group. */
+            name?: string;
+            /** @description Deprecated. The description of the role. Responses may return it empty, and updates may be ignored. */
+            description?: string;
+            /**
+             * Format: int32
+             * @description The rank of the role, from 1 to 255. Required on every call, even when it does not change. Experiences can read it with GetRankInGroup. It does not change the position of the role in the role list.
+             */
+            rank?: number;
+            /**
+             * Format: int32
+             * @description Optional. The color of the role, as a number from 0 to 16. When omitted, the color does not change.
+             *     The base Member role can only use 0.
+             */
+            color?: number;
+            /**
+             * @description Optional. When set, changes whether only members with permission to see private roles can see the role.
+             *     Requires permission to manage roles. The base Member role cannot be private.
+             */
+            isPrivate?: boolean;
         };
         /** @description A page of search results. */
         'Roblox.Groups.Api.Models.Response.ApiSearchPageResponse_Roblox.Groups.Api.UserGroupRolesResponse_': {
@@ -74173,6 +76408,23 @@ export interface components {
             username?: string;
             displayName?: string;
         };
+        /** @description The vote count of one answer. */
+        'Roblox.Groups.Api.OptionResultResponseModel': {
+            /** @description The ID of the answer. */
+            optionId?: string;
+            /** @description The text of the answer. */
+            label?: string;
+            /**
+             * Format: int64
+             * @description The number of votes for the answer.
+             */
+            voteCount?: number;
+            /**
+             * Format: int64
+             * @description The share of votes for the answer, from 0 to 100.
+             */
+            percentage?: number;
+        };
         /** @description The state of one permission for a role on an entity. */
         'Roblox.Groups.Api.PermissionMetadataResponse': {
             /**
@@ -74188,11 +76440,6 @@ export interface components {
             /** @description Whether the caller can change this permission for the role on the entity. */
             canEdit?: boolean;
         };
-        /** @description A request model for setting the authenticated user's primary group. */
-        'Roblox.Groups.Api.PostGroupStatusRequest': {
-            /** @description The message to set the group status to. */
-            message?: string;
-        };
         /** @description The permissions that the caller has on an entity. */
         'Roblox.Groups.Api.ResolvedPermissionsForEntityResponse': {
             /**
@@ -74202,6 +76449,13 @@ export interface components {
             permissions?: {
                 [key: string]: boolean;
             };
+        };
+        /** @description The answer the caller chose for one question. */
+        'Roblox.Groups.Api.ResponseValueResponseModel': {
+            /** @description The ID of the chosen answer, for a single-choice question. */
+            choiceOptionId?: string;
+            /** @description The IDs of the chosen answers, for a multiple-choice question. */
+            multiChoiceOptionIds?: string[];
         };
         /** @description The permissions of a role on an entity. */
         'Roblox.Groups.Api.RolePermissionsForEntityResponse': {
@@ -74275,6 +76529,41 @@ export interface components {
             /** @description The title of the link. */
             title?: string;
         };
+        /** @description A request model for updating an announcement (draft or published). */
+        'Roblox.Groups.Api.UpdateAnnouncementRequest': {
+            /**
+             * @description The new title: 3 to 130 characters. Drafts only. The title of a published announcement cannot
+             *     change. Omit it to keep the current title.
+             */
+            title?: string;
+            /** @description The new text, in plain text: 3 to 1000 characters. Omit it to keep the current text. */
+            content?: string;
+            /**
+             * @description The new text as rich text, in Slate JSON. Omit it to keep the current text. Returns 400 when
+             *     rich text is off for the group. Use content then.
+             */
+            slate?: string;
+            /**
+             * Format: int64
+             * @description The asset ID of a new image. It must be an Image asset that the caller created. 0 removes the
+             *     image. Omit it to keep the current image.
+             */
+            assetId?: number;
+            /**
+             * Format: int64
+             * @description The ID of a poll to attach. 0 removes the poll. Omit it to keep the current poll. The poll
+             *     must belong to this group. Returns 400 when it does not.
+             */
+            formId?: number;
+        };
+        /**
+         * @description The result of an edit. At most one field is set. draft is set when the caller edits a draft.
+         *     announcement is set when the caller edits a published announcement.
+         */
+        'Roblox.Groups.Api.UpdateAnnouncementResponseModel': {
+            draft?: components['schemas']['Roblox.Groups.Api.AnnouncementDraftResponseModel'];
+            announcement?: components['schemas']['Roblox.Groups.Api.AnnouncementResponseModel'];
+        };
         /** @description The new description of a group. */
         'Roblox.Groups.Api.UpdateGroupDescriptionRequest': {
             /** @description The new description of the group. It is required. A description that is too long gets an error. */
@@ -74335,6 +76624,28 @@ export interface components {
             /** @description The roles of the member in the group. Private roles are returned only when the caller asks for them and can view them. */
             roles?: components['schemas']['Roblox.Groups.Api.UserRoleResponse'][];
         };
+        /** @description The caller's answer to a poll. */
+        'Roblox.Groups.Api.UserResponseResponseModel': {
+            /**
+             * Format: int64
+             * @description The ID of the poll.
+             */
+            formId?: number;
+            /**
+             * Format: int64
+             * @description The user ID of the caller.
+             */
+            userId?: number;
+            /**
+             * Format: date-time
+             * @description When the caller voted (UTC).
+             */
+            createdTime?: string;
+            /** @description The caller's answers, by question ID. */
+            values?: {
+                [key: string]: components['schemas']['Roblox.Groups.Api.ResponseValueResponseModel'];
+            };
+        };
         /** @description A role of a member in a group. */
         'Roblox.Groups.Api.UserRoleResponse': {
             /**
@@ -74361,6 +76672,23 @@ export interface components {
              */
             isPrivate?: boolean;
         };
+        'Roblox.Groups.Client.CommentContentModel': {
+            plainText?: string;
+            slate?: string;
+            markdown?: string;
+        };
+        'Roblox.Groups.Client.CommentCreatorInfoModel': {
+            displayName?: string;
+            groupRoleName?: string;
+            hasVerifiedBadge?: boolean;
+        };
+        'Roblox.Groups.Client.CommentReactionModel': {
+            emoteId?: string;
+            /** Format: int32 */
+            reactionCount?: number;
+            hasUserAppliedReaction?: boolean;
+            areReactionCountsVisible?: boolean;
+        };
         'Roblox.Groups.Client.CommunityTierInfoResponse': {
             /** Format: int64 */
             groupId: number;
@@ -74374,6 +76702,30 @@ export interface components {
             lastEvaluatedTime?: string;
             requirements?: components['schemas']['Roblox.Groups.Client.TierRequirement'][];
             capabilities?: components['schemas']['Roblox.Groups.Client.TierCapabilities'];
+        };
+        'Roblox.Groups.Client.DraftMetadataModel': {
+            /** Format: int64 */
+            groupId: number;
+            parentChannelId: string;
+            /**
+             * @description ['Invalid' = 0, 'PendingReview' = 1, 'Approved' = 2, 'AssetRejected' = 3]
+             * @enum {string}
+             */
+            state: 'Invalid' | 'PendingReview' | 'Approved' | 'AssetRejected';
+            moderationReason: string;
+            /** Format: date-time */
+            stateUpdatedAt: string;
+        };
+        'Roblox.Groups.Client.MediaAttachmentModel': {
+            /**
+             * @description ['Media' = 0, 'CustomForm' = 1, 'SupportTicket' = 2]
+             * @enum {string}
+             */
+            type?: 'Media' | 'CustomForm' | 'SupportTicket';
+            /** Format: int64 */
+            assetId: number;
+            isReviewed: boolean;
+            isApproved: boolean;
         };
         'Roblox.Groups.Client.TierCapabilities': {
             isEligibleForUnrestrictedMessages: boolean;
@@ -75577,10 +77929,6 @@ export interface components {
              */
             cannotBePublishedReason?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
             dynamicPriceConfiguration?: components['schemas']['Roblox.AvatarMarketplacePublishing.AvatarMarketplacePublishingGateway.V1Beta1.DynamicPriceConfiguration'];
-            /** @description Whether the item is opted into rental. */
-            isRentalOptIn?: boolean;
-            /** @description All rental options for the collectible item. Empty if the item is not opted in for rental. */
-            rentalOptions?: components['schemas']['Roblox.ItemConfiguration.Api.RentalOption'][];
             taxonomyDetails?: components['schemas']['Roblox.ItemConfiguration.Api.Models.MarketplaceItem.TaxonomyDetails'];
             /** @description Whether the item is HD. */
             isHD?: boolean;
@@ -75725,13 +78073,6 @@ export interface components {
              *     Roblox.ItemConfiguration.Api.Models.MarketplaceItem.LicensingState.Terminated.
              */
             agreementId?: string;
-        };
-        /** @description The rental prices for a specific region. */
-        'Roblox.ItemConfiguration.Api.Models.MarketplaceItem.RegionalRentalPrice': {
-            /** @description The ISO2 code of the country. */
-            countryIso2Code?: string;
-            /** @description The rental prices available in the region. */
-            rentalPrices?: components['schemas']['Roblox.ItemConfiguration.Api.RentalOption'][];
         };
         /** @description The collectible sale location. */
         'Roblox.ItemConfiguration.Api.Models.MarketplaceItem.SaleLocation': {
@@ -75930,10 +78271,7 @@ export interface components {
             agreedCreationFee?: number;
         };
         /** @description Payload model for bulk updating items. */
-        'Roblox.ItemConfiguration.Api.Models.Request.Collectibles.BulkUpdatePayload': {
-            /** @description The Rental Opt in status to be applied to the items. */
-            rentalOptIn?: boolean;
-        };
+        'Roblox.ItemConfiguration.Api.Models.Request.Collectibles.BulkUpdatePayload': Record<string, never>;
         /** @description Request model for bulk updating items. */
         'Roblox.ItemConfiguration.Api.Models.Request.Collectibles.BulkUpdateRequest': {
             /** @description Idempotency key for the bulk update request. */
@@ -76108,8 +78446,6 @@ export interface components {
         };
         /** @description Request model to publish a new CollectibleItem. */
         'Roblox.ItemConfiguration.Api.Models.Request.PublishCollectibleItemRequest': {
-            /** @description Whether the item is opted into rental. */
-            isRentalOptIn?: boolean;
             /** @description Idempotency token for publishing purposes. */
             idempotencyToken?: string;
             /**
@@ -76225,7 +78561,6 @@ export interface components {
             priceOffset?: number;
             isFree?: boolean;
             enableRegionalPricing?: boolean;
-            isRentalOptIn?: boolean;
             autoPublishEnabled?: boolean;
         };
         'Roblox.ItemConfiguration.Api.Models.Request.PublishingPreferences.UpdatePublishingPreferencesRequest': {
@@ -76250,14 +78585,11 @@ export interface components {
             priceOffset?: number;
             isFree?: boolean;
             enableRegionalPricing?: boolean;
-            isRentalOptIn?: boolean;
             autoPublishEnabled?: boolean;
         };
         /** @description Api request to update a collectible item. */
         'Roblox.ItemConfiguration.Api.Models.Request.UpdateCollectibleItemRequest': {
             saleLocationConfiguration?: components['schemas']['Roblox.ItemConfiguration.Api.Models.Request.CollectiblesSaleLocationConfigurationModel'];
-            /** @description Whether the item is opted into rental. */
-            isRentalOptIn?: boolean;
             /**
              * Format: int32
              * @description The new sale status for the associated CollectibleItem.
@@ -76558,13 +78890,6 @@ export interface components {
             paidItemPublishingFee?: components['schemas']['Roblox.ItemConfiguration.Api.Models.Response.PublishingFeeInfo'];
             freeItemPublishingFee?: components['schemas']['Roblox.ItemConfiguration.Api.Models.Response.PublishingFeeInfo'];
         };
-        /** @description Defines the response model for the POST v1/collectibles/rental-pricing/preview. */
-        'Roblox.ItemConfiguration.Api.Models.Response.GetRentalPricingPreviewResponse': {
-            /** @description Rental prices for the given target. */
-            rentalPrices?: components['schemas']['Roblox.ItemConfiguration.Api.RentalOption'][];
-            /** @description The regional rental prices for the given target. */
-            regionalRentalPrices?: components['schemas']['Roblox.ItemConfiguration.Api.Models.MarketplaceItem.RegionalRentalPrice'][];
-        };
         /** @description High level group information. */
         'Roblox.ItemConfiguration.Api.Models.Response.GroupInfo': {
             /**
@@ -76633,7 +78958,6 @@ export interface components {
             priceOffset?: number;
             isFree?: boolean;
             enableRegionalPricing?: boolean;
-            isRentalOptIn?: boolean;
             autoPublishEnabled?: boolean;
             /** Format: date-time */
             created?: string;
@@ -76693,19 +79017,6 @@ export interface components {
             priceInRobux?: number;
             /** @description The ISO2 code of the country. */
             countryIso2Code?: string;
-        };
-        /** @description Rental options for a collectible item. */
-        'Roblox.ItemConfiguration.Api.RentalOption': {
-            /**
-             * Format: int32
-             * @description The duration of the rental in days. null is the permanent purchase price.
-             */
-            rentalDays?: number;
-            /**
-             * Format: int64
-             * @description The price of the rental in Robux.
-             */
-            priceInRobux?: number;
         };
         /** @description Revenue split model. */
         'Roblox.ItemConfiguration.Api.RevenueSplit': {
@@ -77478,6 +79789,8 @@ export interface components {
         'Roblox.PrivateMessages.Api.Models.FailedMessageResponse': {
             /** Format: int64 */
             messageId?: number;
+            /** @description The failed message's ID as a decimal string. */
+            readonly messageIdString?: string;
             errorMessage?: string;
         };
         'Roblox.PrivateMessages.Api.Models.GetAnnouncementsResponse': {
@@ -77510,6 +79823,8 @@ export interface components {
              * @description The message's ID.
              */
             id?: number;
+            /** @description The message's ID as a decimal string. */
+            readonly idString?: string;
             sender?: components['schemas']['Roblox.PrivateMessages.Api.Models.VerifiedSkinnyUserResponse'];
             recipient?: components['schemas']['Roblox.PrivateMessages.Api.Models.VerifiedSkinnyUserResponse'];
             /** @description The subject of the message. */
@@ -79321,6 +81636,11 @@ export interface components {
             nextPageCursor?: string;
             data?: components['schemas']['Roblox.Friends.Api.Models.Response.UserResponse'][];
         };
+        'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.AnnouncementResponseModel_': {
+            previousPageCursor?: string;
+            nextPageCursor?: string;
+            data?: components['schemas']['Roblox.Groups.Api.AnnouncementResponseModel'][];
+        };
         'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.Models.Response.GroupExperienceResponse_': {
             previousPageCursor?: string;
             nextPageCursor?: string;
@@ -79579,6 +81899,18 @@ export interface components {
             /** @description The asset version path in the format of `assets/{assetId}/versions/{versionNumber}`. */
             assetVersion: string;
         };
+        /** @description Insight for root place default name. */
+        RootPlaceDefaultNameInsight: {
+            isRootPlaceDefaultName?: boolean;
+        };
+        /** @description Insight for root place default or empty description. */
+        RootPlaceDefaultOrEmptyDescriptionInsight: {
+            isRootPlaceDefaultOrEmptyDescription?: boolean;
+        };
+        /** @description Insight for root place similar to template. */
+        RootPlaceSimilarToTemplateInsight: {
+            isRootPlaceSimilarToTemplate?: boolean;
+        };
         /** @description RPN operand: attribute reference or literal value. */
         RpnOperandDto: {
             attributeReference?: string | null;
@@ -79793,6 +82125,50 @@ export interface components {
          * @enum {string}
          */
         SearchView: 'IDs' | 'Core' | 'Full';
+        /** @description The data definition for KPI change benchmark comparisons during seasonal moments (e.g. Holidays). */
+        SeasonalBenchmarkComparisonData: {
+            /** Format: float */
+            percentChange?: number;
+            seasonName?: string;
+            /**
+             * Format: string
+             * @description The enum to represent how a universes' metric performs compared to the seasonal trend.
+             * @enum {string}
+             */
+            comparisonType?:
+                | 'SEASONAL_BENCHMARK_COMPARISON_TYPE_INVALID'
+                | 'SEASONAL_BENCHMARK_COMPARISON_TYPE_WITHIN_RANGE'
+                | 'SEASONAL_BENCHMARK_COMPARISON_TYPE_OVER_PERFORMING'
+                | 'SEASONAL_BENCHMARK_COMPARISON_TYPE_UNDER_PERFORMING';
+            /**
+             * Format: string
+             * @description The enum to represent which period of the seasonality we are in. e.g. the week after New Year's should expect a decline.
+             * @enum {string}
+             */
+            periodType?:
+                | 'SEASONAL_BENCHMARK_PERIOD_TYPE_INVALID'
+                | 'SEASONAL_BENCHMARK_PERIOD_TYPE_DURING'
+                | 'SEASONAL_BENCHMARK_PERIOD_TYPE_AFTER';
+        };
+        /**
+         * Format: string
+         * @description The enum to represent how a universes' metric performs compared to the seasonal trend.
+         * @enum {string}
+         */
+        SeasonalBenchmarkComparisonType:
+            | 'SEASONAL_BENCHMARK_COMPARISON_TYPE_INVALID'
+            | 'SEASONAL_BENCHMARK_COMPARISON_TYPE_WITHIN_RANGE'
+            | 'SEASONAL_BENCHMARK_COMPARISON_TYPE_OVER_PERFORMING'
+            | 'SEASONAL_BENCHMARK_COMPARISON_TYPE_UNDER_PERFORMING';
+        /**
+         * Format: string
+         * @description The enum to represent which period of the seasonality we are in. e.g. the week after New Year's should expect a decline.
+         * @enum {string}
+         */
+        SeasonalBenchmarkPeriodType:
+            | 'SEASONAL_BENCHMARK_PERIOD_TYPE_INVALID'
+            | 'SEASONAL_BENCHMARK_PERIOD_TYPE_DURING'
+            | 'SEASONAL_BENCHMARK_PERIOD_TYPE_AFTER';
         /** @description Universe-specific secret, identified by `id`, and belonging to a specific `environment`. */
         Secret: {
             /**
@@ -80052,6 +82428,104 @@ export interface components {
              */
             gameId?: string | null;
         };
+        /** @description A signal that is used to generate the report. */
+        Signal: {
+            metric?: string;
+            /**
+             * Format: string
+             * @description The type of signals used to generate the report.
+             * @enum {string}
+             */
+            signalType?:
+                | 'SIGNAL_TYPE_INVALID'
+                | 'SIGNAL_TYPE_KPI_CHANGE'
+                | 'SIGNAL_TYPE_OUTLIER'
+                | 'SIGNAL_TYPE_BENCHMARK'
+                | 'SIGNAL_TYPE_VIRTUAL_EVENT'
+                | 'SIGNAL_TYPE_UNDER_PERFORMING_SEGMENTS'
+                | 'SIGNAL_TYPE_PLAYER_FEEDBACK'
+                | 'SIGNAL_TYPE_ONBOARDING_FUNNEL'
+                | 'SIGNAL_TYPE_RETENTION_POWER_CURVE'
+                | 'SIGNAL_TYPE_RATIO_KPI_CHANGE_ATTRIBUTION'
+                | 'SIGNAL_TYPE_SEASONAL_BENCHMARK_COMPARISON'
+                | 'SIGNAL_TYPE_SIGNIFICANT_FUNNEL_STEP'
+                | 'SIGNAL_TYPE_GENERIC';
+            startUtcTime?: string;
+            endUtcTime?: string;
+            /** @description The data definition for KPI change signal. */
+            kpiChange?: components['schemas']['KpiChangeData'];
+            /** @description The data definition for outlier signal. */
+            outlier?: components['schemas']['OutlierData'];
+            /** @description The data definition for benchmark signal. */
+            benchmark?: components['schemas']['BenchmarkData'];
+            /** @description The data definition for virtual event signal. */
+            virtualEvent?: components['schemas']['VirtualEventData'];
+            /** @description The data definition for underperforming segments signal. */
+            underPerformingSegment?: components['schemas']['UnderPerformingSegmentData'];
+            /** @description The data definition for examples for the player feedback summary signal. */
+            playerFeedbackExamples?: components['schemas']['PlayerFeedbackExamples'];
+            /**
+             * @deprecated
+             * @description The data definition for onboarding funnel signal [DEPRECATED].
+             */
+            onboardingFunnel?: components['schemas']['OnboardingFunnelData'];
+            /** @description The data definition for retention power curve signal. */
+            retentionPowerCurve?: components['schemas']['RetentionPowerCurveData'];
+            /**
+             * @description The data definition for ratio KPI change signals.
+             *     Numerator/denominator metric definition will be inferred from the `metric` field in parent Signal message.
+             *     e.g. D1 retention = L0 returning users / L1 new users.
+             */
+            ratioKpiChangeAttribution?: components['schemas']['RatioKpiChangeAttributionData'];
+            /** @description The data definition for KPI change benchmark comparisons during seasonal moments (e.g. Holidays). */
+            seasonalBenchmarkComparison?: components['schemas']['SeasonalBenchmarkComparisonData'];
+            /** @description The data definition for significant funnel steps that are correlated with metrics. */
+            significantFunnelStep?: components['schemas']['SignificantFunnelStepData'];
+            /**
+             * @description The data definition for generic signal type that is meant to be a flexible signal that can be used for free form
+             *     text signal.
+             */
+            genericSignal?: components['schemas']['GenericSignalData'];
+        };
+        /**
+         * Format: string
+         * @description The type of signals used to generate the report.
+         * @enum {string}
+         */
+        SignalType:
+            | 'SIGNAL_TYPE_INVALID'
+            | 'SIGNAL_TYPE_KPI_CHANGE'
+            | 'SIGNAL_TYPE_OUTLIER'
+            | 'SIGNAL_TYPE_BENCHMARK'
+            | 'SIGNAL_TYPE_VIRTUAL_EVENT'
+            | 'SIGNAL_TYPE_UNDER_PERFORMING_SEGMENTS'
+            | 'SIGNAL_TYPE_PLAYER_FEEDBACK'
+            | 'SIGNAL_TYPE_ONBOARDING_FUNNEL'
+            | 'SIGNAL_TYPE_RETENTION_POWER_CURVE'
+            | 'SIGNAL_TYPE_RATIO_KPI_CHANGE_ATTRIBUTION'
+            | 'SIGNAL_TYPE_SEASONAL_BENCHMARK_COMPARISON'
+            | 'SIGNAL_TYPE_SIGNIFICANT_FUNNEL_STEP'
+            | 'SIGNAL_TYPE_GENERIC';
+        /**
+         * Format: string
+         * @description The significance level of the signal.
+         * @enum {string}
+         */
+        SignificanceLevel:
+            | 'SIGNIFICANCE_LEVEL_INVALID'
+            | 'SIGNIFICANCE_LEVEL_INSUFFICIENT_DATA'
+            | 'SIGNIFICANCE_LEVEL_NOT_SIGNIFICANT'
+            | 'SIGNIFICANCE_LEVEL_SIGNIFICANT';
+        /** @description The data definition for significant funnel steps that are correlated with metrics. */
+        SignificantFunnelStepData: {
+            funnelName?: string;
+            /** Format: int32 */
+            funnelStep?: number;
+            funnelStepName?: string;
+            /** Format: float */
+            churnRate?: number;
+            correlatedMetrics?: components['schemas']['RaqiQuery'][];
+        };
         /** @description Variant definition for an in-game-config experiment (CreatorConfigsPublicApi.Models.Experimentation.InGameConfigExperimentConfiguration). */
         SingleConfigExperimentVariant: {
             /** @description Metadata common to all variants. */
@@ -80085,6 +82559,10 @@ export interface components {
              * @example 2023-07-05T12:34:56Z
              */
             latestSnapshotTime?: string;
+        };
+        /** @description The response message for SnoozeInsight. */
+        SnoozeInsightResponse: {
+            endUtcTime?: string;
         };
         /** @description A social media link for the asset. Maximum of three per asset. Object name can be any of: <ul><li>`facebookSocialLink`</li><li>`twitterSocialLink`</li><li>`youtubeSocialLink`</li><li>`twitchSocialLink`</li><li>`discordSocialLink`</li><li>`githubSocialLink`</li><li>`robloxSocialLink`</li><li>`guildedSocialLink`</li><li>`devForumSocialLink`</li></ul>For syntax, see the sample request under [Update Asset](#Assets_UpdateAsset). */
         SocialLink: {
@@ -80170,6 +82648,11 @@ export interface components {
             pagingDirection?: components['schemas']['CursorPagingDirection'];
             /** Format: int32 */
             pageNumber?: number;
+        };
+        Struct: {
+            readonly fields?: {
+                [key: string]: components['schemas']['Value'];
+            } | null;
         };
         /**
          * @description Part of the ServerManagementService.V2.Models.GameServerLog and ServerManagementService.V2.Models.ClientLog response objects.
@@ -80282,6 +82765,28 @@ export interface components {
                       | number
                   )
                 | (never | null);
+        };
+        /** @description Evidence for generated overview report insights. */
+        SummaryReportEvidence: {
+            /** @description V1 signals used to determine charts to render */
+            signals?: components['schemas']['Signal'][];
+            /**
+             * @deprecated
+             * @description DEPRECATED FIELDS
+             */
+            startUtcTime?: string;
+            /** @deprecated */
+            endUtcTime?: string;
+            /** @description V1 cached reports */
+            generatedReport?: string;
+            /** @description V2 pre-generated report for this insight. */
+            report?: components['schemas']['Report'];
+            /**
+             * Format: int32
+             * @description Player Feedback specific field.
+             *     Indicates number of examples used in generating summarized reports.
+             */
+            totalNumberOfExamples?: number;
         };
         Targeting: {
             /**
@@ -80838,53 +83343,6 @@ export interface components {
                 [key: string]: string;
             };
         };
-        /** @description Request to retrieve multiple hash map items by key. */
-        'Ums.UmsService.Models.OpenCloud.OpenCloudBatchGetHashMapItemsRequest': {
-            /** @description The keys of the items to retrieve. */
-            keys?: string[] | null;
-        };
-        /**
-         * @description The hash map items retrieved for the requested keys. Keys that are not
-         *     found are omitted from the response.
-         */
-        'Ums.UmsService.Models.OpenCloud.OpenCloudBatchGetHashMapItemsResponse': {
-            /** @description The retrieved hash map items. */
-            items?: components['schemas']['Ums.UmsService.Models.OpenCloud.OpenCloudHashMapItem'][] | null;
-        };
-        /** @description Represents a sorted map item name. */
-        'Ums.UmsService.Models.OpenCloud.OpenCloudHashMapItem': {
-            /**
-             * @description The resource path of the memory store hash map item.  Format:
-             *     universes/{universe}/memory-store/hash-maps/{hash-map}/items/{hash-map-item}
-             */
-            path?: string | null;
-            /**
-             * @description Represents a dynamically typed value which can be either null, a number, a string, a boolean,
-             *     a recursive struct value, or a list of values.
-             */
-            value?: unknown;
-            /** @description The server generated tag of an item. */
-            etag?: string | null;
-            /**
-             * Format: date-time
-             * @description The expiration time of an item.
-             */
-            expireTime?: string | null;
-            /** @description Gets or Sets Ttl */
-            ttl?: string | null;
-            /** @description The name of the item. */
-            id?: string | null;
-        };
-        /** @description A list of MemoryStoreHashMapItems in the parent collection. */
-        'Ums.UmsService.Models.OpenCloud.OpenCloudListKeysHashMapItemsResponse': {
-            /** @description The MemoryStoreHashMapItems from the specified MemoryStoreHashMap. */
-            items?: components['schemas']['Ums.UmsService.Models.OpenCloud.OpenCloudHashMapItem'][] | null;
-            /**
-             * @description A token that you can send as a pageToken parameter to retrieve the next page.
-             *     If this field is omitted, there are no subsequent pages.
-             */
-            nextPageToken?: string | null;
-        };
         /** @description Unassigns a role from the specified group membership. */
         UnassignRoleGroupMembershipRequest: {
             /**
@@ -80897,6 +83355,18 @@ export interface components {
         };
         /** @description Restore the data store */
         UndeleteDataStoreRequest: Record<string, never>;
+        /** @description The data definition for underperforming segments signal. */
+        UnderPerformingSegmentData: {
+            currentPercentile?: string;
+            /** Format: double */
+            currentValue?: number;
+            segmentMetricName?: string;
+            /** Format: double */
+            segmentSize?: number;
+            /** Format: double */
+            segmentValue?: number;
+            breakdowns?: components['schemas']['UniverseAnalyticsInsightsApi.BreakdownValue'][];
+        };
         UnfollowExperienceNotificationRequest: {
             /** Format: int64 */
             universeId?: number;
@@ -80994,6 +83464,91 @@ export interface components {
              *     ListTemplatePlaces. Format: universes/{universe_id}/places/{place_id}
              */
             templateRootPlace: string;
+        };
+        'UniverseAnalyticsInsightsApi.Any': {
+            '@type': string;
+        } & {
+            [key: string]: components['schemas']['Value'];
+        };
+        /**
+         * Format: string
+         * @description Benchmark type enumeration for identifying different types of benchmarks.
+         * @enum {string}
+         */
+        'UniverseAnalyticsInsightsApi.BenchmarkType':
+            | 'BENCHMARK_TYPE_INVALID'
+            | 'BENCHMARK_TYPE_GENRE'
+            | 'BENCHMARK_TYPE_SIMILARITY';
+        'UniverseAnalyticsInsightsApi.BreakdownValue': {
+            dimension?: string;
+            value?: string;
+            displayValue?: string;
+            variantKey?: string;
+        };
+        /**
+         * Format: string
+         * @enum {string}
+         */
+        'UniverseAnalyticsInsightsApi.FilterOperation':
+            | 'FILTER_OPERATION_INVALID'
+            | 'FILTER_OPERATION_CONTAINS'
+            | 'FILTER_OPERATION_NOT_CONTAINS'
+            | 'FILTER_OPERATION_GT'
+            | 'FILTER_OPERATION_GTE'
+            | 'FILTER_OPERATION_LT'
+            | 'FILTER_OPERATION_LTE'
+            | 'FILTER_OPERATION_MATCH'
+            | 'FILTER_OPERATION_EQUALS'
+            | 'FILTER_OPERATION_NOT_EQUAL';
+        /**
+         * Format: string
+         * @enum {string}
+         */
+        'UniverseAnalyticsInsightsApi.MetricGranularity':
+            | 'METRIC_GRANULARITY_INVALID'
+            | 'METRIC_GRANULARITY_DEFAULT_GRANULARITY'
+            | 'METRIC_GRANULARITY_ONE_MINUTE'
+            | 'METRIC_GRANULARITY_ONE_HOUR'
+            | 'METRIC_GRANULARITY_ONE_DAY'
+            | 'METRIC_GRANULARITY_ONE_WEEK'
+            | 'METRIC_GRANULARITY_NONE'
+            | 'METRIC_GRANULARITY_HALF_HOUR'
+            | 'METRIC_GRANULARITY_ONE_MONTH';
+        'UniverseAnalyticsInsightsApi.QueryFilter': {
+            dimension?: string;
+            values?: string[];
+            /**
+             * Format: string
+             * @enum {string}
+             */
+            operation?:
+                | 'FILTER_OPERATION_INVALID'
+                | 'FILTER_OPERATION_CONTAINS'
+                | 'FILTER_OPERATION_NOT_CONTAINS'
+                | 'FILTER_OPERATION_GT'
+                | 'FILTER_OPERATION_GTE'
+                | 'FILTER_OPERATION_LT'
+                | 'FILTER_OPERATION_LTE'
+                | 'FILTER_OPERATION_MATCH'
+                | 'FILTER_OPERATION_EQUALS'
+                | 'FILTER_OPERATION_NOT_EQUAL';
+        };
+        /**
+         * Format: string
+         * @enum {string}
+         */
+        'UniverseAnalyticsInsightsApi.ResourceType':
+            | 'RESOURCE_TYPE_INVALID'
+            | 'RESOURCE_TYPE_UNIVERSE'
+            | 'RESOURCE_TYPE_CREATOR'
+            | 'RESOURCE_TYPE_GROUP'
+            | 'RESOURCE_TYPE_ORGANIZATION'
+            | 'RESOURCE_TYPE_AD_ACCOUNT_ID';
+        'UniverseAnalyticsInsightsApi.Status': {
+            /** Format: int32 */
+            code?: number;
+            message?: string;
+            details?: components['schemas']['UniverseAnalyticsInsightsApi.Any'][];
         };
         /**
          * @description Metric tracked for a universe experiment.
@@ -81870,6 +84425,35 @@ export interface components {
             isValid: boolean | null;
             validationIssues?: components['schemas']['CustomDashboardValidationIssue'][] | null;
         };
+        Value: {
+            /**
+             * Format: string
+             * @enum {string}
+             */
+            nullValue?: 'NULL_VALUE';
+            readonly hasNullValue?: boolean;
+            /** Format: double */
+            numberValue?: number;
+            readonly hasNumberValue?: boolean;
+            stringValue?: string | null;
+            readonly hasStringValue?: boolean;
+            boolValue?: boolean;
+            readonly hasBoolValue?: boolean;
+            structValue?: components['schemas']['Struct'] | null;
+            listValue?: components['schemas']['ListValue'] | null;
+            /**
+             * Format: string
+             * @enum {string}
+             */
+            readonly kindCase?:
+                | 'None'
+                | 'NullValue'
+                | 'NumberValue'
+                | 'StringValue'
+                | 'BoolValue'
+                | 'StructValue'
+                | 'ListValue';
+        };
         /** @description Metadata shared by every experiment variant. */
         VariantMeta: {
             /**
@@ -81918,6 +84502,13 @@ export interface components {
             previewVideo?: components['schemas']['PreviewVideo'];
             /** @description The values accepted in `CampaignVideo.source`. Values can be `IMAGE_ONLY` or `PREVIEW_VIDEO`. */
             sources: ('IMAGE_ONLY' | 'PREVIEW_VIDEO')[];
+        };
+        /** @description The data definition for virtual event signal. */
+        VirtualEventData: {
+            title?: string;
+            description?: string;
+            startTime?: string;
+            endTime?: string;
         };
         'VirtualEventsApi.ProblemDetails': {
             type?: string | null;

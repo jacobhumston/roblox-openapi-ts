@@ -1635,6 +1635,52 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/asset-metadata-retrieval-service/v1/audio/metadata': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    assetIds?: number[];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['GetAudioMetadataResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/asset-permissions-api/v1/assets/permissions': {
         parameters: {
             query?: never;
@@ -1805,6 +1851,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/assets/v1/assets/{assetId}/versions/{versionNumber}:changeState': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Submits a request to change the state of an asset version (e.g. to publish). Returns a long-running
+         *     operation whose id the caller polls (GET /v1/operations/{operationId}) for completion.
+         */
+        post: operations['Assets_ChangeAssetVersionState'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/assets/v1/assets/{assetId}/versions:rollback': {
         parameters: {
             query?: never;
@@ -1966,6 +2032,59 @@ export interface paths {
         put?: never;
         /** Records a multipart upload complete and returns a URL to poll the status. */
         post: operations['Assets_MultipartUploadComplete'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/brand-platform/v1/brand-metadata/creator/account-info': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get creator account info. */
+        get: operations['BrandMetadata_GetCreatorAccountInfo'];
+        /** Upsert creator account info. */
+        put: operations['BrandMetadata_UpsertCreatorAccountInfo'];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/brand-platform/v1/brand-metadata/creator/contact-info': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get creator contact information. */
+        get: operations['BrandMetadata_GetCreatorContactInfo'];
+        /** Upsert creator contact information. */
+        put: operations['BrandMetadata_UpsertCreatorContact'];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/brand-platform/v1/brand-metadata/creator/invoice-readiness': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get creator invoice readiness without returning account or contact details. */
+        get: operations['BrandMetadata_GetCreatorInvoiceReadiness'];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4753,6 +4872,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/creator-recommended-events-api/v1/live-stats/universes/{universeId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GetLiveEvents gets the most recent events of an event type for a universe. */
+        get: operations['LiveStats_GetLiveEvents'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/datastores/v1/universes/{universeId}/standard-datastores': {
         parameters: {
             query?: never;
@@ -6412,7 +6548,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Update a badge's icon */
+        /**
+         * Update a badge's localized icon
+         * @description Cannot update the experience's source language.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -6420,7 +6559,7 @@ export interface paths {
                 path: {
                     /** @description The id of the badge */
                     badgeId: number;
-                    /** @description The language code of this icon to update */
+                    /** @description The language code of the localized icon to update */
                     languageCode: string;
                 };
                 cookie?: never;
@@ -6574,11 +6713,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Get all names and descriptions of a badge */
         get: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description The badge id */
                     badgeId: number;
                 };
                 cookie?: never;
@@ -7062,7 +7203,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Update a developer product's icon */
+        /**
+         * Update a developer product's localized icon
+         * @description Cannot update the experience's source language.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -7070,7 +7214,7 @@ export interface paths {
                 path: {
                     /** @description The id of the developer product */
                     developerProductId: number;
-                    /** @description The language code of this icon to update */
+                    /** @description The language code of the localized icon to update */
                     languageCode: string;
                 };
                 cookie?: never;
@@ -7613,7 +7757,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Update a game's icon */
+        /**
+         * Update a game's localized icon
+         * @description Cannot update the experience's source language. To update the primary place icon, use PATCH /assets/v1/assets/{placeId}?updateMask=icon.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -7621,7 +7768,7 @@ export interface paths {
                 path: {
                     /** @description The id of the game */
                     gameId: number;
-                    /** @description The language code of this icon to update */
+                    /** @description The language code of the localized icon to update */
                     languageCode: string;
                 };
                 cookie?: never;
@@ -7940,7 +8087,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Update a game pass's icon */
+        /**
+         * Update a game pass's localized icon
+         * @description Cannot update the experience's source language.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -7948,7 +8098,7 @@ export interface paths {
                 path: {
                     /** @description The game pass id */
                     gamePassId: number;
-                    /** @description The language code of this icon to update */
+                    /** @description The language code of the localized icon to update */
                     languageCode: string;
                 };
                 cookie?: never;
@@ -8505,7 +8655,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Uploads the game thumbnail. */
+        /**
+         * Uploads a localized game thumbnail.
+         * @description Cannot update the experience's source language. To update primary experience detail page thumbnails, use PATCH /assets/v1/assets/{placeId}?updateMask=previews.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -10830,6 +10983,211 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/look-api/v1/groups/{curatorGroupIdString}/looks/{lookType}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lists the looks of one type that a group created. */
+        get: operations['Look_GetLooksByGroupCuratorAndType'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/look-api/v1/looks/create': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creates an avatar or makeup look. */
+        post: operations['Look_CreateLook'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/look-api/v1/looks/favorite/create': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Adds a look to the signed-in user's favorites. */
+        post: operations['Look_CreateLookFavorite'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/look-api/v1/looks/favorite/delete': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Removes a look from the signed-in user's favorites. */
+        post: operations['Look_DeleteLookFavorite'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/look-api/v1/looks/preview': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Previews the items and price of an avatar or makeup look without creating it. */
+        post: operations['Look_PreviewLook'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/look-api/v1/looks/purchase-details': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gets the items and price for buying a set of avatar items as a look. */
+        post: operations['Look_PurchaseDetails'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/look-api/v1/looks/{lookId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes a look. */
+        delete: operations['Look_DeleteAvatar'];
+        options?: never;
+        head?: never;
+        /** Updates a look's name or description. */
+        patch: operations['Look_UpdateLook'];
+        trace?: never;
+    };
+    '/look-api/v1/looks/{lookId}/favorite': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets whether the signed-in user has favorited a look. */
+        get: operations['Look_GetFavoriteLook'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/look-api/v1/users/{curatorUserIdString}/looks': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lists the avatar looks that a user created. */
+        get: operations['Look_GetLooksByCurator'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/look-api/v1/users/{curatorUserIdString}/looks/{lookType}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lists the looks of one type that a user created. */
+        get: operations['Look_GetLooksByCuratorAndType'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/look-api/v2/looks/by-outfit/{outfitId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets the details of the look made from an outfit. */
+        get: operations['LookV2_GetLookDetailByOutfitIdV2'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/look-api/v2/looks/{LookId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets a look's details: its name, description, items and prices. */
+        get: operations['LookV2_GetLookDetailV2'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/marketplace-publishing-requirements-api/v1/requirements': {
         parameters: {
             query?: never;
@@ -11280,6 +11638,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Gets the default weights for matchmaking scoring signals. */
         get: {
             parameters: {
                 query?: never;
@@ -11315,13 +11674,19 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Generates mock servers with random matchmaking signal values. */
         get: {
             parameters: {
                 query?: {
+                    /** @description The number of mock servers to generate, from 1 to 100. */
                     count?: number;
+                    /** @description The capacity of each mock server, from 1 to 1000. */
                     capacity?: number;
+                    /** @description The joining player's age. Must be 0 or greater. */
                     playerAge?: number;
+                    /** @description The joining player's play history. Must be 0 or greater. */
                     playerPlayHistory?: number;
+                    /** @description Whether the joining player has voice chat enabled. */
                     isPlayerVoiceChatEnabled?: boolean;
                 };
                 header?: never;
@@ -13144,6 +13509,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/toolbox-service/v1/voting/vote': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Used to check if the vote exists */
+        get: operations['Toolbox_GetVote'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/toolbox-service/v2/assets/{id}': {
         parameters: {
             query?: never;
@@ -13182,6 +13564,28 @@ export interface paths {
          * @description Search Creator Store for assets.
          */
         post: operations['Toolbox_SearchCreatorStoreAssets'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/toolbox-service/v2/home/configuration': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Fetches the consolidated v2 home configuration: the frontend taxonomy
+         *     tree (navigation, swimlanes, layout, and bottom-grid hints) from
+         *     `Resources/SubcategoriesTaxonomyV2.jsonc`. Display names are
+         *     localized for the requested locale.
+         */
+        get: operations['Home_GetConfigurationV2'];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -13548,6 +13952,40 @@ export interface paths {
          *     returns 403.
          */
         post: operations['PlaySession_QueryPlaySessions'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/universes/v1/universes/create': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creates an experience from a template place, owned by the caller or by a group. */
+        post: operations['Places_CreateUniverse'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/universes/v1/user/universes/{universeId}/places': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creates a place in an experience by copying a template place. */
+        post: operations['Places_CreatePlaceUserAuth'];
         delete?: never;
         options?: never;
         head?: never;
@@ -17395,7 +17833,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Update a badge's icon */
+        /**
+         * Update a badge's localized icon
+         * @description Cannot update the experience's source language.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -17403,7 +17844,7 @@ export interface paths {
                 path: {
                     /** @description The id of the badge */
                     badgeId: number;
-                    /** @description The language code of this icon to update */
+                    /** @description The language code of the localized icon to update */
                     languageCode: string;
                 };
                 cookie?: never;
@@ -17557,11 +17998,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Get all names and descriptions of a badge */
         get: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
+                    /** @description The badge id */
                     badgeId: number;
                 };
                 cookie?: never;
@@ -18674,6 +19117,65 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v1/catalog/check-item-configuration-access': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns whether the user has access to configure the item. */
+        get: {
+            parameters: {
+                query: {
+                    /** @description long, id of the asset or bundle. */
+                    itemId: number;
+                    /** @description String, asset or bundle only. */
+                    itemType: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Catalog.Api.CheckItemConfigurationAccessResponse'];
+                        'text/json': components['schemas']['Roblox.Catalog.Api.CheckItemConfigurationAccessResponse'];
+                    };
+                };
+                /**
+                 * @description 9: itemType must be either asset or bundle
+                 *     21: Invalid assetId or bundleId requested.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 7: User is unauthorized. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v1/catalog/items/details': {
         parameters: {
             query?: never;
@@ -18800,6 +19302,74 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/catalog/items/{itemId}/details': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns catalog item details, complete with user ownership and economy information. */
+        get: {
+            parameters: {
+                query: {
+                    /** @description String, asset or bundle only. */
+                    itemType: string;
+                };
+                header?: never;
+                path: {
+                    /** @description long, id of the asset or bundle. */
+                    itemId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Catalog.Api.CatalogSearchDetailedCompleteResponseItemV2'];
+                        'text/json': components['schemas']['Roblox.Catalog.Api.CatalogSearchDetailedCompleteResponseItemV2'];
+                    };
+                };
+                /**
+                 * @description 9: itemType must be either asset or bundle
+                 *     11: Invalid asset type id.
+                 *     12: Invalid bundle type id.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 7: User is unauthorized. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 8: The flood limit has been exceeded. */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -21667,7 +22237,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Update a developer product's icon */
+        /**
+         * Update a developer product's localized icon
+         * @description Cannot update the experience's source language.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -21675,7 +22248,7 @@ export interface paths {
                 path: {
                     /** @description The id of the developer product */
                     developerProductId: number;
-                    /** @description The language code of this icon to update */
+                    /** @description The language code of the localized icon to update */
                     languageCode: string;
                 };
                 cookie?: never;
@@ -23181,49 +23754,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/v1/external/{identityProviderId}/sso/saml/assertion-consumer-service': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** SAML Assertion Consumer Service endpoint that external identity provider calls post user authentication. */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    identityProviderId: number;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    'multipart/form-data': {
-                        SAMLResponse?: string;
-                        RelayState?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Found */
-                302: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     '/v1/favorites/assets/{assetId}/count': {
         parameters: {
             query?: never;
@@ -24512,7 +25042,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Update a game's icon */
+        /**
+         * Update a game's localized icon
+         * @description Cannot update the experience's source language. To update the primary place icon, use PATCH /assets/v1/assets/{placeId}?updateMask=icon.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -24520,7 +25053,7 @@ export interface paths {
                 path: {
                     /** @description The id of the game */
                     gameId: number;
-                    /** @description The language code of this icon to update */
+                    /** @description The language code of the localized icon to update */
                     languageCode: string;
                 };
                 cookie?: never;
@@ -25333,7 +25866,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Update a game pass's icon */
+        /**
+         * Update a game pass's localized icon
+         * @description Cannot update the experience's source language.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -25341,7 +25877,7 @@ export interface paths {
                 path: {
                     /** @description The game pass id */
                     gamePassId: number;
-                    /** @description The language code of this icon to update */
+                    /** @description The language code of the localized icon to update */
                     languageCode: string;
                 };
                 cookie?: never;
@@ -26012,7 +26548,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Uploads the game thumbnail. */
+        /**
+         * Uploads a localized game thumbnail.
+         * @description Cannot update the experience's source language. To update primary experience detail page thumbnails, use PATCH /assets/v1/assets/{placeId}?updateMask=previews.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -34211,88 +34750,6 @@ export interface paths {
                     content?: never;
                 };
                 /** @description 0: An unknown error occurred with the request. */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /**
-                 * @description 0: Token Validation Failed
-                 *     1: Reached limit of pass keys registered.
-                 */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: An unknown error occurred with the request. */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 2: Feature disabled. */
-                503: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/v1/passkey/finish-preauth-registration': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Authentication.Api.Models.Request.FinishPasskeyPreauthRegistrationRequest'];
-                    'text/json': components['schemas']['Roblox.Authentication.Api.Models.Request.FinishPasskeyPreauthRegistrationRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
-                        'text/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
-                    };
-                };
-                /** @description 0: An unknown error occurred with the request. */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /**
-                 * @description 0: Authorization has been denied for this request.
-                 *     0: An unknown error occurred with the request.
-                 */
                 401: {
                     headers: {
                         [name: string]: unknown;
@@ -44773,78 +45230,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/v1/users/{userId}/challenges/sms/verify': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Verifies a two step verification challenge with a code sent via SMS. */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description The user ID. */
-                    userId: number;
-                };
-                cookie?: never;
-            };
-            requestBody: components['requestBodies']['Roblox.TwoStepVerification.Api.VerifyCodeRequest3'];
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.TwoStepVerification.Api.VerifyCodeResponse'];
-                        'text/json': components['schemas']['Roblox.TwoStepVerification.Api.VerifyCodeResponse'];
-                    };
-                };
-                /**
-                 * @description 1: Invalid challenge ID.
-                 *     2: The user ID is invalid.
-                 *     10: The two step verification challenge code is invalid.
-                 */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: Token Validation Failed */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 5: Too many requests. */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 7: Two step verification is currently under maintenance. */
-                503: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     '/v1/users/{userId}/configuration': {
         parameters: {
             query?: never;
@@ -52209,6 +52594,88 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v2/recommendations/{subject}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Generic recommendations endpoint for various catalog subjects - assets, bundles, user-inventory etc. */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description assetTypeId for assets and user-inventory recommendations. */
+                    assetTypeId?: number;
+                    /** @description bundleTypeId for bundles and user-inventory recommendations. */
+                    bundleTypeId?: number;
+                    /** @description number items to return. */
+                    numItems?: number;
+                    /** @description AssetId for subject = assets. */
+                    assetId?: number;
+                    /** @description BundleId for subject = bundles. */
+                    bundleId?: number;
+                    /** @description Return asset details instead of just IDs. */
+                    details?: boolean;
+                };
+                header?: never;
+                path: {
+                    /** @description one of assets, bundles, user-inventory. */
+                    subject: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Catalog.Api.RecommendationsArrayResponse'];
+                        'text/json': components['schemas']['Roblox.Catalog.Api.RecommendationsArrayResponse'];
+                    };
+                };
+                /**
+                 * @description 1: Invalid bundle
+                 *     2: Error retrieving bundles
+                 *     3: Error getting bundle recommendations
+                 *     4: NumItems exceed maximum
+                 *     6: Asset or bundle type id required
+                 *     7: Invalid asset
+                 *     9: Please specify either assetTypeId or bundleTypeId, not both
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 8: Unauthorized request to view inventory recommendations */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 5: Invalid subject specified */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v2/recovery/metadata': {
         parameters: {
             query?: never;
@@ -56494,6 +56961,176 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v4/outfits/pin': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Pins an outfit for the authenticated user and universe. */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    'Roblox-Place-Id'?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: components['requestBodies']['Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4'];
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 1: The user has reached the maximum number of pinned outfits. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Token Validation Failed */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 2: The universe was not found.
+                 *     3: The outfit was not found.
+                 */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 4: The pinned outfit does not match. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        /** Removes the pin for the authenticated user and universe. */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    'Roblox-Place-Id'?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: components['requestBodies']['Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4'];
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Token Validation Failed */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 2: The universe was not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 4: The pinned outfit does not match. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v4/outfits/pinned-outfit': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets the outfit pinned for the authenticated user in a universe. */
+        get: {
+            parameters: {
+                query: {
+                    universeId: string;
+                };
+                header?: {
+                    'Roblox-Place-Id'?: number;
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Api.Avatar.Models.V4.Response.PinnedOutfitResponseV4'];
+                        'text/json': components['schemas']['Roblox.Api.Avatar.Models.V4.Response.PinnedOutfitResponseV4'];
+                    };
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v4/outfits/{outfitId}': {
         parameters: {
             query?: never;
@@ -57613,6 +58250,18 @@ export interface components {
             webhookReceiverConfig?: components['schemas']['AlertStorage.WebhookReceiverConfig'];
             configState?: components['schemas']['AlertStorage.AlertConfigState'];
         };
+        /** @description Analytics event model. */
+        AnalyticsEvent: {
+            /** @description The event type. */
+            eventType?: components['schemas']['RecommendedEventType'];
+            /** @description JSON mapping of the event data. */
+            eventDataJson?: string | null;
+            /**
+             * Format: date-time
+             * @description The timestamp of the event.
+             */
+            timestamp?: string;
+        };
         /** @description A breakdown dimension value in a query result. */
         'AnalyticsQueryPublicApi.BreakdownValue': {
             /** @description The dimension name. */
@@ -57907,6 +58556,15 @@ export interface components {
         'AssetPermissions.ErrorResponse': {
             error?: components['schemas']['AssetPermissions.Error'];
         };
+        /** @description Position of the asset on the avatar. */
+        AssetPosition: {
+            /** Format: float */
+            x?: number;
+            /** Format: float */
+            y?: number;
+            /** Format: float */
+            z?: number;
+        };
         /**
          * @description The privacy setting of the asset. Requested asset privacy is only applicable to asset types that allow privacy override. For more details see [Asset Privacy](/projects/assets/privacy.md).
          * @enum {string}
@@ -58046,6 +58704,26 @@ export interface components {
              * @example 2023-07-05T12:34:56Z
              */
             usageResetTime?: string | null;
+        };
+        /** @description Rotation of the asset on the avatar. */
+        AssetRotation: {
+            /** Format: float */
+            x?: number;
+            /** Format: float */
+            y?: number;
+            /** Format: float */
+            z?: number;
+        };
+        /** @description Scale of the asset on the avatar. */
+        AssetScale: {
+            /** Format: float */
+            scale?: number;
+            /** Format: float */
+            x?: number;
+            /** Format: float */
+            y?: number;
+            /** Format: float */
+            z?: number;
         };
         /** @enum {string} */
         AssetSubType: 'Invalid' | 'Package';
@@ -58358,6 +59036,26 @@ export interface components {
                   title?: string | null;
               } & components['schemas']['Asset'])
             | null;
+        AudioMetadata: {
+            title?: string;
+            artist?: string;
+            audioType?: components['schemas']['AudioType'];
+            /** Format: int32 */
+            duration?: number;
+            tags?: string[];
+            musicAlbum?: string;
+            audioIsrc?: string;
+            audioCategory?: string;
+            audioSubcategory?: string;
+            /** Format: int64 */
+            audioImageAssetId?: number;
+        };
+        AudioMetadataResult: {
+            /** Format: int64 */
+            assetId?: number;
+            resultStatus?: components['schemas']['ResultStatus'];
+            audioMetadata?: components['schemas']['AudioMetadata'];
+        };
         /** @description Audio-specific search filter parameters. */
         AudioSearchFilters: {
             /** @description Audio types to include (e.g. Music, SoundEffect) */
@@ -58379,6 +59077,57 @@ export interface components {
             /** @description Indicates which music charts to filter from. */
             musicChartType?: components['schemas']['MusicChartType'];
         } | null;
+        /** @enum {string} */
+        AudioType: 'AUDIO_TYPE_INVALID' | 'AUDIO_TYPE_MUSIC' | 'AUDIO_TYPE_SFX';
+        /** @description Represents an asset that can be equipped on an avatar. */
+        AvatarAsset: {
+            /**
+             * Format: int64
+             * @description The asset ID.
+             */
+            id?: number;
+            /**
+             * Format: int64
+             * @description If the asset comes from a bundle, this field refers to its parent bundle.
+             */
+            bundleId?: number | null;
+            /**
+             * @description Metadata for each asset. It uses Order, Version, Puffiness,
+             *     while it doesn't use Position, Rotation, Scale.
+             */
+            meta?: components['schemas']['AvatarAssetMeta'] | null;
+        };
+        /** @description How the asset is layered and fitted on the avatar. */
+        AvatarAssetMeta: {
+            /** Format: int32 */
+            version?: number;
+            /** Format: int32 */
+            order?: number | null;
+            /** Format: float */
+            puffiness?: number | null;
+            /** @description Position of the asset on the avatar. */
+            position?: components['schemas']['AssetPosition'] | null;
+            /** @description Rotation of the asset on the avatar. */
+            rotation?: components['schemas']['AssetRotation'] | null;
+            /** @description Scale of the asset on the avatar. */
+            scale?: components['schemas']['AssetScale'] | null;
+            /** @description All Head Shapes that are supported with swappable Dynamic Heads. */
+            headShape?: components['schemas']['HeadShape'];
+        };
+        /** @description Avatar properties for thumbnail customization. */
+        AvatarProperties: {
+            /** @description The avatar's body type, R6 or R15. */
+            playerAvatarType?: components['schemas']['AvatarType'];
+            /** @description Body colors of the avatar. */
+            bodyColor3s?: components['schemas']['BodyColorSet'] | null;
+            /** @description Body scale of the avatar. */
+            scale?: components['schemas']['Scale'] | null;
+        };
+        /**
+         * @description The avatar's body type, R6 or R15.
+         * @enum {string}
+         */
+        AvatarType: 'Invalid' | 'R6' | 'R15';
         /** @description Request to retrieve multiple hash map items by key. */
         BatchGetMemoryStoreHashMapItemsRequest: {
             /** @description The keys of the items to retrieve. Must contain 1-200 keys. */
@@ -58763,6 +59512,30 @@ export interface components {
             /** @description Gets or sets the charging threshold. */
             chargingThreshold: components['schemas']['ServiceEfficiencyApi.Money'];
         };
+        /** @description Body colors of the avatar. */
+        BodyColorSet: {
+            headColor3?: string | null;
+            leftArmColor3?: string | null;
+            leftLegColor3?: string | null;
+            rightArmColor3?: string | null;
+            rightLegColor3?: string | null;
+            torsoColor3?: string | null;
+        };
+        /** @enum {string} */
+        'BrandPlatformApi.CreatorType': 'invalid' | 'user' | 'group';
+        'BrandPlatformApi.ErrorResponse': {
+            errorMessage?: string | null;
+            failureReason?: components['schemas']['FailureReason'] | null;
+        };
+        /** @enum {string} */
+        'BrandPlatformApi.TaxIdType':
+            | 'invalid'
+            | 'united_states_ein'
+            | 'european_vat_number'
+            | 'united_kingdom_vat_number'
+            | 'canadian_business_number'
+            | 'canadian_gst_hst_number'
+            | 'mexican_rfc_number';
         /** @description Filter to apply when searching for the benchmark value. */
         BreakdownFilter: {
             /** @description The name of the dimension. */
@@ -59196,6 +59969,8 @@ export interface components {
             can_submit_category_options?: boolean;
             can_submit_comment?: boolean;
         };
+        /** @enum {string} */
+        CatalogItemRestriction: 'Invalid' | 'LimitedUnique' | 'Limited' | 'Rthro' | 'Live' | 'Collectible';
         /**
          * @description Represents the review categories such as upvote, downvote, and star ratings.
          *     Each category contains a list of review options with IDs and labels.
@@ -59216,6 +59991,22 @@ export interface components {
             category?: components['schemas']['EventCategory'];
             /** Format: int32 */
             rank?: number;
+        };
+        /**
+         * Format: int32
+         * @description Category Type for querying.
+         *     Enum values match Roblox.Platform.Assets.AssetType.
+         * @enum {integer}
+         */
+        CategoryType: 3 | 10 | 13 | 24 | 38 | 40 | 62 | 73 | 300 | 301 | 302 | 1001 | 1002;
+        /**
+         * @description Request body for Roblox.AssetsManagement.AssetsUploadApi.ChangeAssetVersionStateOperation
+         *     (POST /v1/assets/{assetId}/versions/{versionNumber}:changeState). The asset and version to transition are
+         *     identified by the resource path; this body carries only the intended state and child-asset options.
+         */
+        ChangeAssetVersionStateRequest: {
+            intendedVersionState: components['schemas']['Roblox.AssetsManagement.AssetsUploadApi.AssetVersionState'];
+            childAssetsMode?: components['schemas']['ChildAssetsMode'];
         };
         /**
          * Format: int32
@@ -59423,6 +60214,17 @@ export interface components {
             | 'OpenUse'
             | 'Shared'
             | 'HasPermissionReasonUnspecified';
+        /**
+         * @description Controls how the state change is applied to child assets of a composite asset.
+         *     Serialized as a string on the wire (e.g. "CHILD_ASSETS_MODE_PROPAGATE_AND_WAIT"),
+         *     matching the Open Cloud ChildAssetsMode enum value names.
+         * @enum {string}
+         */
+        ChildAssetsMode:
+            | 'CHILD_ASSETS_MODE_UNSPECIFIED'
+            | 'CHILD_ASSETS_MODE_PARENT_ONLY'
+            | 'CHILD_ASSETS_MODE_PROPAGATE'
+            | 'CHILD_ASSETS_MODE_PROPAGATE_AND_WAIT';
         /** @description A log entry emitted by a client during a play session. */
         ClientLog: {
             /**
@@ -59962,6 +60764,42 @@ export interface components {
             /** @description Optional tagline. Length and content are validated server-side. */
             tagline?: string | null;
         };
+        /** @description Request model for creating an avatar or makeup look. */
+        CreateLookRequest: {
+            /** @description Name of a look. */
+            name?: string | null;
+            /** @description Description of a look. */
+            description?: string | null;
+            /** @description Display properties for thumbnail customization */
+            displayProperties?: components['schemas']['DisplayProperties'] | null;
+            /** @description Avatar properties for thumbnail customization */
+            avatarProperties?: components['schemas']['AvatarProperties'] | null;
+            /** @description The assets in the look. */
+            assets?: components['schemas']['AvatarAsset'][] | null;
+            /** @description The look type. */
+            lookType?: string | null;
+            /** @description The validation type. */
+            validationType?: components['schemas']['ValidationType'];
+            /**
+             * Format: int64
+             * @description Group the look is for, if any.
+             */
+            groupId?: number | null;
+        };
+        /** @description Response model for creating an avatar or makeup look. */
+        CreateLookResponse: {
+            /** @description ID of a created look. */
+            id?: string | null;
+            /**
+             * Format: int32
+             * @description Error code, if failed.
+             */
+            errorCode?: number | null;
+            /** @description Error description, if failed. */
+            errorDescription?: string | null;
+            /** @description Warning messages, if any. */
+            warnings?: components['schemas']['LookApi.ErrorResponse'][] | null;
+        };
         /** @description Request to create a new MatchmakingPlayerAttributeDefinition. */
         CreateMatchmakingPlayerAttributeDefinitionRequest: {
             /**
@@ -60066,6 +60904,21 @@ export interface components {
             /** @description Gets or sets the client secret to complete payment profile creation. */
             clientSecret?: string | null;
         };
+        /** @description request for Roblox.UniversesApi.CreatePlaceOperationBase */
+        CreatePlaceOperationRequest: {
+            /** Format: int64 */
+            templatePlaceId?: number;
+            /**
+             * @description When true, copy the latest saved place content (AssetVersionStatus.Any).
+             *     When false/omitted (default), prefer the latest published version.
+             */
+            anyLatestVersion?: boolean;
+        };
+        /** @description response for Roblox.UniversesApi.CreatePlaceOperationBase */
+        CreatePlaceOperationResponse: {
+            /** Format: int64 */
+            placeId?: number;
+        };
         /** @description The result of saving or publishing a place version. */
         CreatePlaceVersionOperationResponse: {
             /**
@@ -60120,6 +60973,18 @@ export interface components {
         CreateThumbnailPersonalizationRequest: {
             /** @description The homepage thumbnail identifiers to include in the configuration. Up to five are supported. */
             homepageThumbnailIds: string[];
+        };
+        /** @description request for Roblox.UniversesApi.CreateUniverseOperation */
+        CreateUniverseOperationRequest: {
+            /** Format: int64 */
+            templatePlaceId?: number;
+            isPublish?: boolean | null;
+        };
+        CreateUniverseOperationResponse: {
+            /** Format: int64 */
+            universeId?: number;
+            /** Format: int64 */
+            rootPlaceId?: number;
         };
         /** @description HTTP body for creating a creator-managed universe regex row. */
         CreateUniverseRegexHttpRequest: {
@@ -60212,6 +61077,10 @@ export interface components {
             creatorType: components['schemas']['CreatorType'];
             /** Format: int64 */
             creatorId: number;
+        };
+        CreatorAccountInfo: {
+            entityName: string;
+            taxId: components['schemas']['TaxId'];
         };
         /** @enum {string} */
         'CreatorAssetToolingApi.AssetType':
@@ -60344,6 +61213,24 @@ export interface components {
          * @enum {string}
          */
         'CreatorConfigsPublicApi.SortOrder': 'SORT_ORDER_ASCENDING' | 'SORT_ORDER_DESCENDING';
+        CreatorContactAddress: {
+            address1: string;
+            address2: string;
+            postalCode: string;
+            city: string;
+            state: string;
+            country: string;
+        };
+        CreatorContactInfo: {
+            contactType: components['schemas']['CreatorContactType'];
+            name: string;
+            email: string;
+            address: components['schemas']['CreatorContactAddress'];
+        };
+        /** @enum {string} */
+        CreatorContactType: 'invalid' | 'legal' | 'billing' | 'invoicing';
+        /** @enum {string} */
+        CreatorInvoiceReadinessRequirement: 'invalid' | 'accountInfo' | 'invoicingContact';
         /** @description Model representing a creator. */
         CreatorModelV2: {
             /**
@@ -61517,6 +62404,16 @@ export interface components {
              */
             destinationAssetId: number;
         };
+        /**
+         * @description Polymorphic bottom-grid descriptor. On the wire it is one of:
+         *     <list type="bullet"><item>`"none"` — no bottom grid</item><item>`{ "swimlane": { ... } }` — swimlane-driven grid</item><item>`{ "categoryPath": "..." }` — plain categoryPath search grid</item></list>
+         */
+        DefaultGrid: {
+            /** @description The swimlane used as the bottom slot, when set. */
+            swimlane?: components['schemas']['HomeSwimlaneRef'] | null;
+            /** @description The categoryPath for a plain search grid (no swimlane). */
+            categoryPath?: string | null;
+        } | null;
         /** @description Insight for default icon. */
         DefaultIconInsight: {
             isDefaultIcon?: boolean;
@@ -61683,6 +62580,28 @@ export interface components {
              */
             readId?: string | null;
         };
+        Discount: {
+            discountCampaign?: string | null;
+            /** Format: float */
+            robuxDiscountPercentage?: number | null;
+            /** Format: int64 */
+            robuxDiscountAmount?: number | null;
+            localizedDiscountAttribution?: string | null;
+        };
+        DiscountInformation: {
+            /** Format: int64 */
+            originalPrice?: number;
+            /** Format: int64 */
+            totalAmountSaved?: number;
+            discounts?: components['schemas']['Discount'][] | null;
+        };
+        /** @description Display properties for thumbnail customization */
+        DisplayProperties: {
+            backgroundType?: string | null;
+            backgroundValue?: string | null;
+            /** Format: int64 */
+            emoteAssetId?: number | null;
+        };
         /**
          * @description This resource represents a long-running operation that is the result of a
          *     network API call.
@@ -61728,6 +62647,13 @@ export interface components {
         DraftHashResponse: {
             /** @description The hash of the draft for concurrency control. */
             draftHash?: string | null;
+        };
+        /** @description Result of a single eligibility check evaluated against a previewed avatar look. */
+        EligibilityCheck: {
+            /** @description The type of eligibility check, such as marketplace discoverability. */
+            checkType?: string | null;
+            /** @description Whether the look satisfies this eligibility check. */
+            isDiscoverable?: boolean;
         };
         /**
          * @description A type of eligibility requirement.
@@ -61850,7 +62776,7 @@ export interface components {
         /** @description error log detail */
         ErrorLogDetail: {
             /** @description The message hash id for this log detail. */
-            id?: string | null;
+            id: string | null;
             /** @description The logSeverity of the log */
             logSeverity?: string | null;
             /** @description The source of the log */
@@ -61858,7 +62784,7 @@ export interface components {
             os?: string | null;
             platform?: string | null;
             /** @description The message of the error log */
-            message?: string | null;
+            message: string | null;
             /** @description The stack trace of the error log. This might be not available */
             stacktrace?: string | null;
             /**
@@ -62400,6 +63326,8 @@ export interface components {
              */
             sourceAssetVersionNumber?: number | null;
         };
+        /** @enum {string} */
+        FailureReason: 'invalid' | 'invalidInput' | 'internalError' | 'notFound' | 'unauthorized';
         /** @description An attribute of the feature. */
         FeatureAttribute: {
             key?: string;
@@ -63060,6 +63988,9 @@ export interface components {
             /** @description The reason this child is accessed by the parent (relationship metadata from the dependency record). */
             accessReason?: components['schemas']['ChildAccessReason'] | null;
         };
+        GetAudioMetadataResponse: {
+            audioMetadataResults?: components['schemas']['AudioMetadataResult'][];
+        };
         GetBenchmarkScorecardResponse: {
             /**
              * @deprecated
@@ -63127,6 +64058,18 @@ export interface components {
             /** @description Represents metadata for the review submission form, including disclaimers and button labels. */
             metadata?: components['schemas']['Metadata'] | null;
         };
+        GetCreatorAccountInfoResponse: {
+            creatorAccountInfo?: components['schemas']['CreatorAccountInfo'] | null;
+        };
+        GetCreatorContactResponse: {
+            creatorContact?: components['schemas']['CreatorContactInfo'] | null;
+        };
+        GetCreatorInvoiceReadinessResponse: {
+            isReady: boolean;
+            hasAccountInfo: boolean;
+            hasInvoicingContact: boolean;
+            missingRequirements: components['schemas']['CreatorInvoiceReadinessRequirement'][];
+        };
         GetDashboardResponse: {
             /** @description CustomDashboard is the full dashboard response shape. */
             dashboard?: components['schemas']['CustomDashboard'] | (never | null);
@@ -63182,6 +64125,38 @@ export interface components {
         GetInstanceMetadata: Record<string, never>;
         GetLatestTransferRequest: {
             resource: components['schemas']['Resource'];
+        };
+        /** @description The response contract for GetLiveEvents operation. */
+        GetLiveEventsResponse: {
+            /**
+             * Format: int64
+             * @description The total amount of events that were found.
+             */
+            totalSize?: number;
+            /** @description The token to get the next page of data. */
+            nextPageToken?: string | null;
+            /** @description The analytics events. */
+            analyticsEvent?: components['schemas']['AnalyticsEvent'][] | null;
+        };
+        /** @description Response for a single GET look detail */
+        GetLookDetailResponseV2: {
+            /** @description Look complete with details required for purchase. */
+            look?: components['schemas']['LookDetailV2'] | null;
+            /**
+             * Format: int32
+             * @description Error code, if failed.
+             */
+            errorCode?: number | null;
+            /** @description Error description, if failed. */
+            errorDescription?: string | null;
+            /** @description Warning messages, if any. */
+            warnings?: components['schemas']['LookApi.ErrorResponse'][] | null;
+        };
+        /** @description A page of looks that a user or group created. */
+        GetLooksByCuratorResponse: {
+            data?: components['schemas']['PagedLook'][] | null;
+            nextCursor?: string | null;
+            previousCursor?: string | null;
         };
         /** @description Response to get matchmaking customization feature flags. */
         GetMatchmakingCustomizationFeatureFlagsResponse: {
@@ -63321,6 +64296,11 @@ export interface components {
             /** @description The status of the game update. */
             updateStatusList: components['schemas']['GameUpdateStatus'][] | null;
         };
+        /** @description model for voting. */
+        GetVoteResponse: {
+            /** @description Gets or sets user vote. */
+            userVote?: boolean | null;
+        } | null;
         'Google.Protobuf.WellKnownTypes.Any': {
             typeUrl?: string | null;
             value?: number[] | null;
@@ -64006,6 +64986,42 @@ export interface components {
             type?: 'User' | 'Group' | 'Experience';
             name?: string;
         };
+        /**
+         * @description All Head Shapes that are supported with swappable Dynamic Heads.
+         * @enum {string}
+         */
+        HeadShape:
+            | 'Invalid'
+            | 'Default'
+            | 'Blockhead'
+            | 'Cheeks'
+            | 'Chiseled'
+            | 'ClassicFemaleV2'
+            | 'ClassicMaleV2'
+            | 'CoolThing'
+            | 'EraserHead'
+            | 'FatHead'
+            | 'FlatTop'
+            | 'GoldenKorbloxGeneral'
+            | 'GoldenMrRobot'
+            | 'KnightOfChivalry'
+            | 'KnightOfCourage'
+            | 'ManHead'
+            | 'MercilessNinja'
+            | 'MrToilet'
+            | 'Narrow'
+            | 'NeoClassicFemaleV2'
+            | 'NeoClassicMaleV2'
+            | 'Paragon'
+            | 'Peabrain'
+            | 'Perfection'
+            | 'Roll'
+            | 'Roundy'
+            | 'RoxBox'
+            | 'StrongJaw'
+            | 'TheEngineer'
+            | 'Trim'
+            | 'WomanHead';
         Hold: {
             /** Format: int64 */
             holdId: number;
@@ -64021,6 +65037,71 @@ export interface components {
         };
         /** @enum {string} */
         HoldState: 'Invalid' | 'Pending' | 'Canceled' | 'Accepted' | 'Completed' | 'Rejected' | 'Timedout' | 'Failed';
+        /** @description A reference to a curated swimlane row by name. */
+        HomeSwimlaneRef: {
+            /** @description The swimlane identifier (e.g. `trending`, `priced`). */
+            name?: string | null;
+            /**
+             * @description Human-readable row title. Localized server-side via the same
+             *     `HomeView.*` keys as v1 home sections when a translation exists;
+             *     otherwise the authored value is returned as-is.
+             */
+            displayName?: string | null;
+            /**
+             * @description Optional override for the parent node's `categoryPath` when resolving
+             *     this swimlane's search scope (e.g. root-level Model swimlanes use
+             *     `models` instead of inheriting the synthetic root).
+             */
+            overrideCategoryPath?: string | null;
+            /** @description The resolved effective `categoryPath` for this swimlane. */
+            categoryPath?: string | null;
+        } | null;
+        /**
+         * @description A single node in the v2 frontend taxonomy tree
+         *     (`Resources/SubcategoriesTaxonomyV2.jsonc`). The top-level object in
+         *     that file is this node (the synthetic landing-page root); descendants use
+         *     the same shape. Deserialized at startup and serialized back out on
+         *     `GET v2/home/configuration`.
+         */
+        HomeTaxonomyNode: {
+            /**
+             * @description Human-readable label. Localized server-side when a translation exists,
+             *     otherwise the authored value is returned as-is.
+             */
+            displayName?: string | null;
+            /**
+             * @description Taxonomy slug the frontend passes back to search APIs. Present on every
+             *     node except the synthetic root.
+             */
+            categoryPath?: string | null;
+            /**
+             * @description How children render on this node's page (e.g. `childSwimlanes`,
+             *     `chipCarousels`, `chipGrid`). Omitted when there is no per-child rendering.
+             */
+            layout?: string | null;
+            /**
+             * @description When `true` (default), direct children render as a top navigation row
+             *     (e.g. store Categories, 3D subcategory chips). Set `false` on nodes
+             *     like Audio where child sections render inline instead.
+             * @default true
+             */
+            showChildCategoryRow: boolean;
+            /** @description Ordered list of curated swimlane rows rendered above the bottom grid. */
+            swimlanes?: components['schemas']['HomeSwimlaneRef'][] | null;
+            /**
+             * @description What fills the bottom infinite-grid slot. Either the literal
+             *     `"none"` or a `{ "swimlane": { "name": "..." } }` object;
+             *     omitted means an implicit categoryPath search.
+             */
+            defaultGrid?: components['schemas']['DefaultGrid'] | null;
+            /** @description Ordered list of child nodes. */
+            children?: components['schemas']['HomeTaxonomyNode'][] | null;
+            /**
+             * @description Optional tile image injected from Toolbox.Service.Settings.SubcategoryThumbnails
+             *     (same source as v1 home config). Omitted when no override exists.
+             */
+            thumbnail?: components['schemas']['SubcategoryThumbnail'] | null;
+        } | null;
         /** @description A homepage thumbnail associated with a universe. */
         HomepageThumbnail: {
             /** @description The unique identifier of the homepage thumbnail. */
@@ -64031,7 +65112,7 @@ export interface components {
              */
             assetId: number;
             /** @description The moderation status of the thumbnail's image asset. */
-            moderationStatus: components['schemas']['ModerationStatus'];
+            moderationStatus: components['schemas']['ThumbnailPersonalizationApi.ModerationStatus'];
             /** @description Indicates whether the thumbnail belongs to an active personalization configuration. */
             personalizedConfigStatus: components['schemas']['PersonalizedConfigStatus'];
             /** @description The availability status of the homepage thumbnail. */
@@ -64987,6 +66068,160 @@ export interface components {
          * @enum {integer}
          */
         LogSeverity: 0 | 1 | 2 | 3;
+        /** @description Creator of an asset or bundle, curator of a look / avatar. */
+        'LookApi.Creator': {
+            /** @description Type of creator, user or group. */
+            type?: components['schemas']['LookApi.CreatorType'];
+            /** Format: int64 */
+            id?: number;
+            name?: string | null;
+            hasVerifiedBadge?: boolean;
+        };
+        /**
+         * @description Type of creator, user or group.
+         * @enum {string}
+         */
+        'LookApi.CreatorType': 'Invalid' | 'User' | 'Group';
+        /** @description Response model that contains error with some descriptive message. */
+        'LookApi.ErrorResponse': {
+            /**
+             * Format: int32
+             * @description Error code, if failed.
+             */
+            errorCode?: number | null;
+            /** @description Error description, if failed. */
+            errorDescription?: string | null;
+            /** @description Warning messages, if any. */
+            warnings?: components['schemas']['LookApi.ErrorResponse'][] | null;
+        };
+        /** @description This represents the individual assets that are part of a bundle which is included in a look. */
+        LookBundleItem: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int32 */
+            assetType?: number;
+            isIncluded?: boolean;
+            /** @description How the asset is layered and fitted on the avatar. */
+            meta?: components['schemas']['AvatarAssetMeta'] | null;
+            supportsHeadShapes?: boolean | null;
+        };
+        /** @description Look complete with details required for purchase. */
+        LookDetailV2: {
+            /** @description ID of the look, as a string. */
+            lookId?: string | null;
+            /** @description The assets and bundles in this look. */
+            items?: components['schemas']['LookItemDetailV2'][] | null;
+            /** @description The curator of the look. */
+            curator?: components['schemas']['LookApi.Creator'] | null;
+            /**
+             * Format: int64
+             * @description How much the entire look would cost if user did not own a single item within the look.
+             */
+            totalValue?: number;
+            /**
+             * Format: int64
+             * @description Total price in Robux.
+             *     How much the entire look would cost for this particular user who may own certain assets within the look.
+             */
+            totalPrice?: number;
+            /**
+             * Format: int64
+             * @description How many users favorited this item
+             */
+            favoriteCount?: number;
+            /** @description Avatar properties of the look. */
+            avatarProperties?: components['schemas']['AvatarProperties'] | null;
+            /**
+             * Format: date-time
+             * @description Time in UTC the look was created.
+             */
+            createdTime?: string;
+            /**
+             * Format: date-time
+             * @description Time in UTC the look was last updated.
+             */
+            updatedTime?: string;
+            /** @description Type of the look. */
+            lookType?: components['schemas']['LookType'];
+            /** @description Moderation status of the look. */
+            moderationStatus?: components['schemas']['ModerationStatus'];
+            /** @description Name of the look, localized. */
+            name?: string | null;
+            /** @description Description of the look, localized. */
+            description?: string | null;
+            /** @description Display properties for thumbnail rendering. */
+            displayProperties?: components['schemas']['DisplayProperties'] | null;
+            /**
+             * Format: int64
+             * @description The experience (universe) a makeup look was created in. Null for other looks.
+             */
+            creatingUniverseId?: number | null;
+            /**
+             * Format: int64
+             * @description Root place ID of the experience a makeup look was created in, for linking to it
+             *     (https://www.roblox.com/games/{rootPlaceId}). Null for other looks, or when it can't be found.
+             */
+            rootPlaceId?: number | null;
+            /**
+             * @description Display name of the experience a makeup look was created in. Null for other looks, or when it
+             *     can't be found.
+             */
+            universeName?: string | null;
+            /**
+             * Format: int64
+             * @description The outfit id associated with this look.
+             */
+            outfitId?: number | null;
+        };
+        /** @description Request model for favoriting/unfavoriting a look */
+        LookFavoriteRequest: {
+            /**
+             * Format: int64
+             * @description The look id
+             */
+            id?: number;
+            /** @description Look type */
+            lookType?: components['schemas']['LookType'];
+        };
+        /** @description Whether the signed-in user has favorited the look. */
+        LookFavoriteResponse: {
+            isFavorited?: boolean;
+        };
+        /** @description An asset that is part of a look, complete with details required for purchase. */
+        LookItemDetailV2: {
+            /** Format: int64 */
+            id?: number;
+            name?: string | null;
+            description?: string | null;
+            /** Format: int64 */
+            priceInRobux?: number | null;
+            /** @description Discount details for the price shown in PriceInRobux. */
+            discountInformation?: components['schemas']['DiscountInformation'] | null;
+            collectibleItemId?: string | null;
+            collectibleProductId?: string | null;
+            isPurchasable?: boolean;
+            /** Format: int32 */
+            quantityOwned?: number;
+            /** Format: int32 */
+            assetType?: number | null;
+            /** Format: int32 */
+            bundleType?: number | null;
+            /** @description Creator of an asset or bundle, curator of a look / avatar. */
+            creator?: components['schemas']['LookApi.Creator'] | null;
+            assetsInBundle?: components['schemas']['LookBundleItem'][] | null;
+            noPriceStatus?: components['schemas']['NoPriceStatus'] | null;
+            itemRestrictions?: components['schemas']['CatalogItemRestriction'][] | null;
+            itemType?: string | null;
+            /** @description How the asset is layered and fitted on the avatar. */
+            meta?: components['schemas']['AvatarAssetMeta'] | null;
+            supportsHeadShapes?: boolean | null;
+            /** @description Timed options for the item. */
+            timedOptions?: components['schemas']['TimedOptionForHydration'][] | null;
+            /** @description True when the item is Roblox Plus exclusive. Omitted otherwise. */
+            isPlusExclusive?: boolean | null;
+        };
+        /** @enum {string} */
+        LookType: 'Invalid' | 'Outfit' | 'Avatar' | 'Makeup' | 'AvatarMoment';
         /** @description Evidence for low end Android crash rate insights. */
         LowEndAndroidCrashRateEvidence: {
             /**
@@ -66095,11 +67330,8 @@ export interface components {
          * @enum {string}
          */
         ModerationState: 'Unspecified' | 'Reviewing' | 'Rejected' | 'Approved';
-        /**
-         * @description The moderation status of a homepage thumbnail's image asset.
-         * @enum {string}
-         */
-        ModerationStatus: 'Reviewing' | 'Rejected' | 'Approved' | 'Unspecified';
+        /** @enum {string} */
+        ModerationStatus: 'Invalid' | 'Pending' | 'Moderated' | 'Approved';
         Money: {
             currencyCode?: string | null;
             quantity?: components['schemas']['Decimal'] | null;
@@ -66213,6 +67445,8 @@ export interface components {
             /** @description The data of the response. */
             data?: components['schemas']['MyPrivateServersData'][] | null;
         };
+        /** @enum {string} */
+        NoPriceStatus: 'Free' | 'OffSale' | 'NoResellers' | 'InExperience' | 'ContentDeleted';
         /**
          * Format: string
          * @enum {string}
@@ -66570,6 +67804,61 @@ export interface components {
             message?: string | null;
             /** @description Field on which model validation failed. */
             field?: string | null;
+        };
+        /** @description A look as returned by the list endpoints, with fewer details than a full look. */
+        PagedLook: {
+            /** @description ID of the look, as a string. */
+            lookId?: string | null;
+            /** @description Moderation status of the look. */
+            moderationStatus?: components['schemas']['ModerationStatus'];
+            /** @description Display properties for thumbnail rendering. */
+            displayProperties?: components['schemas']['DisplayProperties'] | null;
+            /** @description Type of the look. */
+            lookType?: components['schemas']['LookType'];
+            /**
+             * @description The assets in this look.
+             *     The assets that are part of bundles will not appear here.
+             */
+            assets?: components['schemas']['PagedLookItem'][] | null;
+            /** @description The bundles in this look. */
+            bundles?: components['schemas']['PagedLookItem'][] | null;
+            /**
+             * Format: int64
+             * @description How much the entire look would cost if user did not own a single item within the look.
+             */
+            totalValue?: number | null;
+            /** @description Name of the look, localized. */
+            name?: string | null;
+            /**
+             * Format: date-time
+             * @description Time in UTC the look was created.
+             */
+            createdTime?: string;
+            /**
+             * Format: date-time
+             * @description Time in UTC the look was last updated.
+             */
+            updatedTime?: string;
+            /**
+             * Format: int64
+             * @description The outfit id associated with this look.
+             */
+            outfitId?: number | null;
+            /**
+             * @description Whether this look passes the free-avatar link validation (asset/bundle creatorship,
+             *     no limited items, not moderated) for a given target universe. Populated only when the
+             *     caller supplies a universe id; otherwise
+             *     `null` (not evaluated).
+             */
+            eligibleForFreeAvatar?: boolean | null;
+        };
+        /** @description An asset or bundle in a look. */
+        PagedLookItem: {
+            /**
+             * Format: int64
+             * @description ID of the item, an asset or a bundle.
+             */
+            id?: number;
         };
         /** @description Paginated response for v3 LIST. Page tokens are null at the collection boundaries. */
         PaginatedGameEventsResponse: {
@@ -67609,6 +68898,55 @@ export interface components {
             /** @description Ordered list of video preview asset ids. */
             videoPreviewAssets?: number[] | null;
         } | null;
+        /** @description A look that hasn't been created, as returned by the preview endpoints. */
+        PreviewAvatar: {
+            /**
+             * Format: int64
+             * @description How much the entire look would cost if user did not own a single item within the look.
+             */
+            totalValue?: number;
+            /**
+             * Format: int64
+             * @description Total price in Robux.
+             *     How much the entire look would cost for this particular user who may own certain assets within the look.
+             */
+            totalPrice?: number;
+            /** @description The assets and bundles in this look. */
+            items?: components['schemas']['LookItemDetailV2'][] | null;
+        };
+        /** @description Response model for preview avatar endpoint. */
+        PreviewAvatarResponse: {
+            /** @description The top level avatar that is supposed to be previewed. */
+            look?: components['schemas']['PreviewAvatar'] | null;
+            /**
+             * @description Eligibility checks evaluated for the previewed look (e.g. marketplace discoverability).
+             *     Only returned for some Studio previews.
+             */
+            eligibilityChecks?: components['schemas']['EligibilityCheck'][] | null;
+            /**
+             * Format: int32
+             * @description Error code, if failed.
+             */
+            errorCode?: number | null;
+            /** @description Error description, if failed. */
+            errorDescription?: string | null;
+            /** @description Warning messages, if any. */
+            warnings?: components['schemas']['LookApi.ErrorResponse'][] | null;
+        };
+        /** @description Request model for preview avatar endpoint */
+        PreviewLookRequest: {
+            /** @description The assets in the look. */
+            assets?: components['schemas']['AvatarAsset'][] | null;
+            /** @description The look type. */
+            lookType?: string | null;
+            /** @description The validation type. */
+            validationType?: components['schemas']['ValidationType'];
+            /**
+             * Format: int64
+             * @description Group the look is for, if any.
+             */
+            groupId?: number | null;
+        };
         PreviewVideo: {
             /** @description Whether the experience has a preview video eligible to be shown. */
             available: boolean;
@@ -68055,6 +69393,11 @@ export interface components {
             /** @description True if publishing is allowed */
             isAllowed?: boolean;
         };
+        /** @description Request model for preview avatar endpoint */
+        PurchaseDetailsRequest: {
+            /** @description The assets in the look. */
+            assets?: components['schemas']['AvatarAsset'][] | null;
+        };
         /** @description QueryBenchmarkResult is the response object for the benchmark query. */
         QueryBenchmarkResult: {
             /** @description The benchmark series, one per percentile. */
@@ -68123,9 +69466,9 @@ export interface components {
              * @description The exclusive end of the query time range. Any UTC offset is accepted; results are always bucketed in UTC.
              */
             endTime: string;
-            /** @description The dimensions to group results by. Each entry is a single dimension name. */
+            /** @description The dimensions to group results by. Each entry is a single dimension name. Filter-only dimensions (such as FunnelName, CustomEventName, and CurrencyType) cannot be used in breakdown and return 400; pass them in filter instead, and use the universe dimension-values endpoint to discover available values. */
             breakdown?: string[];
-            /** @description Filters to apply to the query. */
+            /** @description Filters to apply to the query. Filter-only dimensions (such as FunnelName, CustomEventName, and CurrencyType) must be specified here rather than in breakdown. */
             filter?: components['schemas']['QueryFilter'][];
             /**
              * Format: int32
@@ -68421,6 +69764,11 @@ export interface components {
             | 'RECOMMENDATION_TYPE_EXTENDED_SERVICES_VIDEO'
             | 'RECOMMENDATION_TYPE_VIEW_ADS_ACQUISITION_METRICS';
         /**
+         * @description The event type to use as filter for API requests.
+         * @enum {string}
+         */
+        RecommendedEventType: 'Invalid' | 'EconomyEvents' | 'ProgressionEvents' | 'CustomEvents' | 'JourneyEvents';
+        /**
          * @description RegexOperation defines the operation type for a regex pattern, such as whether to ignore matching logs or to group them under a specific output.
          * @enum {string}
          */
@@ -68650,6 +69998,12 @@ export interface components {
             | 'SocialLinkCreate'
             | 'SocialLinkView'
             | 'NoPublishedVersion';
+        /** @enum {string} */
+        ResultStatus:
+            | 'RESULT_STATUS_INVALID'
+            | 'RESULT_STATUS_AVAILABLE'
+            | 'RESULT_STATUS_FAILED'
+            | 'RESULT_STATUS_DENIED';
         /** @description The data definition for retention power curve signal. */
         RetentionPowerCurveData: {
             /** @description The parameters used to fit a power curve. */
@@ -70524,6 +71878,15 @@ export interface components {
         'Roblox.Api.Avatar.Models.V4.Request.CreateOutfitDefinitionRequestV4': {
             outfitDefinition?: components['schemas']['Roblox.Api.Avatar.Models.V4.UpdateOutfitDefinition'];
         };
+        /** @description Request body for pinning or unpinning an outfit. */
+        'Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4': {
+            /** @description Universe the outfit is pinned in. */
+            universeId?: string;
+            /** @description Outfit to pin or unpin. */
+            outfitId?: string;
+            /** @description Current pin, when the caller wants a compare-and-swap. */
+            oldOutfitId?: string;
+        };
         /** @description Request model for updating an avatar definition (V4). */
         'Roblox.Api.Avatar.Models.V4.Request.UpdateAvatarDefinitionRequestV4': {
             /** @description The list of data needed to be updated. */
@@ -70568,6 +71931,10 @@ export interface components {
             unwornAssets?: components['schemas']['Roblox.Api.Avatar.Models.AssetModelV2'][];
             /** @description Background assets that could not be applied. */
             invalidBackground?: components['schemas']['Roblox.Api.Avatar.Models.InvalidBackgroundResponse'][];
+        };
+        /** @description Pinned outfit for a universe, or null when nothing is pinned. */
+        'Roblox.Api.Avatar.Models.V4.Response.PinnedOutfitResponseV4': {
+            pinned_outfit?: components['schemas']['Roblox.Api.Avatar.Models.V4.OutfitDefinition'];
         };
         /** @description Response model for update avatar (V4). */
         'Roblox.Api.Avatar.Models.V4.Response.UpdateAvatarDefinitionResponseV4': {
@@ -72114,6 +73481,19 @@ export interface components {
                 [key: string]: boolean;
             };
         };
+        /**
+         * @description The intended asset version state to transition to
+         *     (POST /v1/assets/{assetId}/versions/{versionNumber}:changeState).
+         *     Serialized as a string on the wire (e.g. "ASSET_VERSION_STATE_PUBLISHED"),
+         *     matching the Open Cloud AssetVersionState enum value names. Maps to
+         *     `Roblox.Assetscore.Shared.V1.AssetVersionState`.
+         * @enum {string}
+         */
+        'Roblox.AssetsManagement.AssetsUploadApi.AssetVersionState':
+            | 'ASSET_VERSION_STATE_UNSPECIFIED'
+            | 'ASSET_VERSION_STATE_DRAFT'
+            | 'ASSET_VERSION_STATE_PUBLISHED'
+            | 'ASSET_VERSION_STATE_REJECTED';
         'Roblox.Authentication.Api.Models.AccountLinkParameters': {
             /**
              * Format: int32
@@ -72451,11 +73831,6 @@ export interface components {
             /** Format: int64 */
             userId?: number;
             isPostRecovery?: boolean;
-            source?: string;
-        };
-        'Roblox.Authentication.Api.Models.Request.FinishPasskeyPreauthRegistrationRequest': {
-            sessionId?: string;
-            registrationResponse?: string;
             source?: string;
         };
         'Roblox.Authentication.Api.Models.Request.FinishPasskeyRegistrationRequest': {
@@ -73320,6 +74695,261 @@ export interface components {
             /** @description The timed options for the item. */
             timedOptions?: components['schemas']['Roblox.Catalog.Api.TimedOption'][];
         };
+        /** @description This is the beta (non game-engine) version of our SingleGetHydration model representing asset or bundle in marketplace. */
+        'Roblox.Catalog.Api.CatalogSearchDetailedCompleteResponseItemV2': {
+            /**
+             * Format: int64
+             * @description The rootPlaceId of the experience this asset was created in. Used by clients
+             *     to deeplink to the originating experience (https://www.roblox.com/games/{rootPlaceId}).
+             *     Null if not an in-experience creation, or if the universes-service lookup fell through.
+             */
+            rootPlaceId?: number;
+            /**
+             * @description The display name of the experience this asset was created in. Surfaced alongside
+             *     Roblox.Catalog.Api.CatalogSearchDetailedCompleteResponseItemV2.RootPlaceId for IEC attribution UIs. Null if not an in-experience
+             *     creation, or if the universes-service lookup fell through.
+             */
+            universeName?: string;
+            /**
+             * Format: date-time
+             * @description The UTC creation date-time of the asset or bundle.
+             */
+            itemCreatedUtc?: string;
+            /** @description The taxonomy ids and names for this item. */
+            taxonomy?: components['schemas']['Roblox.Catalog.Api.TaxonomyModel'][];
+            discountInformation?: components['schemas']['Roblox.Catalog.Api.DiscountInformation'];
+            /** @description @jtan 07/30/2026: A list of rendering-related properties that apply to this item. */
+            renderProperties?: (0 | 1 | 2 | 3)[];
+            license?: components['schemas']['Roblox.Catalog.Api.CollectibleLicense'];
+            /**
+             * Format: int64
+             * @description Id to pass into economy purchase api
+             *     userID of lowest private seller if resellable
+             *     Creator AgentID (deprecated) / CreatorTargetId otherwise.
+             */
+            expectedSellerId?: number;
+            /** @description Whether item is owned by user. */
+            owned?: boolean;
+            /** @description Whether item can be purchased. */
+            isPurchasable?: boolean;
+            /**
+             * Format: int64
+             * @description The universeId that this asset was created in, null if not an in-experience creation.
+             */
+            creatingUniverseId?: number;
+            /**
+             * Format: date-time
+             * @description If a user purchased timed option item, its expiration time.
+             */
+            expirationTime?: string;
+            /**
+             * Format: int64
+             * @description The Item Id.
+             */
+            id?: number;
+            /**
+             * Format: int32
+             * @description The Roblox.Catalog.Api.CatalogSearchDetailedResponseItem.ItemType item type. ['Asset' = 1, 'Bundle' = 2]
+             * @enum {integer}
+             */
+            itemType?: 1 | 2;
+            /**
+             * Format: int32
+             * @description The Roblox.Platform.Assets.AssetType serialized if item is an asset.
+             * @enum {integer}
+             */
+            assetType?:
+                | 1
+                | 2
+                | 3
+                | 4
+                | 5
+                | 6
+                | 7
+                | 8
+                | 9
+                | 10
+                | 11
+                | 12
+                | 13
+                | 16
+                | 17
+                | 18
+                | 19
+                | 21
+                | 22
+                | 24
+                | 25
+                | 26
+                | 27
+                | 28
+                | 29
+                | 30
+                | 31
+                | 32
+                | 33
+                | 34
+                | 35
+                | 37
+                | 38
+                | 39
+                | 40
+                | 41
+                | 42
+                | 43
+                | 44
+                | 45
+                | 46
+                | 47
+                | 48
+                | 49
+                | 50
+                | 51
+                | 52
+                | 53
+                | 54
+                | 55
+                | 56
+                | 59
+                | 60
+                | 61
+                | 62
+                | 63
+                | 64
+                | 65
+                | 66
+                | 67
+                | 68
+                | 69
+                | 70
+                | 71
+                | 72
+                | 73
+                | 74
+                | 75
+                | 76
+                | 77
+                | 78
+                | 79
+                | 80
+                | 81
+                | 82
+                | 83
+                | 84
+                | 85
+                | 86
+                | 87
+                | 88
+                | 89
+                | 90
+                | 91
+                | 92
+                | 93
+                | 94
+                | 95
+                | 96
+                | 97
+                | 98;
+            /**
+             * Format: int32
+             * @description The Roblox.Platform.Bundles.Core.BundleType serialized if item is a bundle.
+             * @enum {integer}
+             */
+            bundleType?: 1 | 2 | 3 | 4;
+            /** @description Gets or sets the property whether a bundle is recolorable or not. Not serialized for asset. */
+            isRecolorable?: boolean;
+            /** @description The item name. */
+            name?: string;
+            /** @description The item description. */
+            description?: string;
+            /**
+             * Format: int64
+             * @description The product id of corresponding item.
+             */
+            productId?: number;
+            /** @description The System.Collections.Generic.IEnumerable`1 contained in the bundle, serialized if item is a bundle. */
+            bundledItems?: components['schemas']['Roblox.Catalog.Api.BundleItemDetailModel'][];
+            /** @description The System.Collections.Generic.IEnumerable`1 if item has Roblox.Catalog.Api.CatalogItemStatus. */
+            itemStatus?: (1 | 2 | 7 | 8)[];
+            /** @description The System.Collections.Generic.IEnumerable`1 if item has Roblox.Catalog.Api.CatalogItemRestriction. */
+            itemRestrictions?: (1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9)[];
+            /** @description The verified status of a creator. */
+            creatorHasVerifiedBadge?: boolean;
+            /**
+             * Format: int32
+             * @description The Roblox.Catalog.Api.CatalogSearchDetailedResponseItem.CreatorType of the item's creator.
+             * @enum {integer}
+             */
+            creatorType?: 0 | 1 | 2;
+            /**
+             * Format: int64
+             * @description The creator id of the item's creator.
+             */
+            creatorTargetId?: number;
+            /** @description The creator name of the item's creator. */
+            creatorName?: string;
+            /**
+             * Format: int64
+             * @description The item's price.
+             */
+            price?: number;
+            /**
+             * Format: int64
+             * @description The item's lowest price, only if the item is resellable and there are resellers.
+             */
+            lowestPrice?: number;
+            /**
+             * Format: int64
+             * @description The item's lowest resale price, only if the item is resellable and there are resellers, including current user.
+             */
+            lowestResalePrice?: number;
+            /** @description The localized string item status if the item's price should not be displayed. */
+            priceStatus?: string;
+            /**
+             * Format: int64
+             * @description The number of items in stock, only if the item is resellable and is limitedEdition.
+             */
+            unitsAvailableForConsumption?: number;
+            /**
+             * Format: int64
+             * @description The number of times the item has been favorited.
+             */
+            favoriteCount?: number;
+            /**
+             * Format: date-time
+             * @description When the item will go off sale, if the item has an off deadline.
+             */
+            offSaleDeadline?: string;
+            /**
+             * @description The item's collectible item id.
+             *     It is an UUID if a item is collectible type. Otherwise, it is null.
+             */
+            collectibleItemId?: string;
+            /**
+             * Format: int64
+             * @description The collectible or limited-unique item's total quantity of unique instances.
+             */
+            totalQuantity?: number;
+            /**
+             * Format: int32
+             * @description The sale location type of the item. ['NotApplicable' = 0, 'ShopOnly' = 1, 'MyExperiencesOnly' = 2, 'ShopAndMyExperiences' = 3, 'ExperiencesById' = 4, 'ShopAndAllExperiences' = 5, 'ExperiencesDevApiOnly' = 6, 'ShopAndExperiencesById' = 7]
+             * @enum {integer}
+             */
+            saleLocationType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+            /** @description An indicator if the item has resellers or not (null if not resellable). */
+            hasResellers?: boolean;
+            /** @description An indicator if the item is off sale or not. */
+            isOffSale?: boolean;
+            /**
+             * Format: int32
+             * @description Quantity limit for how many instances a user can buy.
+             */
+            quantityLimitPerUser?: number;
+            /** @description Whether the item supports head shapes. */
+            supportsHeadShapes?: boolean;
+            /** @description The timed options for the item. */
+            timedOptions?: components['schemas']['Roblox.Catalog.Api.TimedOption'][];
+        };
         /**
          * @description Game-engine version of fully hydrated asset or bundle in catalog marketplace.
          *     Documented here: https://create.roblox.com/docs/reference/engine/classes/AvatarEditorService#SearchCatalog.
@@ -73792,6 +75422,11 @@ export interface components {
             /** @description Gets or sets whether the category is searchable in search bar. */
             isSearchable?: boolean;
         };
+        /** @description A model to represent CheckItemConfigurationAccess response. */
+        'Roblox.Catalog.Api.CheckItemConfigurationAccessResponse': {
+            /** @description Whether the user is allowed to access the item configuration. */
+            isAllowed?: boolean;
+        };
         'Roblox.Catalog.Api.CollectibleItemDetail': {
             collectibleItemId?: string;
             collectibleProductId?: string;
@@ -73923,6 +75558,13 @@ export interface components {
              * @description The Premium price for a catalog item.
              */
             premiumPriceInRobux?: number;
+        };
+        /**
+         * @description Response for recommendations endpoints
+         *     - Allows flexibility between returning an array of IDs, or an array of asset details.
+         */
+        'Roblox.Catalog.Api.RecommendationsArrayResponse': {
+            data?: unknown[];
         };
         /** @description SaleLocation information for a collectible item (asset or bundle). */
         'Roblox.Catalog.Api.SaleLocation': {
@@ -75486,11 +77128,6 @@ export interface components {
              *     inferring restriction from placeholder text.
              */
             isContentRestricted?: boolean;
-            /**
-             * @description How the experience was created, as reported by hydration (e.g. "build").
-             *     Omitted when hydration does not return a value.
-             */
-            creationSource?: string;
             /** @description Whether the experience has an official brand license, as reported by hydration. */
             isOfficiallyLicensed?: boolean;
             /** @description Whether the experience has a community (third-party) brand license, as reported by hydration. */
@@ -81980,6 +83617,21 @@ export interface components {
          * @enum {string}
          */
         SavesSortCategory: 'Name' | 'Creator' | 'Ratings' | 'TargetType' | 'DateSaved' | 'LastModified' | 'Price';
+        /** @description Body scale of the avatar. */
+        Scale: {
+            /** Format: double */
+            height?: number;
+            /** Format: double */
+            width?: number;
+            /** Format: double */
+            head?: number | null;
+            /** Format: double */
+            proportion?: number | null;
+            /** Format: double */
+            bodyType?: number | null;
+            /** Format: double */
+            depth?: number;
+        };
         Schedule: {
             /**
              * @description How long the campaign runs from startTime, in days. Must not exceed 3650 (about
@@ -82681,6 +84333,19 @@ export interface components {
              */
             isDynamic?: boolean | null;
         };
+        /**
+         * @description Data class representing a subcategory thumbnail
+         *     These property names are lower-case because obelix doesn't support DataContract/DataMember yet
+         */
+        SubcategoryThumbnail: {
+            /**
+             * Format: int64
+             * @description The asset id to use for the thumbnail image
+             */
+            assetId?: number;
+            /** @description The color to use for the background gradient, in hex format, ex: #FFFFFF */
+            backgroundColor?: string | null;
+        } | null;
         /** @enum {string} */
         SubjectType:
             | 'Invalid'
@@ -82866,6 +84531,10 @@ export interface components {
                 | 'UAC'
             )[];
         };
+        TaxId: {
+            type: components['schemas']['BrandPlatformApi.TaxIdType'];
+            id: string;
+        };
         /**
          * @description Type of the tax id.
          *     Maps to and should be kept up to date with
@@ -82962,6 +84631,11 @@ export interface components {
              */
             details?: Record<string, never>[];
         };
+        /**
+         * @description The moderation status of a homepage thumbnail's image asset.
+         * @enum {string}
+         */
+        'ThumbnailPersonalizationApi.ModerationStatus': 'Reviewing' | 'Rejected' | 'Approved' | 'Unspecified';
         /** @description A thumbnail personalization configuration. */
         ThumbnailPersonalizedConfig: {
             /** @description The unique identifier of the personalization configuration. */
@@ -83000,6 +84674,14 @@ export interface components {
             /** @default  */
             dimensionKey: string | null;
             values?: string[] | null;
+        };
+        /** @description Timed option for a hydrated avatar item. */
+        TimedOptionForHydration: {
+            /** Format: int32 */
+            days?: number;
+            /** Format: int64 */
+            price?: number;
+            discountInformation?: components['schemas']['DiscountInformation'] | null;
         };
         /** Format: date-time */
         Timestamp: string;
@@ -83888,6 +85570,13 @@ export interface components {
          *     `GetOperation` requests for UpdateInstance operations.
          */
         UpdateInstanceMetadata: Record<string, never>;
+        /** @description Request model for updating a look. */
+        UpdateLookRequest: {
+            /** @description Name of a look to update, otherwise empty. */
+            name?: string | null;
+            /** @description Description of a look to update, otherwise empty. */
+            description?: string | null;
+        };
         /** @description Request model for updating a PlayerAttributeDefinition. */
         UpdateMatchmakingPlayerAttributeDefinitionRequest: {
             /** @description Id of the attribute to update. */
@@ -84005,7 +85694,7 @@ export interface components {
              */
             assetId?: number;
             /** @description The moderation status of the uploaded image asset. */
-            moderationStatus?: components['schemas']['ModerationStatus'];
+            moderationStatus?: components['schemas']['ThumbnailPersonalizationApi.ModerationStatus'];
         };
         /** @description The operations created for uploaded homepage thumbnail files. */
         UploadThumbnailsResponse: {
@@ -84023,6 +85712,18 @@ export interface components {
                 [key: string]: components['schemas']['UploadThumbnailStatus'];
             };
         };
+        UpsertCreatorAccountInfoRequest: {
+            creatorType: components['schemas']['BrandPlatformApi.CreatorType'];
+            creatorId: string;
+            accountInfo: components['schemas']['CreatorAccountInfo'];
+        };
+        UpsertCreatorAccountInfoResponse: Record<string, never>;
+        UpsertCreatorContactRequest: {
+            creatorType: components['schemas']['BrandPlatformApi.CreatorType'];
+            creatorId: string;
+            contactInfo: components['schemas']['CreatorContactInfo'];
+        };
+        UpsertCreatorContactResponse: Record<string, never>;
         /** @description Represents any registered user of Roblox. */
         User: {
             /**
@@ -84425,6 +86126,8 @@ export interface components {
             isValid: boolean | null;
             validationIssues?: components['schemas']['CustomDashboardValidationIssue'][] | null;
         };
+        /** @enum {string} */
+        ValidationType: 'default' | 'filterUnsupportedTypes';
         Value: {
             /**
              * Format: string
@@ -84786,6 +86489,12 @@ export interface components {
             content: {
                 'application/json': components['schemas']['Roblox.AccountSettings.Api.UpdateEmailRequest'];
                 'text/json': components['schemas']['Roblox.AccountSettings.Api.UpdateEmailRequest'];
+            };
+        };
+        'Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4': {
+            content: {
+                'application/json': components['schemas']['Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4'];
+                'text/json': components['schemas']['Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4'];
             };
         };
         'Roblox.Api.Develop.Models.PlaceConfigurationModel': {
@@ -87593,6 +89302,12 @@ export interface operations {
                 maxPageSize?: number;
                 /** @description A token for pagination. The value is obtained from a previous request and allows for retrieving the next page of asset versions. */
                 pageToken?: string;
+                /**
+                 * @description This field may be set in order to filter the asset versions returned.
+                 *
+                 *     Supports the following subset of CEL:
+                 *     * Only `published == true` is supported (`published == false` and single `=` are not supported).
+                 */
                 filter?: string;
             };
             header?: never;
@@ -87676,6 +89391,63 @@ export interface operations {
             };
             /** @description Asset or Asset Version not found. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AssetsUploadApi.Status'];
+                };
+            };
+        };
+    };
+    Assets_ChangeAssetVersionState: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assetId: number;
+                versionNumber: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['ChangeAssetVersionStateRequest'];
+                'application/json': components['schemas']['ChangeAssetVersionStateRequest'];
+                'text/json': components['schemas']['ChangeAssetVersionStateRequest'];
+                'application/*+json': components['schemas']['ChangeAssetVersionStateRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Operation'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AssetsUploadApi.Status'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AssetsUploadApi.Status'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -88183,6 +89955,400 @@ export interface operations {
                     'text/plain': components['schemas']['AssetsUploadApi.Status'];
                     'application/json': components['schemas']['AssetsUploadApi.Status'];
                     'text/json': components['schemas']['AssetsUploadApi.Status'];
+                };
+            };
+        };
+    };
+    BrandMetadata_GetCreatorAccountInfo: {
+        parameters: {
+            query?: {
+                CreatorId?: string;
+                CreatorType?: components['schemas']['BrandPlatformApi.CreatorType'];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetCreatorAccountInfoResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    BrandMetadata_UpsertCreatorAccountInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['UpsertCreatorAccountInfoRequest'];
+                'application/json': components['schemas']['UpsertCreatorAccountInfoRequest'];
+                'text/json': components['schemas']['UpsertCreatorAccountInfoRequest'];
+                'application/*+json': components['schemas']['UpsertCreatorAccountInfoRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UpsertCreatorAccountInfoResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    BrandMetadata_GetCreatorContactInfo: {
+        parameters: {
+            query: {
+                creatorType: components['schemas']['BrandPlatformApi.CreatorType'];
+                creatorId: string;
+                contactType: components['schemas']['CreatorContactType'];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetCreatorContactResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    BrandMetadata_UpsertCreatorContact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['UpsertCreatorContactRequest'];
+                'application/json': components['schemas']['UpsertCreatorContactRequest'];
+                'text/json': components['schemas']['UpsertCreatorContactRequest'];
+                'application/*+json': components['schemas']['UpsertCreatorContactRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UpsertCreatorContactResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    BrandMetadata_GetCreatorInvoiceReadiness: {
+        parameters: {
+            query?: {
+                CreatorId?: string;
+                CreatorType?: components['schemas']['BrandPlatformApi.CreatorType'];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetCreatorInvoiceReadinessResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BrandPlatformApi.ErrorResponse'];
                 };
             };
         };
@@ -92829,6 +94995,33 @@ export interface operations {
             };
         };
     };
+    LiveStats_GetLiveEvents: {
+        parameters: {
+            query: {
+                /** @description Required. One of EconomyEvents, ProgressionEvents, CustomEvents, or JourneyEvents. */
+                eventType: components['schemas']['RecommendedEventType'];
+                pageSize?: number;
+                pageToken?: string;
+            };
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetLiveEventsResponse'];
+                };
+            };
+        };
+    };
     Datastores_ListDatastoresAsync: {
         parameters: {
             query?: {
@@ -93932,6 +96125,590 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['UniverseRegexMutationHttpResponse'];
+                };
+            };
+        };
+    };
+    Look_GetLooksByGroupCuratorAndType: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+                isPrevious?: boolean;
+                universeId?: number;
+            };
+            header?: never;
+            path: {
+                curatorGroupIdString: string;
+                lookType: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetLooksByCuratorResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    Look_CreateLook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateLookRequest'];
+                'application/json': components['schemas']['CreateLookRequest'];
+                'text/json': components['schemas']['CreateLookRequest'];
+                'application/*+json': components['schemas']['CreateLookRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreateLookResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    Look_CreateLookFavorite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The look to add to favorites. */
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['LookFavoriteRequest'];
+                'application/json': components['schemas']['LookFavoriteRequest'];
+                'text/json': components['schemas']['LookFavoriteRequest'];
+                'application/*+json': components['schemas']['LookFavoriteRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['LookFavoriteResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    Look_DeleteLookFavorite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The look to remove from favorites. */
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['LookFavoriteRequest'];
+                'application/json': components['schemas']['LookFavoriteRequest'];
+                'text/json': components['schemas']['LookFavoriteRequest'];
+                'application/*+json': components['schemas']['LookFavoriteRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['LookFavoriteResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    Look_PreviewLook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['PreviewLookRequest'];
+                'application/json': components['schemas']['PreviewLookRequest'];
+                'text/json': components['schemas']['PreviewLookRequest'];
+                'application/*+json': components['schemas']['PreviewLookRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PreviewAvatarResponse'];
+                };
+            };
+        };
+    };
+    Look_PurchaseDetails: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['PurchaseDetailsRequest'];
+                'application/json': components['schemas']['PurchaseDetailsRequest'];
+                'text/json': components['schemas']['PurchaseDetailsRequest'];
+                'application/*+json': components['schemas']['PurchaseDetailsRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PurchaseDetailsRequest'];
+                };
+            };
+        };
+    };
+    Look_DeleteAvatar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lookId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    Look_UpdateLook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lookId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['UpdateLookRequest'];
+                'application/json': components['schemas']['UpdateLookRequest'];
+                'text/json': components['schemas']['UpdateLookRequest'];
+                'application/*+json': components['schemas']['UpdateLookRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    Look_GetFavoriteLook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lookId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['LookFavoriteResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    Look_GetLooksByCurator: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+                isPrevious?: boolean;
+            };
+            header?: never;
+            path: {
+                curatorUserIdString: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetLooksByCuratorResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    Look_GetLooksByCuratorAndType: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+                isPrevious?: boolean;
+                universeId?: number;
+            };
+            header?: never;
+            path: {
+                curatorUserIdString: string;
+                lookType: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetLooksByCuratorResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    LookV2_GetLookDetailByOutfitIdV2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                outfitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetLookDetailResponseV2'];
+                };
+            };
+        };
+    };
+    LookV2_GetLookDetailV2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lookId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetLookDetailResponseV2'];
                 };
             };
         };
@@ -98332,6 +101109,31 @@ export interface operations {
             };
         };
     };
+    Toolbox_GetVote: {
+        parameters: {
+            query: {
+                /** @description The ID of the asset on which the vote is cast upon */
+                assetId: number;
+                /** @description The type of the asset eg: Model, Plugin" */
+                assetType: components['schemas']['CategoryType'];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetVoteResponse'];
+                };
+            };
+        };
+    };
     Toolbox_GetAssetDetails: {
         parameters: {
             query?: never;
@@ -98568,6 +101370,29 @@ export interface operations {
             };
         };
     };
+    Home_GetConfigurationV2: {
+        parameters: {
+            query?: {
+                locale?: string;
+                placeId?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['HomeTaxonomyNode'];
+                };
+            };
+        };
+    };
     ErrorLoggingDetail_GetLogs: {
         parameters: {
             query?: {
@@ -98593,7 +101418,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -98637,7 +101462,7 @@ export interface operations {
                     'text/json': components['schemas']['ActionResult'];
                 };
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -98771,6 +101596,64 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['ActionResult'];
+                };
+            };
+        };
+    };
+    Places_CreateUniverse: {
+        parameters: {
+            query?: {
+                groupId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateUniverseOperationRequest'];
+                'application/json': components['schemas']['CreateUniverseOperationRequest'];
+                'text/json': components['schemas']['CreateUniverseOperationRequest'];
+                'application/*+json': components['schemas']['CreateUniverseOperationRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreateUniverseOperationResponse'];
+                };
+            };
+        };
+    };
+    Places_CreatePlaceUserAuth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreatePlaceOperationRequest'];
+                'application/json': components['schemas']['CreatePlaceOperationRequest'];
+                'text/json': components['schemas']['CreatePlaceOperationRequest'];
+                'application/*+json': components['schemas']['CreatePlaceOperationRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreatePlaceOperationResponse'];
                 };
             };
         };

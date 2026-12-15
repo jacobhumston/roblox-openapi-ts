@@ -128,7 +128,7 @@ export interface paths {
         };
         /**
          * Get campaign options
-         * @description Returns the values accepted when creating a campaign: supported objectives, payment types, ad formats, and targeting dimensions. Call this before CreateCampaign. When universeId is supplied, the response also includes an eligibility block indicating whether that experience can currently be advertised, along with the reasons when it cannot. universeId is optional; without it, account-level options are returned without eligibility or billing-account resolution, and paymentTypes is a static menu that does not check payment setup. A caller without permission to advertise the supplied experience gets 403 with reason UNIVERSE_NOT_ADVERTISABLE. It works without a billing account and lists in billingAccounts the accounts you can create a campaign for the experience in, each with the payment types it can use now: CREDIT_CARD only for your own account with a verified card, ADS_CREDIT only with activated ad credit of at least the minimum daily budget, and only ADS_CREDIT for a group's account. paymentTypes is then the payment types at least one of those accounts can use, and is empty when there are none. Each account also has paymentStatus, paymentStatusReason, and paymentSetupUrl. Create also checks that the ad credit balance covers the daily budget. Sponsored video tiles follow the billing account's owner: video is present when the request's account or at least one listed billing account allows video, and mutableFields lists video only when a campaign's video can be changed.
+         * @description Returns the values accepted when creating a campaign: supported objectives, payment types, ad formats, and targeting dimensions. Call this before CreateCampaign. When universeId is supplied, the response also includes an eligibility block indicating whether that experience can currently be advertised, along with the reasons when it cannot. universeId is optional; without it, account-level options are returned without eligibility or billing-account resolution, and paymentTypes is a static menu that does not check payment setup. A caller without permission to advertise the supplied experience gets 403 with reason UNIVERSE_NOT_ADVERTISABLE. It works without a billing account and lists in billingAccounts the accounts you can create a campaign for the experience in, each with the payment types it can use now: CREDIT_CARD requires your own account with a verified card. FIAT_WALLET requires a personal self-service account with a verified Roblox Wallet ready for payments. Both require a daily spend limit of at least the minimum daily budget. ADS_CREDIT requires activated ad credit of at least the minimum daily budget and is the only payment type for a group's account. paymentTypes is then the payment types at least one of those accounts can use, and is empty when there are none. Each account also has paymentStatus, paymentStatusReason, and paymentSetupUrl. Create also checks that the ad credit balance covers the daily budget. Sponsored video tiles follow the billing account's owner: video is present when the request's account or at least one listed billing account allows video, and mutableFields lists video only when a campaign's video can be changed.
          */
         get: operations['GetCampaignOptions'];
         put?: never;
@@ -1695,8 +1695,9 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Grant a subject permission to multiple assets.
+         * Grant a subject permission to multiple assets (up to 50 assets per request).
          *
+         *     Provide either `requests` (recommended) or the deprecated `assetIds`, but not both.
          *     Authorization is required to grant permissions to the subject and asset IDs in the request.
          */
         patch: {
@@ -1851,26 +1852,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/assets/v1/assets/{assetId}/versions/{versionNumber}:changeState': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Submits a request to change the state of an asset version (e.g. to publish). Returns a long-running
-         *     operation whose id the caller polls (GET /v1/operations/{operationId}) for completion.
-         */
-        post: operations['Assets_ChangeAssetVersionState'];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     '/assets/v1/assets/{assetId}/versions:rollback': {
         parameters: {
             query?: never;
@@ -1904,7 +1885,7 @@ export interface paths {
         put?: never;
         /**
          * Archives the asset.
-         * @description Archives the asset. Archived assets disappear from the website and are no longer usable or visible in Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
+         * @description Archives the asset. Only `Audio`, `Decal`, `MeshPart`, and `Video` assets can be archived; other asset types (such as `Image`, `Model`, `Animation`, `Plugin`, and `Place`) cannot be archived and return `400`. Archived assets disappear from the website and are no longer usable or visible in Roblox experiences, but you can [restore](#Assets_RestoreAsset) them.
          */
         post: operations['Assets_ArchiveAsset'];
         delete?: never;
@@ -2568,6 +2549,51 @@ export interface paths {
         patch: operations['Cloud_UpdatePlace'];
         trace?: never;
     };
+    '/cloud/v2/universes/{universeId}/places/{placeId}/user-restrictions': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List User Restrictions
+         * @description List user restrictions for users that have ever been banned in either a
+         *     universe or a specific place.
+         */
+        get: operations['Cloud_ListUserRestrictions__Using_Universes'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/cloud/v2/universes/{universeId}/places/{placeId}/user-restrictions/{userRestrictionId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get User Restriction
+         * @description Get the user restriction.
+         */
+        get: operations['Cloud_GetUserRestriction__Using_Universes_Places'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update User Restriction
+         * @description Update the user restriction.
+         */
+        patch: operations['Cloud_UpdateUserRestriction__Using_Universes_Places'];
+        trace?: never;
+    };
     '/cloud/v2/universes/{universeId}/secrets': {
         parameters: {
             query?: never;
@@ -2925,6 +2951,74 @@ export interface paths {
                 };
             };
         };
+        trace?: never;
+    };
+    '/cloud/v2/universes/{universeId}/user-restrictions': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List User Restrictions
+         * @description List user restrictions for users that have ever been banned in either a
+         *     universe or a specific place.
+         */
+        get: operations['Cloud_ListUserRestrictions'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/cloud/v2/universes/{universeId}/user-restrictions/{userRestrictionId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get User Restriction
+         * @description Get the user restriction.
+         */
+        get: operations['Cloud_GetUserRestriction__Using_Universes'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update User Restriction
+         * @description Update the user restriction.
+         */
+        patch: operations['Cloud_UpdateUserRestriction__Using_Universes'];
+        trace?: never;
+    };
+    '/cloud/v2/universes/{universeId}/user-restrictions:listLogs': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List User Restriction Logs
+         * @description List changes to UserRestriction resources within a given universe.
+         *     This includes both universe-level and place-level restrictions.
+         *
+         *     For universe-level restriction logs, the `place` field will be empty.
+         */
+        get: operations['Cloud_ListUserRestrictionLogs'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     '/cloud/v2/universes/{universeId}:publishMessage': {
@@ -3797,51 +3891,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/cloud/v2/universes/{universe_id}/places/{place_id}/user-restrictions': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List User Restrictions
-         * @description List user restrictions for users that have ever been banned in either a
-         *     universe or a specific place.
-         */
-        get: operations['Cloud_ListUserRestrictions__Using_Universes'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/cloud/v2/universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get User Restriction
-         * @description Get the user restriction.
-         */
-        get: operations['Cloud_GetUserRestriction__Using_Universes_Places'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Update User Restriction
-         * @description Update the user restriction.
-         */
-        patch: operations['Cloud_UpdateUserRestriction__Using_Universes_Places'];
-        trace?: never;
-    };
     '/cloud/v2/universes/{universe_id}/places/{place_id}/versions/{version_id}/luau-execution-session-tasks': {
         parameters: {
             query?: never;
@@ -3924,74 +3973,6 @@ export interface paths {
          *     `universe:write` scope instead.
          */
         get: operations['Cloud_GetSubscription'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/cloud/v2/universes/{universe_id}/user-restrictions': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List User Restrictions
-         * @description List user restrictions for users that have ever been banned in either a
-         *     universe or a specific place.
-         */
-        get: operations['Cloud_ListUserRestrictions'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/cloud/v2/universes/{universe_id}/user-restrictions/{user_restriction_id}': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get User Restriction
-         * @description Get the user restriction.
-         */
-        get: operations['Cloud_GetUserRestriction__Using_Universes'];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /**
-         * Update User Restriction
-         * @description Update the user restriction.
-         */
-        patch: operations['Cloud_UpdateUserRestriction__Using_Universes'];
-        trace?: never;
-    };
-    '/cloud/v2/universes/{universe_id}/user-restrictions:listLogs': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List User Restriction Logs
-         * @description List changes to UserRestriction resources within a given universe.
-         *     This includes both universe-level and place-level restrictions.
-         *
-         *     For universe-level restriction logs, the `place` field will be empty.
-         */
-        get: operations['Cloud_ListUserRestrictionLogs'];
         put?: never;
         post?: never;
         delete?: never;
@@ -4489,6 +4470,193 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/commerce/v1/experiences/{experienceId}/commerce-products': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List commerce products for an experience. */
+        get: operations['Commerce_ListCommerceProducts'];
+        put?: never;
+        /** Create a commerce product for an experience. */
+        post: operations['Commerce_CreateCommerceProduct'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/commerce/v1/experiences/{experienceId}/commerce-products/virtual-benefits/{assetId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the details of a virtual benefit by asset id. */
+        get: operations['Commerce_GetVirtualBenefit'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/commerce/v1/experiences/{experienceId}/commerce-products/{commerceProductId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Updates content on a draft commerce product. */
+        put: operations['Commerce_UpdateCommerceProductDraft'];
+        post?: never;
+        /** Archive a commerce product for an experience. */
+        delete: operations['Commerce_ArchiveCommerceProduct'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/commerce/v1/experiences/{experienceId}/commerce-products/{commerceProductId}/image': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Updates image on a draft commerce product. */
+        post: operations['Commerce_UploadVirtualBenefitImage'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/commerce/v1/experiences/{experienceId}/commerce-products/{commerceProductId}/status': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Update the status of a commerce product for an experience. */
+        put: operations['Commerce_UpdateCommerceProductStatus'];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/content-quality-api/v1/universes/{universeId}/quality-status': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations['ContentQualityV1_GetUniverseQualityStatus'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/content-quality-api/v1/universes/{universeId}/thumbnails': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations['ContentQualityV1_GetThumbnailSignals'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/core-content/v1/metadata': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets public transaction fee metadata from current settings. */
+        get: operations['CoreContentTransaction_GetMetadata'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/core-content/v1/transaction/{universeId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Creates or resumes the creator's deposit transaction for the given universe. */
+        post: operations['CoreContentTransaction_Deposit'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/core-content/v1/transaction/{universeId}/refund': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Refunds the acting creator's current Pending/Charged transaction for the given universe. */
+        post: operations['CoreContentTransaction_Refund'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/core-content/v1/transaction/{universeId}/status': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets transaction status for the acting creator and universe. */
+        get: operations['CoreContentTransaction_GetStatus'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/creator-asset-tooling-api/v1/deep-copy': {
         parameters: {
             query?: never;
@@ -4872,6 +5040,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/creator-devex-data-service/v1/devexEligibleRobux': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * GetDevexEligibleRobux for authenticated user.
+         *     This data is delayed due to needing redshift data via powerhouse and frost
+         */
+        get: operations['CreatorDevex_GetDevexEligibleRobux'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/creator-recommended-events-api/v1/live-stats/universes/{universeId}': {
         parameters: {
             query?: never;
@@ -4881,6 +5069,71 @@ export interface paths {
         };
         /** GetLiveEvents gets the most recent events of an event type for a universe. */
         get: operations['LiveStats_GetLiveEvents'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/creator-updates-api/v1/changelog/posts': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Fetches a paginated changelog feed. tag optionally narrows
+         *     the result to posts carrying that tag. lang selects the
+         *     language variant (defaults to `en_us`); see
+         *     CreatorUpdatesApi.Common.ChangelogLanguageCodes for the supported set.
+         */
+        get: operations['Changelog_GetPosts'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/creator-updates-api/v1/changelog/posts/pinned': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Fetches the ordered list of pinned changelog posts. Returns an empty list when
+         *     nothing is pinned or the pinned-posts cache is cold. lang
+         *     selects the language variant (defaults to `en_us`); see
+         *     CreatorUpdatesApi.Common.ChangelogLanguageCodes for the supported set.
+         */
+        get: operations['Changelog_GetPinnedPosts'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/creator-updates-api/v1/changelog/posts/{id}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Fetches a single changelog post by ID. lang selects the
+         *     language variant (defaults to `en_us`); see
+         *     CreatorUpdatesApi.Common.ChangelogLanguageCodes for the supported set.
+         */
+        get: operations['Changelog_GetPost'];
         put?: never;
         post?: never;
         delete?: never;
@@ -5153,6 +5406,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/doc-site/v2/feeds': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Returns mixed content feeds for a surface.
+         * @description Supports pagination and optional feed type filters for the doc site.
+         */
+        get: operations['DocSiteFeed_GetFeeds'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/game-passes/v1/universes/{universeId}/game-passes': {
         parameters: {
             query?: never;
@@ -5220,6 +5493,46 @@ export interface paths {
         };
         /** Get game pass with configuration details */
         get: operations['GamePasses_GetGamePassConfig'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/gameserver-datamodel-dumps/v1/crash-dumps': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List crash dumps
+         * @description Lists crash dumps for a universe_id, optionally filtered by place_id.
+         */
+        get: operations['GameserverDatamodelDumps_ListCrashDumps'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/gameserver-datamodel-dumps/v1/crash-dumps/{dump_id}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a specific crash dump
+         * @description Returns the full JSON crash dump for the given ID.
+         */
+        get: operations['GameserverDatamodelDumps_GetCrashDump'];
         put?: never;
         post?: never;
         delete?: never;
@@ -12943,6 +13256,380 @@ export interface paths {
         put?: never;
         /** Creates new report for specified review for PlayerGeneratedReviewsService.Models.Channels.Types.ExperienceDiscoveryPage channel. */
         post: operations['ReportReview_ReportExperienceDiscoveryPageChannelReview'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/research-api/v1/research/query': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Submit a researcher query
+         * @description Submits a structured researcher query for asynchronous execution. The caller is authenticated by the API Gateway (API key or OAuth2) and must hold an active qualified researcher (QR) role grant; that entitlement governs the datasets, fields, and filters they may query. Vetted researcher (VR) data access is served through the data clean room, not this API. Returns a job id used to poll the query's status and fetch its result once it has completed.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            /** @description Query to submit */
+            requestBody: {
+                content: {
+                    'application/json': components['schemas']['internal_controller_http_controller.SubmitQueryRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.SubmitQueryResponse'];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Too Many Requests */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Bad Gateway */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/research-api/v1/research/query/{job_id}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a researcher query's status
+         * @description Returns the current lifecycle state of a query job. The caller must hold an active qualified researcher (QR) role grant, and only the researcher who submitted the job may read it.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Query job id */
+                    job_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.QueryStatusResponse'];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Bad Gateway */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/research-api/v1/research/query/{job_id}/result': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a researcher query's result
+         * @description Returns presigned download links for a completed query job. The output is split across several files, so all of them must be fetched to have the complete extract; the links expire (see url_expires_at) and can be re-requested from this endpoint until the result stops being downloadable (see expires_at). While the job is still SUBMITTED or RUNNING (or ended without a result) it returns the current state and no links, so the client can poll. The caller must hold an active qualified researcher (QR) role grant, and only the researcher who submitted the job may read it.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Query job id */
+                    job_id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.QueryResultResponse'];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Bad Gateway */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Service Unavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/research-api/v1/researcher/roles': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the caller's researcher-role grants
+         * @description Returns every DSA researcher-role grant held by the authenticated caller, newest first: the tier (QR qualified / VR vetted), its state (APPROVED or REVOKED), when it was granted, and when access ends. Holding no grants is not an error; the list is simply empty. Grants are written by Safety Platform decisions, so this is a read-only view of them. expires_at is the expiry recorded from the approval decision and is returned only for an APPROVED grant; it is absent for a REVOKED grant, whose access has already ended, and for a grant recorded with no expiry. An APPROVED grant whose expires_at has passed no longer authorizes the query API.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ResearcherRolesResponse'];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+                /** @description Bad Gateway */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -23220,7 +23907,10 @@ export interface paths {
                         'application/json': components['schemas']['Roblox.Authentication.Api.Models.Response.ExternalIdentityGateway.ExternalIdentityAccessResponse'];
                     };
                 };
-                /** @description 48: This account must sign in with a passkey. */
+                /**
+                 * @description 48: This account must sign in with a passkey.
+                 *     50: This sign-in needs a challenge this app can't complete. Please update the app.
+                 */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -23304,7 +23994,13 @@ export interface paths {
          * Links the sign-in to the account the user picked, then signs them in to it. With `createNew` it
          *     instead creates a new account, as sign-up does, and signs them in to that. The session comes back the
          *     way the sign-in's intent asks: a cookie for the web redirect, `RBX-Authentication-Ticket` for the
-         *     app intents.
+         *     app intents. When the step-up policy asks for a full sign-in to the picked account, a refused or missing
+         *     step does not use up the token. An account with 2-step verification completes the challenge, after the
+         *     sign-in or on its own when the policy asks for none. `createNew` has no existing account, so it runs
+         *     no step-up. Linking from a Roblox Player client in China is refused before anything is written, as login
+         *     is. `createNew` has no such check, the same as sign-up through `/access`, so where minting the
+         *     session refuses that client (the intents that return a ticket), it does so after the account is created
+         *     and linked.
          */
         post: {
             parameters: {
@@ -23336,7 +24032,14 @@ export interface paths {
                     };
                     content?: never;
                 };
-                /** @description 0: Token Validation Failed */
+                /**
+                 * @description 2: Sign in to this account to link it.
+                 *     3: That didn't work. Check it and try again.
+                 *     4: Complete 2-step verification to link this account.
+                 *     9: This account can't be linked here. Sign in to it and link from Account Info.
+                 *     10: We sent a code to your email.
+                 *     44: Login is unavailable in your country.
+                 */
                 403: {
                     headers: {
                         [name: string]: unknown;
@@ -23349,6 +24052,13 @@ export interface paths {
                  *     7: This Roblox account is already linked to a different provider.
                  */
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 8: Too many attempts. Please try again later. */
+                429: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -23605,7 +24315,7 @@ export interface paths {
         put?: never;
         /**
          * Reserves a nonce for a native SSO sign-in attempt.
-         * @description The web flow gets its nonce from M:Roblox.Authentication.Api.Controllers.V1.ExternalIdentitiesGatewayController.OAuthInit(System.Int64,System.String,System.Threading.CancellationToken,System.Boolean), which native clients never call
+         * @description The web flow gets its nonce from M:Roblox.Authentication.Api.Controllers.V1.ExternalIdentitiesGatewayController.OAuthInit(System.Int64,System.String,System.Threading.CancellationToken,System.Boolean,System.Nullable{System.Int64},System.Boolean), which native clients never call
          *     because they have no authorization redirect. They call this instead, pass the nonce to the
          *     provider SDK, and post the resulting id_token to /access.
          *
@@ -23655,6 +24365,7 @@ export interface paths {
                 query: {
                     code: string;
                     state: string;
+                    error?: string;
                 };
                 header?: never;
                 path: {
@@ -23715,8 +24426,8 @@ export interface paths {
         };
         /**
          * Signs a user up for Roblox and links the account to the authenticated external provider ID via OAuth.
-         * @description Stored with the PKCE secrets rather than accepted at the callback, where it would let anyone turn a
-         *     plain web login into a redirect carrying a live session.
+         * @description The intent and the deep link scheme are stored with the PKCE secrets rather than accepted at the callback,
+         *     where they would let anyone turn a plain web login into a redirect carrying a live session.
          */
         get: {
             parameters: {
@@ -23727,6 +24438,14 @@ export interface paths {
                      */
                     postAuthenticationIntentId: string;
                     supportsLinkCandidate?: boolean;
+                    /**
+                     * @description The root place of the Pioneer app that started the handshake, if any. With
+                     *     `IsPioneerSsoDeeplinkSchemeEnabled` on, an app deep link the handshake ends on uses the URL scheme
+                     *     `ExternalIdentityPioneerDeeplinkSchemesJson` maps to it, so the link opens that app rather than the
+                     *     Roblox app. Any other place, or the setting off, keeps Roblox's scheme.
+                     */
+                    pioneerPlaceId?: number;
+                    supportsChallenge?: boolean;
                 };
                 header?: never;
                 path: {
@@ -32524,6 +33243,7 @@ export interface paths {
                  *     15: Too many attempts. Please wait a bit.
                  *     27: The account is unable to login. Please log in with the VNG app.
                  *     44: Login is unavailable in your country.
+                 *     49: The network changed during sign-in. Please start sign-in again with a new code.
                  */
                 403: {
                     headers: {
@@ -32617,6 +33337,7 @@ export interface paths {
                  *     27: The account is unable to login. Please log in with the VNG app.
                  *     43: This account is not eligible for this platform.
                  *     44: Login is unavailable in your country.
+                 *     49: The network changed during sign-in. Please start sign-in again with a new code.
                  */
                 403: {
                     headers: {
@@ -34715,7 +35436,8 @@ export interface paths {
         put?: never;
         /**
          * Finishes account recovery pre-auth passkey registration by validating the recovery session,
-         *     deactivating the user's password, and completing passkey registration.
+         *     deactivating the user's password and signing out of all sessions (unless post-recovery),
+         *     and completing passkey registration.
          */
         post: {
             parameters: {
@@ -46222,7 +46944,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets a list of asset ids that the user is currently wearing. */
+        /**
+         * Gets a list of asset ids that the user is currently wearing.
+         * @deprecated
+         * @description Please use GET v4/avatar/users/{userId}
+         */
         get: {
             parameters: {
                 query?: never;
@@ -50939,6 +51665,7 @@ export interface paths {
                  *     15: Too many attempts. Please wait a bit.
                  *     27: The account is unable to login. Please log in with the VNG app.
                  *     44: Login is unavailable in your country.
+                 *     49: The network changed during sign-in. Please start sign-in again with a new code.
                  */
                 403: {
                     headers: {
@@ -51032,6 +51759,7 @@ export interface paths {
                  *     27: The account is unable to login. Please log in with the VNG app.
                  *     43: This account is not eligible for this platform.
                  *     44: Login is unavailable in your country.
+                 *     49: The network changed during sign-in. Please start sign-in again with a new code.
                  */
                 403: {
                     headers: {
@@ -57353,380 +58081,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/vlop-api/v1/research/query': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Submit a researcher query
-         * @description Submits a structured researcher query for asynchronous execution. The caller is authenticated by the API Gateway (API key or OAuth2) and must hold an active qualified researcher (QR) role grant; that entitlement governs the datasets, fields, and filters they may query. Vetted researcher (VR) data access is served through the data clean room, not this API. Returns a job id used to poll the query's status and fetch its result once it has completed.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** @description Query to submit */
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['internal_controller_http_controller.SubmitQueryRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.SubmitQueryResponse'];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Forbidden */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Too Many Requests */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Internal Server Error */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Bad Gateway */
-                502: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/vlop-api/v1/research/query/{job_id}': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get a researcher query's status
-         * @description Returns the current lifecycle state of a query job. The caller must hold an active qualified researcher (QR) role grant, and only the researcher who submitted the job may read it.
-         */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description Query job id */
-                    job_id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.QueryStatusResponse'];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Forbidden */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Internal Server Error */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Bad Gateway */
-                502: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/vlop-api/v1/research/query/{job_id}/result': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get a researcher query's result
-         * @description Returns presigned download links for a completed query job. The output is split across several files, so all of them must be fetched to have the complete extract; the links expire (see url_expires_at) and can be re-requested from this endpoint until the result stops being downloadable (see expires_at). While the job is still SUBMITTED or RUNNING (or ended without a result) it returns the current state and no links, so the client can poll. The caller must hold an active qualified researcher (QR) role grant, and only the researcher who submitted the job may read it.
-         */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description Query job id */
-                    job_id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.QueryResultResponse'];
-                    };
-                };
-                /** @description Bad Request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Forbidden */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Not Found */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Internal Server Error */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Bad Gateway */
-                502: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Service Unavailable */
-                503: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/vlop-api/v1/researcher/roles': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get the caller's researcher-role grants
-         * @description Returns every DSA researcher-role grant held by the authenticated caller, newest first: the tier (QR qualified / VR vetted), its state (APPROVED or REVOKED), when it was granted, and when access ends. Holding no grants is not an error; the list is simply empty. Grants are written by Safety Platform decisions, so this is a read-only view of them. expires_at is the expiry recorded from the approval decision and is returned only for an APPROVED grant; it is absent for a REVOKED grant, whose access has already ended, and for a grant recorded with no expiry. An APPROVED grant whose expires_at has passed no longer authorizes the query API.
-         */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ResearcherRolesResponse'];
-                    };
-                };
-                /** @description Unauthorized */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Forbidden */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Internal Server Error */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-                /** @description Bad Gateway */
-                502: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['internal_controller_http_controller.ErrorBody'];
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -59157,11 +59511,11 @@ export interface components {
             /** @description The subject ID to grant to. Must be empty for SubjectType 'All'. */
             subjectId?: string | null;
             action?: components['schemas']['AssetAction'];
-            /** @description Array of asset grant requests. If populated, 'requests' will override 'assetIds'. */
+            /** @description Array of asset grant requests (up to 50 assets per request). Cannot be provided at the same time as 'assetIds'. */
             requests?: components['schemas']['AssetGrantRequest'][] | null;
             /**
              * @deprecated
-             * @description [Deprecated] The list of asset IDs to grant this permission to. 'requests' will be prioritized over this list.
+             * @description [Deprecated] Use 'requests' instead. The list of asset IDs to grant this permission to (up to 50 assets per request). Cannot be provided at the same time as 'requests'.
              */
             assetIds?: number[] | null;
             /** @description [Do not use] An optional boolean to indicate if a deep access check should be done. This is not intended for public use. */
@@ -59347,7 +59701,7 @@ export interface components {
             totalAmount: components['schemas']['ServiceEfficiencyApi.Money'];
         };
         BillingAccount: {
-            /** @description Available ad credit balance in micro-USD, as a decimal string. */
+            /** @description Ad credit balance in micro-USD, as a decimal string. A negative balance reduces the credit available from your next purchase. */
             adCreditBalanceMicros?: string;
             /**
              * Format: date-time
@@ -59362,13 +59716,13 @@ export interface components {
             failedPaymentBalanceMicros?: string;
             /** @description The unique identifier of the billing account. Use it as the {id} path parameter. */
             id?: string;
-            /** @description Credit card limits for the account. They don't apply to ADS_CREDIT or INVOICE campaigns. */
+            /** @description Daily budget cap for card and wallet campaigns, and the card billing threshold. */
             limits?: components['schemas']['BillingAccountLimits'];
             /** @description The identifier of the organization that owns the account. */
             organizationId?: string;
             /** @description Unbilled credit card spend in micro-USD, as a decimal string. */
             outstandingBalanceMicros?: string;
-            /** @description Masked payment methods on file. Read-only; cards are added and updated in Ads Manager. */
+            /** @description Masked cards on file. Add or update cards in Ads Manager. */
             paymentMethods?: components['schemas']['PaymentMethod'][];
             /**
              * Format: uri
@@ -59381,7 +59735,7 @@ export interface components {
             /**
              * @description Whether the account can fund a new campaign. Can be `READY`, `ACTION_REQUIRED`, `PAST_DUE`, or `DISABLED`.
              *     READY means at least one payment type in supportedPaymentTypes can fund a campaign. ACTION_REQUIRED
-             *     means no payment type can. PAST_DUE means a card payment failed or a failed charge is unpaid; create
+             *     means no payment type can. PAST_DUE means a card payment failed or a failed card charge is unpaid. Create
              *     succeeds only with a payment type listed in supportedPaymentTypes, which can be empty. DISABLED accounts
              *     list no payment types.
              * @enum {string}
@@ -59389,7 +59743,7 @@ export interface components {
             paymentStatus?: 'READY' | 'ACTION_REQUIRED' | 'PAST_DUE' | 'DISABLED';
             /**
              * @description Machine-readable reason for a paymentStatus other than READY. NO_PAYMENT_METHOD means that no payment type
-             *     can fund a campaign: no usable card and no usable ad credit. A group's account can pay only with ad credit,
+             *     can fund a campaign. A group's account can pay only with ad credit,
              *     so for a group it means the ad credit balance is below the minimum daily budget; buy ad credit with
              *     paymentSetupUrl. PROFILE_NOT_VERIFIED means the same, but a card exists and needs verification.
              * @enum {string}
@@ -59408,9 +59762,11 @@ export interface components {
              * @description Campaign payment types that can fund a new campaign now. CREDIT_CARD needs a verified card and a daily
              *     spend limit (limits.maximumDailyBudgetMicros) of at least the minimum daily budget. ADS_CREDIT
              *     needs activated ad credit with a balance of at least the minimum daily budget. Create also checks that
-             *     the ad credit balance covers the campaign's daily budget. Group accounts can use only ADS_CREDIT.
+             *     the ad credit balance covers the campaign's daily budget. FIAT_WALLET needs a personal self-service
+             *     account with a verified Roblox Wallet ready for payments and the same daily spend limit requirement.
+             *     Group accounts can use only ADS_CREDIT.
              */
-            supportedPaymentTypes?: ('CREDIT_CARD' | 'ADS_CREDIT' | 'INVOICE')[];
+            supportedPaymentTypes?: ('CREDIT_CARD' | 'ADS_CREDIT' | 'INVOICE' | 'FIAT_WALLET')[];
             /**
              * @description The IANA time zone the account's reporting dates and budget schedules are
              *     interpreted in. Example: `America/Los_Angeles`.
@@ -59437,11 +59793,11 @@ export interface components {
              */
             billingThresholdMicros?: string;
             /**
-             * @description The maximum daily budget for CREDIT_CARD campaigns in this account, in micro-USD.
-             *     A non-positive value means no positive CREDIT_CARD budget is allowed.
+             * @description The maximum daily budget for CREDIT_CARD and FIAT_WALLET campaigns in this account, in micro-USD.
+             *     A non-positive value means no positive budget is allowed for these payment types.
              *     For LIFETIME, multiply by the schedule's number of days.
-             *     Omitted when no verified card bills the account. Returned even when it is too low
-             *     for CREDIT_CARD to be usable. Does not limit ADS_CREDIT or INVOICE campaigns.
+             *     Returned when a verified card bills the account or a verified wallet is ready for payments.
+             *     The cap can be below the minimum daily budget. ADS_CREDIT and INVOICE have separate budget rules.
              */
             maximumDailyBudgetMicros?: string;
         };
@@ -59453,11 +59809,11 @@ export interface components {
             /** @description The billing account ID. Pass it as billingAccountId when creating a campaign. */
             id: string;
             /**
-             * @description The maximum daily budget for CREDIT_CARD campaigns in this account, in micro-USD.
-             *     A non-positive value means no positive CREDIT_CARD budget is allowed.
+             * @description The maximum daily budget for CREDIT_CARD and FIAT_WALLET campaigns in this account, in micro-USD.
+             *     A non-positive value means no positive budget is allowed for these payment types.
              *     For LIFETIME, multiply by the schedule's number of days.
-             *     Omitted when no verified card bills the account. Returned even when it is too low
-             *     for CREDIT_CARD to be usable. Does not limit ADS_CREDIT or INVOICE campaigns.
+             *     Returned when a verified card bills the account or a verified wallet is ready for payments.
+             *     The cap can be below the minimum daily budget. ADS_CREDIT and INVOICE have separate budget rules.
              */
             maximumDailyBudgetMicros?: string;
             /**
@@ -59485,9 +59841,11 @@ export interface components {
              * @description The payment types that can fund a new campaign in this account now. This
              *     matches supportedPaymentTypes on GET /billing-accounts/{id}: CREDIT_CARD needs a
              *     verified card and a daily spend limit of at least the minimum daily budget, ADS_CREDIT needs activated ad credit with at least the minimum daily
-             *     budget, and a group's account can use only ADS_CREDIT. `INVOICE` is for a managed account.
+             *     budget, and FIAT_WALLET needs a personal self-service account with a verified Roblox Wallet
+             *     ready for payments and the same daily spend limit requirement. Group accounts can use only ADS_CREDIT.
+             *     INVOICE is for managed accounts.
              */
-            paymentTypes: ('CREDIT_CARD' | 'ADS_CREDIT' | 'INVOICE')[];
+            paymentTypes: ('CREDIT_CARD' | 'ADS_CREDIT' | 'INVOICE' | 'FIAT_WALLET')[];
             /**
              * @description The current state of the account. Can be `ACTIVE`, `DISABLED`, or `ARCHIVED`.
              * @enum {string}
@@ -59730,23 +60088,16 @@ export interface components {
              * @description The advertising goal of the campaign. For campaigns created via this API, the
              *     value is `PLAYS` or `ENGAGEMENT`. `ENGAGEMENT` is the API value for the Qualify for
              *     Kids and Select objective in Ads Manager. Campaigns from other surfaces may report
-             *     `AWARENESS`, `REACH`, `VIDEO_VIEWS`, `ROBUX_SPEND`, or `HIGH_VALUE_ACTION`.
+             *     `AWARENESS`, `REACH`, `VIDEO_VIEWS`, `ROBUX_SPEND`, or `LONG_PLAYS`.
              * @enum {string}
              */
-            objective?:
-                | 'PLAYS'
-                | 'ENGAGEMENT'
-                | 'AWARENESS'
-                | 'REACH'
-                | 'VIDEO_VIEWS'
-                | 'ROBUX_SPEND'
-                | 'HIGH_VALUE_ACTION';
+            objective?: 'PLAYS' | 'ENGAGEMENT' | 'AWARENESS' | 'REACH' | 'VIDEO_VIEWS' | 'ROBUX_SPEND' | 'LONG_PLAYS';
             /**
              * @description How the campaign is paid for. Fixed when the campaign is created. Can be
-             *     `CREDIT_CARD`, `ADS_CREDIT`, or `INVOICE`.
+             *     `CREDIT_CARD`, `ADS_CREDIT`, `INVOICE`, or `FIAT_WALLET`.
              * @enum {string}
              */
-            paymentType?: 'CREDIT_CARD' | 'ADS_CREDIT' | 'INVOICE';
+            paymentType?: 'CREDIT_CARD' | 'ADS_CREDIT' | 'INVOICE' | 'FIAT_WALLET';
             schedule?: components['schemas']['Schedule'];
             /**
              * @description The lifecycle state you control through update requests. Can be `ACTIVE`,
@@ -59852,12 +60203,11 @@ export interface components {
             objectives?: ('PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND')[];
             /**
              * @description The payment types a campaign may choose. Values can be `CREDIT_CARD`,
-             *     `ADS_CREDIT`, or `INVOICE`. With universeId, the payment types at least one of
-             *     billingAccounts can use now; empty when there are none. Without universeId, this
-             *     is a static menu based on the caller's account type. It does not check card
-             *     setup, ad credit activation, or balance; supply universeId for that.
+             *     `ADS_CREDIT`, `INVOICE`, or `FIAT_WALLET`. With universeId, these are the payment types
+             *     at least one of billingAccounts can use now. Without universeId, the menu reflects
+             *     account eligibility. Supply universeId to check payment setup and balances.
              */
-            paymentTypes?: ('CREDIT_CARD' | 'ADS_CREDIT' | 'INVOICE')[];
+            paymentTypes?: ('CREDIT_CARD' | 'ADS_CREDIT' | 'INVOICE' | 'FIAT_WALLET')[];
             targetingDimensions?: components['schemas']['TargetingDimensions'];
             /**
              * @description The sponsored video tile capability. Omitted when sponsored video tiles aren't
@@ -59999,15 +60349,95 @@ export interface components {
          * @enum {integer}
          */
         CategoryType: 3 | 10 | 13 | 24 | 38 | 40 | 62 | 73 | 300 | 301 | 302 | 1001 | 1002;
-        /**
-         * @description Request body for Roblox.AssetsManagement.AssetsUploadApi.ChangeAssetVersionStateOperation
-         *     (POST /v1/assets/{assetId}/versions/{versionNumber}:changeState). The asset and version to transition are
-         *     identified by the resource path; this body carries only the intended state and child-asset options.
-         */
-        ChangeAssetVersionStateRequest: {
-            intendedVersionState: components['schemas']['Roblox.AssetsManagement.AssetsUploadApi.AssetVersionState'];
-            childAssetsMode?: components['schemas']['ChildAssetsMode'];
+        /** @description A labeled changelog link. */
+        ChangelogLink: {
+            /** @description Gets or sets the URL. */
+            url?: string | null;
+            /** @description Gets or sets the display label. */
+            label?: string | null;
         };
+        /** @description A changelog post returned by the Updates API. */
+        ChangelogPost: {
+            /** @description Gets or sets the post ID. */
+            id?: string | null;
+            /** @description Gets or sets the post title. */
+            title?: string | null;
+            /**
+             * Format: date-time
+             * @description Gets or sets the creator-facing "visible from" date.
+             */
+            userDate?: string;
+            /**
+             * Format: date-time
+             * @description Gets or sets the upstream creation timestamp.
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description Gets or sets the upstream last-updated timestamp.
+             */
+            updatedAt?: string;
+            /** @description Gets or sets the key takeaways content. */
+            keyTakeaways?: string | null;
+            /** @description Gets or sets the primary link URL. */
+            primaryLinkUrl?: string | null;
+            /** @description Gets or sets the primary link label. */
+            primaryLinkLabel?: string | null;
+            /** @description Gets or sets the secondary links. */
+            secondaryLinks?: components['schemas']['ChangelogLink'][] | null;
+            /**
+             * Format: int32
+             * @description Gets or sets the like count.
+             */
+            likeCount?: number | null;
+            /**
+             * Format: int32
+             * @description Gets or sets the comment/reply count.
+             */
+            postCount?: number | null;
+            /** @description Gets or sets the author display name. */
+            author?: string | null;
+            /**
+             * Format: int32
+             * @description Gets or sets the view count.
+             */
+            views?: number | null;
+            /** @description Gets or sets the attachment URL. */
+            attachmentUrl?: string | null;
+            /** @description Gets or sets the YouTube attachment URL. */
+            attachmentYoutubeUrl?: string | null;
+            /** @description Gets or sets the source. */
+            source?: components['schemas']['ChangelogSource'];
+            /** @description Gets or sets the associated source post ID. */
+            postPostId?: string | null;
+            /** @description Gets or sets the tags. */
+            tags?: string[] | null;
+        };
+        /** @description The paginated changelog feed response. */
+        ChangelogPostsResponse: {
+            /** @description Gets or sets the posts. */
+            posts?: components['schemas']['ChangelogPost'][] | null;
+            /**
+             * Format: int32
+             * @description Gets or sets the page number.
+             */
+            page?: number;
+            /**
+             * Format: int32
+             * @description Gets or sets the page size.
+             */
+            pageSize?: number;
+            /**
+             * Format: int32
+             * @description Gets or sets the total matching count.
+             */
+            totalCount?: number;
+        };
+        /**
+         * @description The upstream source for a changelog post.
+         * @enum {string}
+         */
+        ChangelogSource: 'Direct' | 'DevForum';
         /**
          * Format: int32
          * @description Type of preference. Used to determine what types of notifications a user is sent for a given channel.
@@ -60214,17 +60644,6 @@ export interface components {
             | 'OpenUse'
             | 'Shared'
             | 'HasPermissionReasonUnspecified';
-        /**
-         * @description Controls how the state change is applied to child assets of a composite asset.
-         *     Serialized as a string on the wire (e.g. "CHILD_ASSETS_MODE_PROPAGATE_AND_WAIT"),
-         *     matching the Open Cloud ChildAssetsMode enum value names.
-         * @enum {string}
-         */
-        ChildAssetsMode:
-            | 'CHILD_ASSETS_MODE_UNSPECIFIED'
-            | 'CHILD_ASSETS_MODE_PARENT_ONLY'
-            | 'CHILD_ASSETS_MODE_PROPAGATE'
-            | 'CHILD_ASSETS_MODE_PROPAGATE_AND_WAIT';
         /** @description A log entry emitted by a client during a play session. */
         ClientLog: {
             /**
@@ -60307,6 +60726,277 @@ export interface components {
             category: string;
             /** @description The report description */
             description: string;
+        };
+        /** @description Model for a commerce grantable. */
+        CommerceApi_Models_CommerceGrantableModel: {
+            /** @description Id of the commerce grantable. */
+            id?: string | null;
+            /** @description The type of grantable. */
+            grantableType?: components['schemas']['CommerceCommon_Enums_GrantableType'];
+            /** @description Asset ID of the grantable. */
+            grantableAssetId?: string | null;
+            /**
+             * Format: int64
+             * @description Set if the grantable is a developer product. This is the 'new' ID.
+             */
+            developerProductId?: number | null;
+            /** @description Name of the grantable. */
+            name?: string | null;
+            /** @description Description of the grantable. */
+            description?: string | null;
+            /**
+             * Format: int64
+             * @description Asset ID of a previously uploaded image.
+             */
+            imageAssetId?: number;
+        };
+        /** @description Model for a commerce item. */
+        CommerceApi_Models_CommerceItemModel: {
+            /** @description Id of the commerce item. */
+            id?: string | null;
+            /** @description The merchant type of the commerce item (e.g. Shopify, Amazon). */
+            merchantType?: components['schemas']['CommerceCommon_Enums_MerchantType'];
+            /** @description The merchant's identifier for the commerce item. */
+            merchantItemId?: string | null;
+            /** @description The merchant's display name for the commerce item. */
+            merchantItemDisplayName?: string | null;
+            /** @description The merchant's description for the commerce item. */
+            merchantItemDescription?: string | null;
+            /**
+             * Format: int64
+             * @description THe default image asset ID for the commerce item.
+             */
+            defaultImageAssetId?: number | null;
+            /** @description The commerce item's price last synced from the merchant. */
+            lastSyncedPrice?: components['schemas']['CommerceCommon_Models_Money'] | null;
+            /**
+             * Format: int32
+             * @description Number of variants for this item.
+             */
+            variantCount?: number;
+            /** @description THe default image source url for the commerce item. */
+            defaultImageSourceUrl?: string | null;
+        };
+        /** @description Model for a commerce product. */
+        CommerceApi_Models_CommerceProductModel: {
+            /** @description Id of the commerce product. */
+            id?: string | null;
+            /** @description The commerce item associated with the commerce product. */
+            commerceItem?: components['schemas']['CommerceApi_Models_CommerceItemModel'] | null;
+            /** @description The commerce grantables associated with the commerce product. */
+            commerceGrantables?: components['schemas']['CommerceApi_Models_CommerceGrantableModel'][] | null;
+            /** @description The commerce product's bundling fee. */
+            bundlingFee?: components['schemas']['CommerceApi_Models_Responses_CommerceProductBundlingFeeModel'] | null;
+            /** @description The violation associated with a moderated commerce product. */
+            reviewTasks?: components['schemas']['CommerceApi_Models_Responses_CommerceProductReviewTaskModel'][] | null;
+        };
+        /**
+         * Format: int32
+         * @description Failure reason that can be read by client to determine how to handle the error.
+         * @enum {integer}
+         */
+        CommerceApi_Models_Enums_FailureReason:
+            | 0
+            | 1
+            | 2
+            | 3
+            | 4
+            | 5
+            | 6
+            | 7
+            | 8
+            | 9
+            | 10
+            | 11
+            | 12
+            | 13
+            | 14
+            | 15
+            | 16
+            | 17
+            | 18
+            | 19
+            | 20
+            | 21
+            | 22
+            | 23
+            | 24
+            | 25
+            | 26
+            | 27
+            | 28
+            | 29
+            | 30
+            | 31
+            | 32
+            | 33
+            | 34;
+        /**
+         * @description Wrapper class for external commerce product id which can optionally include a prefix `COM-`.
+         *     i.e. COM-1234567890 or 1234567890
+         */
+        CommerceApi_Models_ExternalCommerceProductId: {
+            /**
+             * Format: int64
+             * @description The external commerce product id.
+             */
+            id?: number;
+            /** @description The full external commerce product id. */
+            readonly externalId?: string | null;
+        };
+        /** @description Create commerce grantable request associated with a create commerce product request. */
+        CommerceApi_Models_Requests_CreateCommerceGrantableRequest: {
+            /** @description The type of grantable. */
+            grantableType?: components['schemas']['CommerceCommon_Enums_GrantableType'];
+            /** @description Asset ID of the grantable. */
+            assetId?: string | null;
+        };
+        /** @description The request model for the CreateCommerceProduct operation. */
+        CommerceApi_Models_Requests_CreateCommerceProductRequest: {
+            /**
+             * Format: int64
+             * @description Universe id.
+             */
+            universeId?: number;
+            /** @description Commerce item identifier. */
+            commerceItemId?: string | null;
+            /** @description The commerce grantables to be bundled to the commerce item. */
+            grantables?: components['schemas']['CommerceApi_Models_Requests_CreateCommerceGrantableRequest'][] | null;
+            /** @description The status of the commerce product. */
+            initialStatus?: components['schemas']['CommerceCommon_Enums_ProductStatusType'] | null;
+        };
+        /** @description The request model for the CreateCommerceProduct operation. */
+        CommerceApi_Models_Requests_UpdateCommerceProductDraftRequest: {
+            /**
+             * Format: int64
+             * @description Universe id.
+             */
+            universeId?: number;
+            /** @description Commerce product id. */
+            commerceProductId?: components['schemas']['CommerceApi_Models_ExternalCommerceProductId'] | null;
+            /** @description The commerce grantables to be bundled to the commerce item. */
+            grantables?: components['schemas']['CommerceApi_Models_CommerceGrantableModel'][] | null;
+        };
+        /** @description The request model for the UpdateCommerceProductStatus operation. */
+        CommerceApi_Models_Requests_UpdateCommerceProductStatusRequest: {
+            /**
+             * Format: int64
+             * @description Universe id.
+             */
+            universeId?: number;
+            /** @description Commerce product id. */
+            commerceProductId?: components['schemas']['CommerceApi_Models_ExternalCommerceProductId'] | null;
+            /** @description New status of the commerce product after update. */
+            newStatus?: components['schemas']['CommerceCommon_Enums_ProductStatusType'];
+        };
+        /** @description Represents a Roblox.Commerce.CommerceService.V1.CommerceProductBundlingFee. */
+        CommerceApi_Models_Responses_CommerceProductBundlingFeeModel: {
+            /** @description The bundling fee for the commerce product. */
+            bundlingFeeAmount?: components['schemas']['CommerceCommon_Models_Money'] | null;
+            /** @description The optional note set by the bundler. */
+            note?: string | null;
+            /** @description The status of the bundling fee. */
+            status?: components['schemas']['Roblox_Commerce_CommerceService_V1_CommerceProductBundlingFeeStatus'];
+        };
+        /** @description Model for a commerce product review task. */
+        CommerceApi_Models_Responses_CommerceProductReviewTaskModel: {
+            reviewType?: components['schemas']['Roblox_Commerce_Shared_V1_ProductReviewType'];
+            reviewReferenceId?: string | null;
+        };
+        /** @description The response model for the CreateCommerceProduct operation. */
+        CommerceApi_Models_Responses_CreateCommerceProductResponse: {
+            /** @description The commerce product that was created. */
+            commerceProduct?: components['schemas']['CommerceApi_Models_CommerceProductModel'] | null;
+        };
+        /** @description This is the base class for all custom Exceptions that are thrown in this API. */
+        CommerceApi_Models_Responses_ErrorResponse: {
+            /** @description The human readable error message. */
+            errorMessage?: string | null;
+            /** @description The FailureReason for the exception. This should be used by the frontend for translations. */
+            failureReason?: components['schemas']['CommerceApi_Models_Enums_FailureReason'] | null;
+            /** @description If necessary, server can include additional info about the errors to provide more context to the client. */
+            merchantPurchaseError?: components['schemas']['CommerceApi_Models_Responses_MerchantPurchaseError'] | null;
+        };
+        CommerceApi_Models_Responses_GetVirtualBenefitResponse: {
+            /** @description The status of the GetVirtualBenefit operation. */
+            status?: components['schemas']['CommerceApi_Models_Responses_GetVirtualBenefitResponseStatusType'];
+            /** @description The virtual benefit that was retrieved. */
+            commerceDigitalBenefit?: components['schemas']['CommerceApi_Models_CommerceGrantableModel'] | null;
+        };
+        /**
+         * Format: int32
+         * @description The status of the GetVirtualBenefit operation.
+         * @enum {integer}
+         */
+        CommerceApi_Models_Responses_GetVirtualBenefitResponseStatusType: 0 | 1 | 2 | 3 | 4;
+        /** @description The response model for the ListCommerceProducts operation. */
+        CommerceApi_Models_Responses_ListCommerceProductsResponse: {
+            /** @description The commerce products between the previous and next selection cursors. */
+            commerceProducts?: components['schemas']['CommerceApi_Models_CommerceProductModel'][] | null;
+            /** @description The previous selection cursor. */
+            previousCursor?: string | null;
+            /** @description The next selection cursor. */
+            nextCursor?: string | null;
+            /** @description Indicates whether there are more results available. */
+            hasMore?: boolean;
+        };
+        /** @description Merchant error attributes with detailed error info. */
+        CommerceApi_Models_Responses_MerchantErrorAttribute: {
+            /**
+             * @description Error code indicate the specific error returned from merchant API.
+             *     Default_Payment_Method_Not_Set, Invalid_Payment_Method, etc.
+             */
+            errorCode?: components['schemas']['CommerceCommon_Enums_MerchantPurchaseErrorCode'];
+            /**
+             * @description Help link for the specific error returned from merchant API.
+             *     Such as link to set up payment method, etc.
+             */
+            errorResolutionUrl?: string | null;
+        };
+        /** @description Error response for merchant purchase flow. */
+        CommerceApi_Models_Responses_MerchantPurchaseError: {
+            /** @description The generic error message returned from merchant API. */
+            errorMessage?: string | null;
+            /** @description Generic help link for the error returned from merchant API. */
+            helpLink?: string | null;
+            /** @description All available product images to display in the product detail page */
+            errorAttributes?: components['schemas']['CommerceApi_Models_Responses_MerchantErrorAttribute'][] | null;
+        };
+        /** @description The response model for the UpdateCommerceProductStatus operation. */
+        CommerceApi_Models_Responses_UpdateCommerceProductResponse: Record<string, never>;
+        CommerceApi_Models_Responses_UploadVirtualBenefitImageResponse: {
+            /**
+             * Format: int64
+             * @description Image asset id.
+             */
+            imageAssetId?: number;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        CommerceCommon_Enums_GrantableType: 0 | 1 | 2 | 3;
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        CommerceCommon_Enums_MerchantPurchaseErrorCode: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        CommerceCommon_Enums_MerchantType: 0 | 1 | 2;
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        CommerceCommon_Enums_ProductStatusType: 0 | 1 | 2 | 3 | 4 | 5;
+        CommerceCommon_Models_Money: {
+            currencyCode?: string | null;
+            /** Format: int64 */
+            units?: number;
+            /** Format: int32 */
+            nanos?: number;
         };
         /**
          * @description Request body for
@@ -60566,6 +61256,21 @@ export interface components {
             /** @description The reactions to the message, if this feature is enabled for this message. */
             readonly messageReaction?: components['schemas']['MessageReaction'][];
         };
+        /** @description Standard error response model. */
+        'CoreContentTransactionApi.ErrorResponse': {
+            /** @description The error code. */
+            code: components['schemas']['ErrorCodeEnum'];
+            /** @description The error message. */
+            message?: string | null;
+            /** @description Field on which endpoint failed. */
+            field?: string | null;
+        };
+        'CoreContentTransactionApi.Timestamp': {
+            /** Format: int64 */
+            seconds?: number;
+            /** Format: int32 */
+            nanos?: number;
+        };
         CreateCampaignRequest: {
             /** @description Whether ad credit is reloaded automatically when it runs low. Defaults to false. */
             autoReloadAdCreditEnabled?: boolean;
@@ -60604,12 +61309,12 @@ export interface components {
              */
             objective: 'PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND';
             /**
-             * @description How the campaign is paid for. Required. Can be `CREDIT_CARD`, `ADS_CREDIT`, or
-             *     `INVOICE`, subject to what the billing account supports. A group's billing
-             *     account accepts only `ADS_CREDIT`.
+             * @description How the campaign is paid for. Required. Choose a value that the billing account
+             *     supports: `CREDIT_CARD`, `ADS_CREDIT`, `INVOICE`, or `FIAT_WALLET`.
+             *     Only personal self-service accounts support `FIAT_WALLET`. Group accounts accept only `ADS_CREDIT`.
              * @enum {string}
              */
-            paymentType: 'CREDIT_CARD' | 'ADS_CREDIT' | 'INVOICE';
+            paymentType: 'CREDIT_CARD' | 'ADS_CREDIT' | 'INVOICE' | 'FIAT_WALLET';
             schedule: components['schemas']['Schedule'];
             /** @description The identifier of the experience to advertise. Required. */
             targetUniverseId: string;
@@ -60759,6 +61464,7 @@ export interface components {
             placeId?: number | null;
             categories?: components['schemas']['EventRankedCategory'][] | null;
             thumbnails?: components['schemas']['EventMedia'][] | null;
+            scheduledConfigs?: components['schemas']['ScheduledConfigEntry'][] | null;
             /** @description Optional featuring status flag. When omitted, defaults to "not featured". */
             featuringStatus?: components['schemas']['FeaturingStatus'] | null;
             /** @description Optional tagline. Length and content are validated server-side. */
@@ -61000,6 +61706,14 @@ export interface components {
             /** @description Operation applied when the pattern matches. Required (cannot be Invalid). */
             regexOperation?: components['schemas']['RegexOperation'];
         };
+        /** @description Response for creating a universe deposit transaction. */
+        CreateUniverseTransactionResponse: {
+            /**
+             * Format: int64
+             * @description Robux amount charged for this deposit.
+             */
+            depositRobuxAmount: number;
+        };
         /** @description The context of creation that is not part of the asset content, such as metadata and creator information. Required for [Create Asset](#Assets_CreateAsset). */
         CreationContext: {
             creator?: components['schemas']['AssetsUploadApi.Creator'];
@@ -61229,6 +61943,20 @@ export interface components {
         };
         /** @enum {string} */
         CreatorContactType: 'invalid' | 'legal' | 'billing' | 'invoicing';
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        'CreatorDevexDataService.ErrorCode': 0 | 1 | 2;
+        /** @description Standard error response model. */
+        'CreatorDevexDataService.ErrorResponse': {
+            /** @description The error code. */
+            code: components['schemas']['CreatorDevexDataService.ErrorCode'];
+            /** @description The error message. */
+            message?: string | null;
+            /** @description Field on which model validation failed. */
+            field?: string | null;
+        };
         /** @enum {string} */
         CreatorInvoiceReadinessRequirement: 'invalid' | 'accountInfo' | 'invoicingContact';
         /** @description Model representing a creator. */
@@ -62474,6 +63202,16 @@ export interface components {
          * @enum {string}
          */
         DeploymentStrategy: 'Invalid' | 'GradualRollout' | 'Immediate';
+        /** @description Request body for creating a universe transaction deposit. */
+        DepositRequest: {
+            /** @description Optional transaction variant. Defaults to PublishFee when omitted. */
+            variant?: components['schemas']['TransactionVariantEnum'] | null;
+            /**
+             * @description When the universe is group-owned, charge the group's funds instead of the group owner's personal funds.
+             *     Ignored for user-owned universes. Defaults to false (personal funds), matching historical behavior.
+             */
+            useGroupFunds?: boolean | null;
+        };
         /** @description Creator-facing representation of a developer product configuration. */
         DeveloperProductConfigV2: {
             /**
@@ -62756,6 +63494,30 @@ export interface components {
             | 'Blocked'
             | 'Conflict'
             | 'InvalidManagedPricing';
+        /**
+         * @description Error code for CoreContentTransactionApi.Models.Enums.ErrorCodeEnum.
+         * @enum {string}
+         */
+        ErrorCodeEnum:
+            | 'InternalError'
+            | 'NotAuthenticated'
+            | 'UnauthorizedUserAccess'
+            | 'FeatureDisabled'
+            | 'NotUniverseCreator'
+            | 'UniverseNotFound'
+            | 'TransactionNotFound'
+            | 'UpstreamDependencyFailure'
+            | 'InsufficientFunds'
+            | 'AlreadyPaid'
+            | 'RefundableTransactionNotFound'
+            | 'RefundableTransactionDoesNotExist'
+            | 'RefundAlreadyProcessed'
+            | 'RefundNotEligibleYet'
+            | 'PendingTransactionDoesNotExist'
+            | 'PendingTransactionConflict'
+            | 'PendingTransactionNotStale'
+            | 'PendingTransactionNotEligibleYet'
+            | 'PartialRefundConflict';
         ErrorEnvelope: {
             /** @description A human-readable explanation of this specific failure. */
             detail: string;
@@ -63539,6 +64301,7 @@ export interface components {
             createTime?: string | null;
             /** Format: date-time */
             updateTime?: string | null;
+            scheduledConfigs?: components['schemas']['ScheduledConfigResponse'][] | null;
         };
         /** @description Creator-facing representation of a game pass configuration. */
         GamePassConfigV2: {
@@ -64064,6 +64827,19 @@ export interface components {
         GetCreatorContactResponse: {
             creatorContact?: components['schemas']['CreatorContactInfo'] | null;
         };
+        /** @description GetCreatorDevexEligibleRobuxResponse */
+        GetCreatorDevexEligibleRobuxResponse: {
+            /**
+             * Format: int64
+             * @description Eligible Robux
+             */
+            eligibleRobux: number;
+            /**
+             * Format: date-time
+             * @description When eligible robux was updated
+             */
+            updatedUtc: string;
+        };
         GetCreatorInvoiceReadinessResponse: {
             isReady: boolean;
             hasAccountInfo: boolean;
@@ -64103,6 +64879,10 @@ export interface components {
         GetExperimentStatsResponse: {
             /** @description The async operation containing the experiment stats. */
             operation?: components['schemas']['ExperimentStatsOperation'] | null;
+        };
+        GetFeedsResponse: {
+            feedItems?: components['schemas']['MixedContentFeedItem'][] | null;
+            meta?: components['schemas']['PaginationMeta'] | null;
         };
         /** @description The response message for GetInsight. */
         GetInsightResponse: {
@@ -64277,6 +65057,12 @@ export interface components {
              *     Null when no start place override is configured for the universe.
              */
             enabled?: boolean | null;
+            /**
+             * Format: int64
+             * @description The place players with no entry under the key start in.
+             *     Null when none is set or no start place override is configured for the universe.
+             */
+            newPlayerPlaceId?: number | null;
         };
         /** @description Request model for getting the status of an operation. */
         GetStatusRequest: {
@@ -64879,7 +65665,7 @@ export interface components {
             /** Format: int64 */
             id?: number;
             /**
-             * @description ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98]
+             * @description ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98, 'Experience' = 99]
              * @enum {string}
              */
             type?:
@@ -64973,7 +65759,8 @@ export interface components {
                 | 'AnimatedImage'
                 | 'ComputeFunction'
                 | 'AvatarSpawnEffect'
-                | 'Voice';
+                | 'Voice'
+                | 'Experience';
             name?: string;
         };
         'GroupsApi.Roblox.Web.Responses.RelatedEntityTypeResponse_Roblox.Platform.Core.CreatorType_': {
@@ -66003,26 +66790,6 @@ export interface components {
         ListRevisionsResponse: {
             /** @description The list of revisions. */
             revisions?: components['schemas']['RevisionResponse'][] | null;
-        };
-        /** @description Returns a list of change logs applied to UserRestriction resources. */
-        ListUserRestrictionLogsResponse: {
-            /** @description The UserRestrictionLogs from the specified Universe. */
-            logs?: components['schemas']['UserRestrictionLog'][];
-            /**
-             * @description A token that you can send as a `pageToken` parameter to retrieve the next
-             *     page. If this field is omitted, there are no subsequent pages.
-             */
-            nextPageToken?: string;
-        };
-        /** @description A list of UserRestrictions in the parent collection. */
-        ListUserRestrictionsResponse: {
-            /** @description The UserRestrictions from the specified Universe or Place. */
-            userRestrictions?: components['schemas']['UserRestriction'][];
-            /**
-             * @description A token that you can send as a `pageToken` parameter to retrieve the next
-             *     page. If this field is omitted, there are no subsequent pages.
-             */
-            nextPageToken?: string;
         };
         ListValue: {
             readonly values?: components['schemas']['Value'][] | null;
@@ -67183,6 +67950,29 @@ export interface components {
             submit_button_label?: string | null;
             cancel_button_label?: string | null;
         };
+        /** @description Public transaction fee metadata sourced from service settings. */
+        MetadataResponse: {
+            /**
+             * Format: int32
+             * @description Robux amount charged for the publish fee.
+             */
+            publishingFee: number;
+            /**
+             * Format: int32
+             * @description Days before a publish-fee charge is eligible for refund.
+             */
+            publishingFeeRefundPeriodDays: number;
+            /**
+             * Format: int32
+             * @description Robux amount charged for expedited review.
+             */
+            expeditedReviewFee: number;
+            /**
+             * Format: int32
+             * @description Days before an expedited charge is eligible for refund.
+             */
+            expeditedReviewFeeRefundPeriodDays: number;
+        };
         /**
          * @description The time granularity of metric data points in a query.
          * @enum {string}
@@ -67215,6 +68005,36 @@ export interface components {
             queries?: components['schemas']['RaqiQuery'][];
             /** @description Dashboard/page identifier (e.g. FE debugPageName). Used for workflow dedup, snooze keys, and per-page prompts. */
             pageKey?: string;
+        };
+        MixedContentFeedItem: {
+            feedType?: string | null;
+            id?: string | null;
+            title?: string | null;
+            titleKey?: string | null;
+            description?: string | null;
+            descriptionKey?: string | null;
+            /** Format: int32 */
+            order?: number;
+            thumbnails?: {
+                [key: string]: components['schemas']['Thumbnail'];
+            } | null;
+            url?: string | null;
+            placeId?: string | null;
+            universeId?: string | null;
+            duration?: string | null;
+            difficulty?: string | null;
+            categories?: string[] | null;
+            badge?: string | null;
+            authorAvatarUrl?: string | null;
+            authorName?: string | null;
+            authorUserId?: string | null;
+            createdAtUtcTime?: string | null;
+            startedAtUtcTime?: string | null;
+            endedAtUtcTime?: string | null;
+            /** Format: int32 */
+            likeCount?: number;
+            /** Format: int32 */
+            commentCount?: number;
         };
         /** @description Mock server signal values. */
         MockServerSignalValues: {
@@ -67865,6 +68685,16 @@ export interface components {
             gameEvents?: components['schemas']['GameEventResponse'][] | null;
             nextPageToken?: string | null;
             previousPageToken?: string | null;
+        };
+        PaginationMeta: {
+            /** Format: int32 */
+            currentPage?: number;
+            /** Format: int32 */
+            lastPage?: number;
+            /** Format: int32 */
+            perPage?: number;
+            /** Format: int32 */
+            total?: number;
         };
         /** @description Service Efficiency API representation of a payment. */
         Payment: {
@@ -73481,19 +74311,6 @@ export interface components {
                 [key: string]: boolean;
             };
         };
-        /**
-         * @description The intended asset version state to transition to
-         *     (POST /v1/assets/{assetId}/versions/{versionNumber}:changeState).
-         *     Serialized as a string on the wire (e.g. "ASSET_VERSION_STATE_PUBLISHED"),
-         *     matching the Open Cloud AssetVersionState enum value names. Maps to
-         *     `Roblox.Assetscore.Shared.V1.AssetVersionState`.
-         * @enum {string}
-         */
-        'Roblox.AssetsManagement.AssetsUploadApi.AssetVersionState':
-            | 'ASSET_VERSION_STATE_UNSPECIFIED'
-            | 'ASSET_VERSION_STATE_DRAFT'
-            | 'ASSET_VERSION_STATE_PUBLISHED'
-            | 'ASSET_VERSION_STATE_REJECTED';
         'Roblox.Authentication.Api.Models.AccountLinkParameters': {
             /**
              * Format: int32
@@ -73745,6 +74562,7 @@ export interface components {
             linkCandidateTokenId?: string;
             /** Format: int64 */
             userId?: number;
+            stepUp?: components['schemas']['Roblox.Authentication.Api.Models.Request.LinkStepUp'];
             createNew?: boolean;
         };
         'Roblox.Authentication.Api.Models.Request.DeletePasskeysRequest': {
@@ -73761,6 +74579,7 @@ export interface components {
             identityProviderPlatformType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
             postAuthenticationIntentId?: string;
             supportsLinkCandidate?: boolean;
+            supportsChallenge?: boolean;
             additionalInfoPayload?: {
                 [key: string]: unknown;
             };
@@ -73854,6 +74673,11 @@ export interface components {
             captchaToken?: string;
             captchaProvider?: string;
             challengeId?: string;
+        };
+        'Roblox.Authentication.Api.Models.Request.LinkStepUp': {
+            type?: string;
+            sessionToken?: string;
+            code?: string;
         };
         'Roblox.Authentication.Api.Models.Request.ListPasskeysRequest': {
             all?: boolean;
@@ -81355,6 +82179,176 @@ export interface components {
             | 'DYNAMIC_HEAD'
             | 'CODE_SNIPPET'
             | 'ADS_VIDEO';
+        /** @description Returns a list of change logs applied to UserRestriction resources. */
+        'Roblox.OpenCloud.Cloud.V2.ListUserRestrictionLogsResponse': {
+            /** @description The UserRestrictionLogs from the specified Universe. */
+            logs?: components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestrictionLog'][];
+            /**
+             * @description A token that you can send as a `pageToken` parameter to retrieve the next
+             *     page. If this field is omitted, there are no subsequent pages.
+             */
+            nextPageToken?: string;
+        };
+        /** @description A list of UserRestrictions in the parent collection. */
+        'Roblox.OpenCloud.Cloud.V2.ListUserRestrictionsResponse': {
+            /** @description The UserRestrictions from the specified Universe or Place. */
+            userRestrictions?: components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestriction'][];
+            /**
+             * @description A token that you can send as a `pageToken` parameter to retrieve the next
+             *     page. If this field is omitted, there are no subsequent pages.
+             */
+            nextPageToken?: string;
+        };
+        /** @description Represents a restriction on a user. */
+        'Roblox.OpenCloud.Cloud.V2.UserRestriction': {
+            /**
+             * @description The resource path of the user restriction.
+             *
+             *     Formats:
+             *     * `universes/{universe_id}/user-restrictions/{user_restriction_id}`
+             *     * `universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}`
+             */
+            path?: string;
+            /**
+             * Format: date-time
+             * @description The timestamp when the user restriction was last updated.
+             */
+            readonly updateTime?: string;
+            /** @description The affected user. */
+            readonly user?: string;
+            /** @description The user is banned from the parent universe or place. */
+            gameJoinRestriction?: components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestriction_Types_GameJoinRestriction'];
+        };
+        /** @description An entity capturing a state change on a type of restriction. */
+        'Roblox.OpenCloud.Cloud.V2.UserRestrictionLog': {
+            /** @description The user to which this restriction update is applied. */
+            user?: string;
+            /**
+             * @description The place in which a user restriction was explicitly updated.
+             *     This field is empty if the log captures a state change applied on the
+             *     universe level.
+             */
+            place?: string;
+            /** @description The moderator who issued the state change. */
+            moderator?: components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_Moderator'];
+            /**
+             * Format: date-time
+             * @description When the change happened.
+             */
+            createTime?: string;
+            /**
+             * @description Whether the restriction was active after the action
+             *     represented by this log.
+             */
+            active?: boolean;
+            /**
+             * Format: date-time
+             * @description The start time of the restriction.
+             */
+            startTime?: string;
+            /**
+             * Format: duration
+             * @description The duration of the restriction.
+             *
+             *     If not specified, the restriction is permanent.
+             */
+            duration?: string;
+            /**
+             * @description The reason the restriction was created.
+             *
+             *     This field *is not* displayed to the user.
+             */
+            privateReason?: string;
+            /**
+             * @description The user-facing reason the restriction was created.
+             *
+             *     This field *is* displayed to the user.
+             */
+            displayReason?: string;
+            /** @description The type of restriction for this log. */
+            restrictionType?: components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_RestrictionType'];
+            /**
+             * @description When true, the restriction will not be be propagated to alt accounts.
+             *
+             *     Defaults to false.
+             */
+            excludeAltAccounts?: boolean;
+        };
+        /** @description An entity capturing the author of a state change. */
+        'Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_Moderator': {
+            /** @description A moderator identified by the User resource. */
+            robloxUser?: string;
+            /** @description A moderator identified as a Lua script on game server. */
+            gameServerScript?: components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_Moderator_Types_GameServerScript'];
+        };
+        /** @description Represents a user-written Lua script executed on game server. */
+        'Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_Moderator_Types_GameServerScript': Record<string, never>;
+        /** @description The type of restriction. */
+        'Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_RestrictionType': {
+            /** @description Represents game join restriction as one of the restriction type. */
+            gameJoinRestriction?: components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_RestrictionType_Types_GameJoinRestriction'];
+        };
+        /** @description Represents game join restriction. */
+        'Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_RestrictionType_Types_GameJoinRestriction': Record<
+            string,
+            never
+        >;
+        /**
+         * @description A restriction means the affected user will not be able to join the parent
+         *     universe or place, and will be kicked if currently joined.
+         */
+        'Roblox.OpenCloud.Cloud.V2.UserRestriction_Types_GameJoinRestriction': {
+            /**
+             * @description By default, this is false since a user's access to an experience
+             *     is not restricted to begin with.
+             *
+             *     If this is set to true at the experience level, this becomes true
+             *     automatically at the place level for all places in the experience.
+             */
+            active?: boolean;
+            /**
+             * Format: date-time
+             * @description The start time of the restriction.
+             */
+            readonly startTime?: string;
+            /**
+             * Format: duration
+             * @description The duration of the restriction.
+             *
+             *     If not specified, the restriction is permanent. If specified, the range
+             *     must be from 1 second to 315,576,000,000 seconds, inclusive. Durations
+             *     with sub-second precision are not permitted.
+             */
+            duration?: string;
+            /**
+             * @description The reason the restriction was created.
+             *
+             *     This field *is not* displayed to the user. 1,000 character maximum.
+             */
+            privateReason?: string;
+            /**
+             * @description The user-facing reason the restriction was created.
+             *
+             *     This field *is* displayed to the user. 400 character maximum.
+             */
+            displayReason?: string;
+            /**
+             * @description When true, the restriction will not be be propagated to alt accounts.
+             *
+             *     Defaults to false.
+             */
+            excludeAltAccounts?: boolean;
+            /**
+             * @description This is true when the restriction doesn't directly apply to the parent
+             *     resource, but to some other ancestor resource.
+             *
+             *     For example, if a user restriction exists on universes/123, then any
+             *     places within that universe from which the user was not explicitly
+             *     restricted will have an inherited restriction and this field will be
+             *     `true`.
+             */
+            readonly inherited?: boolean;
+        };
         'Roblox.Paging.CursoredPagedResult_Roblox.Friends.Api.Models.Response.FriendResponse_': {
             PreviousCursor?: string;
             PageItems?: components['schemas']['Roblox.Friends.Api.Models.Response.FriendResponse'][];
@@ -83437,6 +84431,16 @@ export interface components {
             pinned?: components['schemas']['Roblox2.Assetdelivery.V3.PinnedVersion'];
             latest?: components['schemas']['Roblox2.Assetdelivery.V3.LatestVersion'];
         };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        Roblox_Commerce_CommerceService_V1_CommerceProductBundlingFeeStatus: 0 | 1 | 2 | 3;
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        Roblox_Commerce_Shared_V1_ProductReviewType: 0 | 1 | 2 | 3;
         /** @description Publish a message on the specified topic. */
         Roblox_OpenCloud_Cloud_V2_PublishUniverseMessageRequest: {
             /**
@@ -83673,6 +84677,24 @@ export interface components {
         ScheduleExperimentResponse: {
             /** @description The async operation that scheduled the experiment. */
             operation?: components['schemas']['ExperimentOperation'] | null;
+        };
+        /** @description An entry for a creator config associated with an event. */
+        ScheduledConfigEntry: {
+            /** @description The associated creator config entry. */
+            configKey?: string | null;
+            /** @description The value to be published when the event starts. */
+            eventStartValue?: unknown;
+            /** @description The value to be published when the event ends. */
+            eventEndValue?: unknown;
+        };
+        /** @description Response for a single ScheduledConfig entry. */
+        ScheduledConfigResponse: {
+            /** @description The creator config key to schedule. */
+            configKey?: string | null;
+            /** @description The value that is published when the event starts. */
+            eventStartValue?: unknown;
+            /** @description The value that is published when the event ends. */
+            eventEndValue?: unknown;
         };
         /**
          * @description Represents audio type values that will be properly displayed in Swagger UI.
@@ -84041,6 +85063,12 @@ export interface components {
          */
         SetStartPlaceOverrideRequestBody: {
             dataStoreLocation?: components['schemas']['DataStoreLocation'];
+            /**
+             * Format: int64
+             * @description The place players with no entry under the key start in. Must be a place in the universe.
+             *     Null for none, which also clears a saved one.
+             */
+            newPlayerPlaceId?: number | null;
         };
         /** @description Response for setting the start place override for a universe. */
         SetStartPlaceOverrideResponse: Record<string, never>;
@@ -84265,7 +85293,8 @@ export interface components {
             operation?: components['schemas']['ExperimentOperation'] | null;
         };
         /**
-         * @description Whether a user's saved start place passed every check, and if not, why.
+         * @description Whether the place a user would start in, their saved place or the place for new players, passed every check,
+         *     and if not, why.
          * @enum {string}
          */
         StartPlaceOverrideTestResult:
@@ -84279,7 +85308,11 @@ export interface components {
             | 'ValueParseFailure'
             | 'PlaceNotInExperience'
             | 'PlaceNotPublished'
-            | 'UserNotFound';
+            | 'UserNotFound'
+            | 'NewPlayerPlace'
+            | 'ReturningPlayerNoSavedPlace'
+            | 'NewPlayerPlaceNotInExperience'
+            | 'NewPlayerPlaceNotPublished';
         /**
          * @description Whether the asset is active or archived. Unspecified isn't used.
          * @enum {string}
@@ -84554,8 +85587,8 @@ export interface components {
             result?: components['schemas']['StartPlaceOverrideTestResult'];
             /**
              * Format: int64
-             * @description The place id read from the user's data store entry.
-             *     Null when no place id could be read.
+             * @description The place id read from the user's data store entry, or the place for new players when they have no entry.
+             *     Null when there is neither.
              */
             placeId?: number | null;
             /**
@@ -84631,6 +85664,9 @@ export interface components {
              */
             details?: Record<string, never>[];
         };
+        Thumbnail: {
+            url?: string | null;
+        };
         /**
          * @description The moderation status of a homepage thumbnail's image asset.
          * @enum {string}
@@ -84661,6 +85697,19 @@ export interface components {
             /** Format: int32 */
             rank?: number;
         };
+        ThumbnailSignalResult: {
+            isAuthenticVideo?: boolean | null;
+        };
+        ThumbnailSignalsResponse: {
+            assetResults?: {
+                [key: string]: components['schemas']['ThumbnailSignalResult'];
+            } | null;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        ThumbnailSignalsUseCase: 0 | 1 | 2;
         /**
          * @description TileFilter is an authoring-time filter persisted as dashboard-owned dimension
          *     keys and string values. Synthesis maps this shape to
@@ -84771,6 +85820,11 @@ export interface components {
          * @enum {string}
          */
         TransactionStatus: 'Invalid' | 'Pending' | 'Successful' | 'Failed';
+        /**
+         * @description Current lifecycle state of a creator-universe transaction.
+         * @enum {string}
+         */
+        TransactionStatusEnum: 'Pending' | 'Charged' | 'Refunding' | 'Refunded';
         /** @description Response model for a virtual economy transaction totals. */
         TransactionTotalsResponse: {
             /** Format: int64 */
@@ -84942,6 +85996,11 @@ export interface components {
             /** @description Whether the user has received any ad reward grant. */
             HasAdRewards?: boolean;
         };
+        /**
+         * @description Type of Select transaction.
+         * @enum {string}
+         */
+        TransactionVariantEnum: 'PublishFee' | 'Expedited';
         /**
          * @description Contains the text to be translated, the source language (optional), and a
          *     list of target languages for translation.
@@ -85281,6 +86340,16 @@ export interface components {
             /** @description Learning (observation-only) metrics. */
             learningMetrics?: components['schemas']['UniverseExperimentMetric'][] | null;
         };
+        UniverseQualityStatusResponse: {
+            /** Format: int64 */
+            universeId?: number;
+            isContentQualityCompliant?: boolean;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        UniverseQualityStatusUseCase: 0 | 1;
         /**
          * @description HTTP projection of a single universe regex row. Mirrors
          *     Roblox.UniversePerformanceMetrics.LogAttributeService.V1Beta1.UniverseRegex but with primitives that serialize cleanly via System.Text.Json.
@@ -85352,6 +86421,15 @@ export interface components {
             placeName?: string;
             /** @description Up to 100 of the most-played versions of the place, listed from newest to oldest. */
             versions?: number[];
+        };
+        /** @description Response for retrieving transaction status for a universe. */
+        UniverseTransactionStatusResponse: {
+            /** @description Whether the creator has already paid the deposit. */
+            hasDeposit: boolean;
+            /** @description Creation time of the matching pending/charged deposit transaction, if any. */
+            createdTime?: components['schemas']['CoreContentTransactionApi.Timestamp'] | null;
+            /** @description Status of the matching deposit transaction, if any. */
+            status?: components['schemas']['TransactionStatusEnum'] | null;
         };
         /**
          * @description Supported age ratings for the universe. This field is read only.
@@ -85555,6 +86633,7 @@ export interface components {
             placeId?: number | null;
             categories?: components['schemas']['EventRankedCategory'][] | null;
             thumbnails?: components['schemas']['EventMedia'][] | null;
+            scheduledConfigs?: components['schemas']['ScheduledConfigEntry'][] | null;
             featuringStatus?: components['schemas']['FeaturingStatus'] | null;
             tagline?: string | null;
         };
@@ -85897,179 +86976,6 @@ export interface components {
         UserPresencesResponse: {
             userPresences?: components['schemas']['UserPresence'][] | null;
         };
-        /** @description Represents a restriction on a user. */
-        UserRestriction: {
-            /**
-             * @description The resource path of the user restriction.
-             *
-             *     Formats:
-             *     * `universes/{universe_id}/user-restrictions/{user_restriction_id}`
-             *     * `universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}`
-             * @example universes/123/user-restrictions/123
-             */
-            path?: string;
-            /**
-             * Format: date-time
-             * @description The timestamp when the user restriction was last updated.
-             * @example 2023-07-05T12:34:56Z
-             */
-            readonly updateTime?: string;
-            /**
-             * @description The affected user.
-             * @example users/156
-             */
-            readonly user?: string;
-            /** @description The user is banned from the parent universe or place. */
-            gameJoinRestriction?: components['schemas']['UserRestriction_GameJoinRestriction'];
-        };
-        /** @description An entity capturing a state change on a type of restriction. */
-        UserRestrictionLog: {
-            /**
-             * @description The user to which this restriction update is applied.
-             * @example users/156
-             */
-            user?: string;
-            /**
-             * @description The place in which a user restriction was explicitly updated.
-             *     This field is empty if the log captures a state change applied on the
-             *     universe level.
-             * @example places/456
-             */
-            place?: string;
-            /** @description The moderator who issued the state change. */
-            moderator?: components['schemas']['UserRestrictionLog_Moderator'];
-            /**
-             * Format: date-time
-             * @description When the change happened.
-             * @example 2023-07-05T12:34:56Z
-             */
-            createTime?: string;
-            /**
-             * @description Whether the restriction was active after the action
-             *     represented by this log.
-             * @example true
-             */
-            active?: boolean;
-            /**
-             * Format: date-time
-             * @description The start time of the restriction.
-             * @example 2023-07-05T12:34:56Z
-             */
-            startTime?: string;
-            /**
-             * Format: duration
-             * @description The duration of the restriction.
-             *
-             *     If not specified, the restriction is permanent.
-             * @example 3s
-             */
-            duration?: string;
-            /**
-             * @description The reason the restriction was created.
-             *
-             *     This field *is not* displayed to the user.
-             * @example some private reason
-             */
-            privateReason?: string;
-            /**
-             * @description The user-facing reason the restriction was created.
-             *
-             *     This field *is* displayed to the user.
-             * @example some display reason
-             */
-            displayReason?: string;
-            /** @description The type of restriction for this log. */
-            restrictionType?: components['schemas']['UserRestrictionLog_RestrictionType'];
-            /**
-             * @description When true, the restriction will not be be propagated to alt accounts.
-             *
-             *     Defaults to false.
-             * @example true
-             */
-            excludeAltAccounts?: boolean;
-        };
-        /** @description An entity capturing the author of a state change. */
-        UserRestrictionLog_Moderator: {
-            /**
-             * @description A moderator identified by the User resource.
-             * @example users/156
-             */
-            robloxUser?: string;
-            /** @description A moderator identified as a Lua script on game server. */
-            gameServerScript?: components['schemas']['UserRestrictionLog_Moderator_GameServerScript'];
-        };
-        /** @description Represents a user-written Lua script executed on game server. */
-        UserRestrictionLog_Moderator_GameServerScript: Record<string, never>;
-        /** @description The type of restriction. */
-        UserRestrictionLog_RestrictionType: {
-            /** @description Represents game join restriction as one of the restriction type. */
-            gameJoinRestriction?: components['schemas']['UserRestrictionLog_RestrictionType_GameJoinRestriction'];
-        };
-        /** @description Represents game join restriction. */
-        UserRestrictionLog_RestrictionType_GameJoinRestriction: Record<string, never>;
-        /**
-         * @description A restriction means the affected user will not be able to join the parent
-         *     universe or place, and will be kicked if currently joined.
-         */
-        UserRestriction_GameJoinRestriction: {
-            /**
-             * @description By default, this is false since a user's access to an experience
-             *     is not restricted to begin with.
-             *
-             *     If this is set to true at the experience level, this becomes true
-             *     automatically at the place level for all places in the experience.
-             * @example true
-             */
-            active?: boolean;
-            /**
-             * Format: date-time
-             * @description The start time of the restriction.
-             * @example 2023-07-05T12:34:56Z
-             */
-            readonly startTime?: string;
-            /**
-             * Format: duration
-             * @description The duration of the restriction.
-             *
-             *     If not specified, the restriction is permanent. If specified, the range
-             *     must be from 1 second to 315,576,000,000 seconds, inclusive. Durations
-             *     with sub-second precision are not permitted.
-             * @example 3s
-             */
-            duration?: string;
-            /**
-             * @description The reason the restriction was created.
-             *
-             *     This field *is not* displayed to the user. 1,000 character maximum.
-             * @example some private reason
-             */
-            privateReason?: string;
-            /**
-             * @description The user-facing reason the restriction was created.
-             *
-             *     This field *is* displayed to the user. 400 character maximum.
-             * @example some display reason
-             */
-            displayReason?: string;
-            /**
-             * @description When true, the restriction will not be be propagated to alt accounts.
-             *
-             *     Defaults to false.
-             * @example true
-             */
-            excludeAltAccounts?: boolean;
-            /**
-             * @description This is true when the restriction doesn't directly apply to the parent
-             *     resource, but to some other ancestor resource.
-             *
-             *     For example, if a user restriction exists on universes/123, then any
-             *     places within that universe from which the user was not explicitly
-             *     restricted will have an inherited restriction and this field will be
-             *     `true`.
-             * @example true
-             */
-            readonly inherited?: boolean;
-        };
         /** @description Social network profiles of a user. */
         User_SocialNetworkProfiles: {
             /** @description Facebook profile URI. */
@@ -86114,7 +87020,10 @@ export interface components {
              *     Empty when valid.
              */
             errors: components['schemas']['PublicError'][];
-            /** @description The billing account the campaign would be created in. */
+            /**
+             * @description The billing account the campaign would be created in. Omitted when
+             *     targetUniverseId isn't owned by the group that owns the billing account.
+             */
             resolvedBillingAccountId?: string;
             /** @description Whether CreateCampaign would accept this request. */
             valid: boolean;
@@ -86254,9 +87163,24 @@ export interface components {
              */
             upVotePercent?: number;
         } | null;
+        'gin.H': {
+            [key: string]: unknown;
+        };
+        'internal_controller_http_controller.CrashDumpListItem': {
+            dump_id?: string;
+            engine_version?: string;
+            place_id?: number;
+            place_version?: number;
+            server_uptime?: number;
+            timestamp?: string;
+        };
         'internal_controller_http_controller.ErrorBody': {
             /** @example The request is unauthorized. */
             error?: string;
+        };
+        'internal_controller_http_controller.ListCrashDumpsResponse': {
+            data?: components['schemas']['internal_controller_http_controller.CrashDumpListItem'][];
+            total?: number;
         };
         'internal_controller_http_controller.QueryResultData': {
             /**
@@ -89400,63 +90324,6 @@ export interface operations {
             };
         };
     };
-    Assets_ChangeAssetVersionState: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                assetId: number;
-                versionNumber: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                'application/json-patch+json': components['schemas']['ChangeAssetVersionStateRequest'];
-                'application/json': components['schemas']['ChangeAssetVersionStateRequest'];
-                'text/json': components['schemas']['ChangeAssetVersionStateRequest'];
-                'application/*+json': components['schemas']['ChangeAssetVersionStateRequest'];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['Operation'];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['AssetsUploadApi.Status'];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['AssetsUploadApi.Status'];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['AssetsUploadApi.Status'];
-                };
-            };
-        };
-    };
     Assets_RollbackAssetVersion: {
         parameters: {
             query?: never;
@@ -89532,7 +90399,7 @@ export interface operations {
                     'application/json': components['schemas']['AssetsUploadApi.Asset'];
                 };
             };
-            /** @description Bad request - invalid request. */
+            /** @description Bad request - invalid request or asset type cannot be archived. Only Audio, Decal, MeshPart, and Video assets can be archived. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -91068,6 +91935,303 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['Place'];
+                };
+            };
+        };
+    };
+    Cloud_ListUserRestrictions__Using_Universes: {
+        parameters: {
+            query?: {
+                /**
+                 * @description The maximum number of user restrictions to return. The service might return
+                 *     fewer than this value. If unspecified, at most 10 user restrictions are
+                 *     returned. The maximum value is 100 and higher values are set to 100.
+                 */
+                maxPageSize?: number;
+                /**
+                 * @description A page token, received from a previous call, to retrieve a subsequent page.
+                 *
+                 *     When paginating, all other parameters provided to the subsequent call must
+                 *     match the call that provided the page token.
+                 */
+                pageToken?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The universe ID. */
+                universeId: string;
+                /** @description The place ID. */
+                placeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Roblox.OpenCloud.Cloud.V2.ListUserRestrictionsResponse'];
+                };
+            };
+        };
+    };
+    Cloud_GetUserRestriction__Using_Universes_Places: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The universe ID. */
+                universeId: string;
+                /** @description The place ID. */
+                placeId: string;
+                /** @description The user-restriction ID. */
+                userRestrictionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestriction'];
+                };
+            };
+        };
+    };
+    Cloud_UpdateUserRestriction__Using_Universes_Places: {
+        parameters: {
+            query?: {
+                /**
+                 * @description The list of fields to update.
+                 *
+                 *     The `game_join_restriction` field must be updated atomically; field masks
+                 *     that index into `game_join_restriction` (such as
+                 *     `"game_join_restriction.active"`) are not supported.
+                 */
+                updateMask?: string;
+                /** @description The unique key to use for idempotency. */
+                'idempotencyKey.key'?: string;
+                /**
+                 * @description The timestamp at which the first request was sent.
+                 *
+                 *     If this is further in the past than the lifetime of the idempotency key
+                 *     (which *may* exceed the annotated minimum lifetime), the server *must*
+                 *     return an error.
+                 */
+                'idempotencyKey.firstSent'?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The universe ID. */
+                universeId: string;
+                /** @description The place ID. */
+                placeId: string;
+                /** @description The user-restriction ID. */
+                userRestrictionId: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * @description The user restriction to update.
+         *
+         *     The user restriction's `path` field is used to identify the
+         *     user_restriction to update.
+         *
+         *     Formats:
+         *     * `universes/{universe_id}/user-restrictions/{user_restriction_id}`
+         *     * `universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}`
+         */
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestriction'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestriction'];
+                };
+            };
+        };
+    };
+    Cloud_ListUserRestrictions: {
+        parameters: {
+            query?: {
+                /**
+                 * @description The maximum number of user restrictions to return. The service might return
+                 *     fewer than this value. If unspecified, at most 10 user restrictions are
+                 *     returned. The maximum value is 100 and higher values are set to 100.
+                 */
+                maxPageSize?: number;
+                /**
+                 * @description A page token, received from a previous call, to retrieve a subsequent page.
+                 *
+                 *     When paginating, all other parameters provided to the subsequent call must
+                 *     match the call that provided the page token.
+                 */
+                pageToken?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The universe ID. */
+                universeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Roblox.OpenCloud.Cloud.V2.ListUserRestrictionsResponse'];
+                };
+            };
+        };
+    };
+    Cloud_GetUserRestriction__Using_Universes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The universe ID. */
+                universeId: string;
+                /** @description The user-restriction ID. */
+                userRestrictionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestriction'];
+                };
+            };
+        };
+    };
+    Cloud_UpdateUserRestriction__Using_Universes: {
+        parameters: {
+            query?: {
+                /**
+                 * @description The list of fields to update.
+                 *
+                 *     The `game_join_restriction` field must be updated atomically; field masks
+                 *     that index into `game_join_restriction` (such as
+                 *     `"game_join_restriction.active"`) are not supported.
+                 */
+                updateMask?: string;
+                /** @description The unique key to use for idempotency. */
+                'idempotencyKey.key'?: string;
+                /**
+                 * @description The timestamp at which the first request was sent.
+                 *
+                 *     If this is further in the past than the lifetime of the idempotency key
+                 *     (which *may* exceed the annotated minimum lifetime), the server *must*
+                 *     return an error.
+                 */
+                'idempotencyKey.firstSent'?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The universe ID. */
+                universeId: string;
+                /** @description The user-restriction ID. */
+                userRestrictionId: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * @description The user restriction to update.
+         *
+         *     The user restriction's `path` field is used to identify the
+         *     user_restriction to update.
+         *
+         *     Formats:
+         *     * `universes/{universe_id}/user-restrictions/{user_restriction_id}`
+         *     * `universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}`
+         */
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestriction'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Roblox.OpenCloud.Cloud.V2.UserRestriction'];
+                };
+            };
+        };
+    };
+    Cloud_ListUserRestrictionLogs: {
+        parameters: {
+            query?: {
+                /**
+                 * @description The maximum number of UserRestrictionLogs to return. The service may return
+                 *     fewer than this value. If unspecified, at most 10 UserRestrictionLogs are
+                 *     returned. The maximum value is 100 and higher values are set to 100.
+                 */
+                maxPageSize?: number;
+                /**
+                 * @description A page token, received from a previous call, to retrieve a subsequent page.
+                 *
+                 *     When paginating, all other parameters provided to the subsequent call must
+                 *     match the call that provided the page token.
+                 */
+                pageToken?: string;
+                /**
+                 * @description This field may be set to filter the logs returned.
+                 *
+                 *     The `filter` field supports a very small number of CEL:
+                 *
+                 *     * `user`
+                 *     * `place`
+                 *     * The `==` comparison operator is available.
+                 *     * The `&&` logical operator is also supported.
+                 *
+                 *     As an example, filtering for a user and a place takes the form
+                 *     `filter="user == 'users/123'" && "place == 'places/456'"`
+                 */
+                filter?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The universe ID. */
+                universeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Roblox.OpenCloud.Cloud.V2.ListUserRestrictionLogsResponse'];
                 };
             };
         };
@@ -92736,122 +93900,6 @@ export interface operations {
             };
         };
     };
-    Cloud_ListUserRestrictions__Using_Universes: {
-        parameters: {
-            query?: {
-                /**
-                 * @description The maximum number of user restrictions to return. The service might return
-                 *     fewer than this value. If unspecified, at most 10 user restrictions are
-                 *     returned. The maximum value is 100 and higher values are set to 100.
-                 */
-                maxPageSize?: number;
-                /**
-                 * @description A page token, received from a previous call, to retrieve a subsequent page.
-                 *
-                 *     When paginating, all other parameters provided to the subsequent call must
-                 *     match the call that provided the page token.
-                 */
-                pageToken?: string;
-            };
-            header?: never;
-            path: {
-                /** @description The universe ID. */
-                universe_id: string;
-                /** @description The place ID. */
-                place_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['ListUserRestrictionsResponse'];
-                };
-            };
-        };
-    };
-    Cloud_GetUserRestriction__Using_Universes_Places: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description The universe ID. */
-                universe_id: string;
-                /** @description The place ID. */
-                place_id: string;
-                /** @description The user-restriction ID. */
-                user_restriction_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['UserRestriction'];
-                };
-            };
-        };
-    };
-    Cloud_UpdateUserRestriction__Using_Universes_Places: {
-        parameters: {
-            query?: {
-                /**
-                 * @description The list of fields to update.
-                 *
-                 *     The `game_join_restriction` field must be updated atomically; field masks
-                 *     that index into `game_join_restriction` (such as
-                 *     `"game_join_restriction.active"`) are not supported.
-                 */
-                updateMask?: string;
-                /** @description The unique key to use for idempotency. */
-                'idempotencyKey.key'?: string;
-                /**
-                 * @description The timestamp at which the first request was sent.
-                 *
-                 *     If this is further in the past than the lifetime of the idempotency key
-                 *     (which *may* exceed the annotated minimum lifetime), the server *must*
-                 *     return an error.
-                 */
-                'idempotencyKey.firstSent'?: string;
-            };
-            header?: never;
-            path: {
-                /** @description The universe ID. */
-                universe_id: string;
-                /** @description The place ID. */
-                place_id: string;
-                /** @description The user-restriction ID. */
-                user_restriction_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                'application/json': components['schemas']['UserRestriction'];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['UserRestriction'];
-                };
-            };
-        };
-    };
     Cloud_CreateLuauExecutionSessionTask__Using_Universes_Places: {
         parameters: {
             query?: never;
@@ -93119,167 +94167,6 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['Roblox.Subscriptions.OpenCloud.V2.Subscription'];
-                };
-            };
-        };
-    };
-    Cloud_ListUserRestrictions: {
-        parameters: {
-            query?: {
-                /**
-                 * @description The maximum number of user restrictions to return. The service might return
-                 *     fewer than this value. If unspecified, at most 10 user restrictions are
-                 *     returned. The maximum value is 100 and higher values are set to 100.
-                 */
-                maxPageSize?: number;
-                /**
-                 * @description A page token, received from a previous call, to retrieve a subsequent page.
-                 *
-                 *     When paginating, all other parameters provided to the subsequent call must
-                 *     match the call that provided the page token.
-                 */
-                pageToken?: string;
-            };
-            header?: never;
-            path: {
-                /** @description The universe ID. */
-                universe_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['ListUserRestrictionsResponse'];
-                };
-            };
-        };
-    };
-    Cloud_GetUserRestriction__Using_Universes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description The universe ID. */
-                universe_id: string;
-                /** @description The user-restriction ID. */
-                user_restriction_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['UserRestriction'];
-                };
-            };
-        };
-    };
-    Cloud_UpdateUserRestriction__Using_Universes: {
-        parameters: {
-            query?: {
-                /**
-                 * @description The list of fields to update.
-                 *
-                 *     The `game_join_restriction` field must be updated atomically; field masks
-                 *     that index into `game_join_restriction` (such as
-                 *     `"game_join_restriction.active"`) are not supported.
-                 */
-                updateMask?: string;
-                /** @description The unique key to use for idempotency. */
-                'idempotencyKey.key'?: string;
-                /**
-                 * @description The timestamp at which the first request was sent.
-                 *
-                 *     If this is further in the past than the lifetime of the idempotency key
-                 *     (which *may* exceed the annotated minimum lifetime), the server *must*
-                 *     return an error.
-                 */
-                'idempotencyKey.firstSent'?: string;
-            };
-            header?: never;
-            path: {
-                /** @description The universe ID. */
-                universe_id: string;
-                /** @description The user-restriction ID. */
-                user_restriction_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                'application/json': components['schemas']['UserRestriction'];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['UserRestriction'];
-                };
-            };
-        };
-    };
-    Cloud_ListUserRestrictionLogs: {
-        parameters: {
-            query?: {
-                /**
-                 * @description The maximum number of UserRestrictionLogs to return. The service may return
-                 *     fewer than this value. If unspecified, at most 10 UserRestrictionLogs are
-                 *     returned. The maximum value is 100 and higher values are set to 100.
-                 */
-                maxPageSize?: number;
-                /**
-                 * @description A page token, received from a previous call, to retrieve a subsequent page.
-                 *
-                 *     When paginating, all other parameters provided to the subsequent call must
-                 *     match the call that provided the page token.
-                 */
-                pageToken?: string;
-                /**
-                 * @description This field may be set to filter the logs returned.
-                 *
-                 *     The `filter` field supports a very small number of CEL:
-                 *
-                 *     * `user`
-                 *     * `place`
-                 *     * The `==` comparison operator is available.
-                 *     * The `&&` logical operator is also supported.
-                 *
-                 *     As an example, filtering for a user and a place takes the form
-                 *     `filter="user == 'users/123'" && "place == 'places/456'"`
-                 */
-                filter?: string;
-            };
-            header?: never;
-            path: {
-                /** @description The universe ID. */
-                universe_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    'application/json': components['schemas']['ListUserRestrictionLogsResponse'];
                 };
             };
         };
@@ -93586,6 +94473,833 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['OpenCloudUsers.Operation'];
+                };
+            };
+        };
+    };
+    Commerce_ListCommerceProducts: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                experienceId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ListCommerceProductsResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+        };
+    };
+    Commerce_CreateCommerceProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                experienceId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CommerceApi_Models_Requests_CreateCommerceProductRequest'];
+                'application/json': components['schemas']['CommerceApi_Models_Requests_CreateCommerceProductRequest'];
+                'text/json': components['schemas']['CommerceApi_Models_Requests_CreateCommerceProductRequest'];
+                'application/*+json': components['schemas']['CommerceApi_Models_Requests_CreateCommerceProductRequest'];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_CreateCommerceProductResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+        };
+    };
+    Commerce_GetVirtualBenefit: {
+        parameters: {
+            query?: {
+                benefitType?: components['schemas']['CommerceCommon_Enums_GrantableType'];
+            };
+            header?: never;
+            path: {
+                experienceId: number;
+                assetId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_GetVirtualBenefitResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+        };
+    };
+    Commerce_UpdateCommerceProductDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                experienceId: number;
+                commerceProductId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CommerceApi_Models_Requests_UpdateCommerceProductDraftRequest'];
+                'application/json': components['schemas']['CommerceApi_Models_Requests_UpdateCommerceProductDraftRequest'];
+                'text/json': components['schemas']['CommerceApi_Models_Requests_UpdateCommerceProductDraftRequest'];
+                'application/*+json': components['schemas']['CommerceApi_Models_Requests_UpdateCommerceProductDraftRequest'];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+        };
+    };
+    Commerce_ArchiveCommerceProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                experienceId: number;
+                commerceProductId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+        };
+    };
+    Commerce_UploadVirtualBenefitImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                experienceId: number;
+                commerceProductId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'multipart/form-data': {
+                    /**
+                     * Format: int64
+                     * @description Universe id.
+                     */
+                    UniverseId?: number;
+                    /**
+                     * Format: int64
+                     * @description The external commerce product id.
+                     */
+                    'CommerceProductId.Id'?: number;
+                    /** @description The full external commerce product id. */
+                    'CommerceProductId.ExternalId'?: string;
+                    /**
+                     * Format: binary
+                     * @description Image file.
+                     */
+                    ImageFile?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_UploadVirtualBenefitImageResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+        };
+    };
+    Commerce_UpdateCommerceProductStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                experienceId: number;
+                commerceProductId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CommerceApi_Models_Requests_UpdateCommerceProductStatusRequest'];
+                'application/json': components['schemas']['CommerceApi_Models_Requests_UpdateCommerceProductStatusRequest'];
+                'text/json': components['schemas']['CommerceApi_Models_Requests_UpdateCommerceProductStatusRequest'];
+                'application/*+json': components['schemas']['CommerceApi_Models_Requests_UpdateCommerceProductStatusRequest'];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_UpdateCommerceProductResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CommerceApi_Models_Responses_ErrorResponse'];
+                };
+            };
+        };
+    };
+    ContentQualityV1_GetUniverseQualityStatus: {
+        parameters: {
+            query: {
+                useCase: components['schemas']['UniverseQualityStatusUseCase'];
+            };
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UniverseQualityStatusResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ContentQualityV1_GetThumbnailSignals: {
+        parameters: {
+            query?: {
+                assetIds?: string;
+                useCase?: components['schemas']['ThumbnailSignalsUseCase'];
+            };
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ThumbnailSignalsResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    CoreContentTransaction_GetMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['MetadataResponse'];
+                };
+            };
+        };
+    };
+    CoreContentTransaction_Deposit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['DepositRequest'];
+                'application/json': components['schemas']['DepositRequest'];
+                'text/json': components['schemas']['DepositRequest'];
+                'application/*+json': components['schemas']['DepositRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreateUniverseTransactionResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CoreContentTransactionApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CoreContentTransactionApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CoreContentTransactionApi.ErrorResponse'];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CoreContentTransactionApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    CoreContentTransaction_Refund: {
+        parameters: {
+            query?: {
+                variant?: components['schemas']['TransactionVariantEnum'];
+            };
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CoreContentTransactionApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CoreContentTransactionApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CoreContentTransactionApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    CoreContentTransaction_GetStatus: {
+        parameters: {
+            query?: {
+                variant?: components['schemas']['TransactionVariantEnum'];
+            };
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UniverseTransactionStatusResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CoreContentTransactionApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CoreContentTransactionApi.ErrorResponse'];
                 };
             };
         };
@@ -94995,6 +96709,61 @@ export interface operations {
             };
         };
     };
+    CreatorDevex_GetDevexEligibleRobux: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['GetCreatorDevexEligibleRobuxResponse'];
+                    'application/json': components['schemas']['GetCreatorDevexEligibleRobuxResponse'];
+                    'text/json': components['schemas']['GetCreatorDevexEligibleRobuxResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['CreatorDevexDataService.ErrorResponse'];
+                    'application/json': components['schemas']['CreatorDevexDataService.ErrorResponse'];
+                    'text/json': components['schemas']['CreatorDevexDataService.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['CreatorDevexDataService.ErrorResponse'];
+                    'application/json': components['schemas']['CreatorDevexDataService.ErrorResponse'];
+                    'text/json': components['schemas']['CreatorDevexDataService.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['CreatorDevexDataService.ErrorResponse'];
+                    'application/json': components['schemas']['CreatorDevexDataService.ErrorResponse'];
+                    'text/json': components['schemas']['CreatorDevexDataService.ErrorResponse'];
+                };
+            };
+        };
+    };
     LiveStats_GetLiveEvents: {
         parameters: {
             query: {
@@ -95019,6 +96788,98 @@ export interface operations {
                 content: {
                     'application/json': components['schemas']['GetLiveEventsResponse'];
                 };
+            };
+        };
+    };
+    Changelog_GetPosts: {
+        parameters: {
+            query?: {
+                tag?: string;
+                page?: number;
+                pageSize?: number;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ChangelogPostsResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    Changelog_GetPinnedPosts: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ChangelogPostsResponse'];
+                };
+            };
+        };
+    };
+    Changelog_GetPost: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ChangelogPost'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -95675,6 +97536,38 @@ export interface operations {
             };
         };
     };
+    DocSiteFeed_GetFeeds: {
+        parameters: {
+            query?: {
+                surfaceType?: string;
+                feedTypes?: string;
+                perPage?: number;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetFeedsResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     GamePasses_CreateGamePass: {
         parameters: {
             query?: never;
@@ -95971,6 +97864,115 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['GamePasses.ErrorResponse'];
+                };
+            };
+        };
+    };
+    GameserverDatamodelDumps_ListCrashDumps: {
+        parameters: {
+            query: {
+                /** @description Universe ID */
+                universe_id: number;
+                /** @description Place ID (optional filter) */
+                place_id?: number;
+                /** @description Start time (ISO 8601 / RFC3339) */
+                start_time?: string;
+                /** @description End time (ISO 8601 / RFC3339) */
+                end_time?: string;
+                /** @description Offset */
+                offset?: number;
+                /** @description Limit (clamped to 100) */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['internal_controller_http_controller.ListCrashDumpsResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GameserverDatamodelDumps_GetCrashDump: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Crash dump ID */
+                dump_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['gin.H'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['gin.H'];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['gin.H'];
                 };
             };
         };
@@ -97962,7 +99964,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -97998,7 +100000,7 @@ export interface operations {
                     'application/json': components['schemas']['OperationErrorResponse'];
                 };
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -98030,7 +100032,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -98066,7 +100068,7 @@ export interface operations {
                     'application/json': components['schemas']['OperationErrorResponse'];
                 };
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -98096,7 +100098,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Success */
+            /** @description OK */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -98132,7 +100134,7 @@ export interface operations {
                     'application/json': components['schemas']['OperationErrorResponse'];
                 };
             };
-            /** @description Server Error */
+            /** @description Internal Server Error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -102456,6 +104458,24 @@ export interface operations {
                     'application/json': components['schemas']['VirtualEventsApi.ProblemDetails'];
                 };
             };
+            /** @description The API key or OAuth2 token could not be verified. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['VirtualEventsApi.ProblemDetails'];
+                };
+            };
+            /** @description The API key or OAuth2 token doesn't grant `universe.event:read` on the event's universe. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['VirtualEventsApi.ProblemDetails'];
+                };
+            };
             /** @description Event does not exist. */
             404: {
                 headers: {
@@ -102495,7 +104515,7 @@ export interface operations {
                     'application/json': components['schemas']['VirtualEventsApi.ProblemDetails'];
                 };
             };
-            /** @description Caller is not authenticated. */
+            /** @description Caller is not authenticated or the API key or OAuth2 token could not be verified. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -102504,7 +104524,7 @@ export interface operations {
                     'application/json': components['schemas']['VirtualEventsApi.ProblemDetails'];
                 };
             };
-            /** @description Caller can read the event but lacks delete permission. */
+            /** @description Caller can read the event but lacks delete permission, or the API key or OAuth2 token doesn't grant `universe.event:write` on the event's universe. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -102571,7 +104591,7 @@ export interface operations {
                     'application/json': components['schemas']['VirtualEventsApi.ProblemDetails'];
                 };
             };
-            /** @description Caller is not authenticated. */
+            /** @description Caller is not authenticated or the API key or OAuth2 token could not be verified. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -102580,7 +104600,7 @@ export interface operations {
                     'application/json': components['schemas']['VirtualEventsApi.ProblemDetails'];
                 };
             };
-            /** @description Caller can read but lacks edit permission. */
+            /** @description Caller can read but lacks edit permission, or the API key or OAuth2 token doesn't grant `universe.event:write` on the event's universe. */
             403: {
                 headers: {
                     [name: string]: unknown;

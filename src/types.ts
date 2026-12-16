@@ -1642,6 +1642,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Gets audio metadata for the given asset ids. */
         get: {
             parameters: {
                 query?: {
@@ -2487,6 +2488,72 @@ export interface paths {
         get: operations['Cloud_GetGroupRole'];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/cloud/v2/notification-opt-in': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get User Notification Opt-In
+         * @description Reports whether the user is opted in to receive notifications for the universe. Creating a notification can still fail because of opt-out, rate limits, moderation, or delivery policy.
+         */
+        get: operations['Cloud_GetUserNotificationOptIn'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/cloud/v2/notifications': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Scheduled Notifications
+         * @description Lists scheduled experience notifications for a user in a universe. Every request must include the `filter` query parameter in the URL. Pass one URL-encoded expression containing `universe`, `user`, and exactly one `state`.
+         *
+         *     Request URL: `GET /cloud/v2/notifications?filter=<URL-encoded filter>`
+         *
+         *     In Roblox Studio, call `HttpService:UrlEncode(filter)` and append the result after `?filter=` before calling `HttpService:RequestAsync()`. For the Studio workflow, see [Experience Notifications](https://create.roblox.com/docs/production/promotion/experience-notifications).
+         *
+         *     For the next page, send the same `filter` and set `pageToken` to the `nextPageToken` from the previous response.
+         */
+        get: operations['Cloud_ListScheduledNotifications'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/cloud/v2/notifications/{notificationId}:cancel': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel Scheduled Notification
+         * @description Cancels a scheduled experience notification that has not been sent.
+         */
+        post: operations['Cloud_CancelScheduledNotification'];
         delete?: never;
         options?: never;
         head?: never;
@@ -12731,6 +12798,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/material-generation/v2/generate-material-async': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generates a material */
+        post: operations['MaterialGeneration_GenerateMaterialV2'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/material-generation/v2/get-generated-material': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations['MaterialGeneration_GetGenerateMaterial'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/material-generation/v2/get-uploaded-material': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gets the upload status of operation */
+        post: operations['MaterialGeneration_GetUploadedMaterial'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/material-generation/v2/upload-material-async': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Uploads a material asynchronously */
+        post: operations['MaterialGeneration_UploadMaterialV2'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/messaging-service/v1/universes/{universeId}/topics/{topic}': {
         parameters: {
             query?: never;
@@ -14048,6 +14182,453 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/studio-user-data-api/beta-feature': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lists all of the beta features from the DB for the user
+         * @description Retrieve beta features a user has opted into.
+         */
+        get: operations['BetaFeature_ListAllBetaFeatures'];
+        put?: never;
+        /**
+         * Adds beta feature to database.
+         * @description Update beta features a user has opted into.
+         */
+        post: operations['BetaFeature_CreateBetaFeature'];
+        /**
+         * Deletes multiple beta features by their names
+         * @description Allows user to opt-out of beta feature.
+         */
+        delete: operations['BetaFeature_DeleteBetaFeatures'];
+        options?: never;
+        head?: never;
+        /**
+         * Updates beta features with partial updates
+         * @description Update beta features a user has opted into.
+         */
+        patch: operations['BetaFeature_UpdateBetaFeature'];
+        trace?: never;
+    };
+    '/studio-user-data-api/beta-feature-metadata': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets the BetaFeature metadata from the database.
+         * @description Retrieves associated beta feature metadata.
+         */
+        get: operations['BetaFeatureMetadata_GetBetaFeatureMetadata'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Adds BetaFeature Metadata to database.
+         * @description Updates associated beta feature metadata.
+         */
+        patch: operations['BetaFeatureMetadata_CreateOrUpdateBetaFeatureMetadata'];
+        trace?: never;
+    };
+    '/studio-user-data-api/beta-feature/initialize': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Removes a specific plugin metadata
+         * @description Creates a user beta features record.
+         */
+        post: operations['BetaFeature_InitializeBetaFeatures'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/studio-user-data-api/plugin-metadata': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List all the plugin metadata from the database.
+         * @description Retrieves plugin metadata user record.
+         */
+        get: operations['PluginMetadata_ListAllPluginMetadata'];
+        put?: never;
+        /**
+         * Adds plugin metadata to database.
+         * @description Creates new plugin metadata user record.
+         */
+        post: operations['PluginMetadata_CreatePluginMetadata'];
+        /**
+         * Clears all user plugin metadata
+         * @description Deletes plugin metadata user records.
+         */
+        delete: operations['PluginMetadata_ClearPluginMetadata'];
+        options?: never;
+        head?: never;
+        /**
+         * Updates a plugin metadata with a partial update
+         * @description Updates plugin metadata user records.
+         */
+        patch: operations['PluginMetadata_UpdatePluginMetadata'];
+        trace?: never;
+    };
+    '/studio-user-data-api/plugin-metadata/batch': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Batch add or update plugin metadata to database.
+         * @description Batch updates of plugin metadata.
+         */
+        patch: operations['PluginMetadata_BatchUpdateOrCreatePluginMetadata'];
+        trace?: never;
+    };
+    '/studio-user-data-api/plugin-metadata/{pluginAssetId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Removes a specific plugin metadata
+         * @description Deletes plugin metadata user records for a specific plugin.
+         */
+        delete: operations['PluginMetadata_RemovePluginMetadata'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/studio-user-settings/plugin-permissions': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get all plugin permissions for a user and a specified plugin permission type.
+         *     If permissionType is not specified, the default permission type returned will be ScriptInjection for backwards compatability.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Plugin permission type. */
+                    permissionType?: string;
+                    /** @description Start Id. This parameter is deprecated and will be replaced with a string based cursor. */
+                    exclusiveStartId?: number;
+                    /** @description Size of a page. */
+                    pageSize?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['PluginPermissionResponseCollection'][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/studio-user-settings/plugin-permissions/types': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get plugin permissions for a user and plugin.
+         *     If permissionType is not specified, retrieve all plugin permission types for the plugin.
+         *     Otherwise, only retrieve plugin permissions for the plugin and the specified plugin permission type.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Plugin permission type. */
+                    permissionType?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['PluginPermissionResponse'][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/studio-user-settings/plugin-permissions/v2/plugins': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get all plugin permissions for a user and a specified plugin permission type.
+         *     If permissionType is not specified, the default permission type returned will be ScriptInjection for backwards compatability.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Plugin permission type. */
+                    permissionType?: string;
+                    /** @description Cursor used for pagination in EaaS. */
+                    cursor?: string;
+                    /** @description Size of a page. */
+                    pageSize?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['PluginPermissionResponseCollectionPaginatedResponse'];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/studio-user-settings/plugin-permissions/{pluginId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get plugin permissions for a user and plugin.
+         *     If permissionType is not specified, retrieve all plugin permission types for the plugin.
+         *     Otherwise, only retrieve plugin permissions for the plugin and the specified plugin permission type.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Plugin permission type. */
+                    permissionType?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description Id of the plugin. */
+                    pluginId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['PluginPermissionResponse'][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Creates or updates plugin permissions for a user and plugin. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Id of the plugin. */
+                    pluginId: number;
+                };
+                cookie?: never;
+            };
+            /** @description Raw JSON request of the permission type. */
+            requestBody?: {
+                content: {
+                    'application/json-patch+json': unknown;
+                    'application/json': unknown;
+                    'text/json': unknown;
+                    'application/*+json': unknown;
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/studio-user-settings/v1/user/studiodata/{clientKey}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get studio user data for a user and the clientKey. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The client key of the data. */
+                    clientKey: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': unknown;
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Creates or updates studio user data for a user and the clientKey. */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The client key of the data. */
+                    clientKey: string;
+                };
+                cookie?: never;
+            };
+            /** @description JSON object of the studio user data. */
+            requestBody?: {
+                content: {
+                    'application/json-patch+json': unknown;
+                    'application/json': unknown;
+                    'text/json': unknown;
+                    'application/*+json': unknown;
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        trace?: never;
+    };
     '/thumbnail-personalization-api/v1/universes/{universeId}/personalization': {
         parameters: {
             query?: never;
@@ -14788,138 +15369,6 @@ export interface paths {
                     'text/json': components['schemas']['Roblox.Authentication.Api.Models.AccountPinRequest'];
                 };
             };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiSuccessResponse'];
-                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiSuccessResponse'];
-                    };
-                };
-                /** @description 0: Authorization has been denied for this request. */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: Token Validation Failed */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        /** Request for deletes the account pin from the account. */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Authentication.Api.Models.AccountPinRequest'];
-                    'text/json': components['schemas']['Roblox.Authentication.Api.Models.AccountPinRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiSuccessResponse'];
-                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiSuccessResponse'];
-                    };
-                };
-                /** @description 0: Authorization has been denied for this request. */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: Token Validation Failed */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        /** Request made to update the account pin on the account. */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** @description The request body. */
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Authentication.Api.Models.AccountPinRequest'];
-                    'text/json': components['schemas']['Roblox.Authentication.Api.Models.AccountPinRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiSuccessResponse'];
-                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiSuccessResponse'];
-                    };
-                };
-                /** @description 0: Authorization has been denied for this request. */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: Token Validation Failed */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        trace?: never;
-    };
-    '/v1/account/pin/lock': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Request to locks the account which has an account pin enabled. */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
             responses: {
                 /** @description OK */
                 200: {
@@ -20255,6 +20704,7 @@ export interface paths {
                  *     154: License approval is pending.
                  *     155: License approval was rejected.
                  *     156: Publish request does not match approved license submission.
+                 *     157: This item can’t be published because its name includes a reserved name. Change it to continue.
                  */
                 400: {
                     headers: {
@@ -21454,6 +21904,7 @@ export interface paths {
                  *     113: Item Id is invalid.
                  *     122: Invalid name.
                  *     123: Invalid description.
+                 *     157: This item can’t be published because its name includes a reserved name. Change it to continue.
                  */
                 400: {
                     headers: {
@@ -24141,156 +24592,6 @@ export interface paths {
                 };
                 /** @description 0: An unexpected error occurred. */
                 501: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/v1/external/loginAndLink': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Deprecated endpoint
-         *     Logins in a user to Roblox, then links the Roblox account to the external provider ID
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Authentication.Api.Models.Request.ExternalLoginAndLinkRequest'];
-                    'text/json': components['schemas']['Roblox.Authentication.Api.Models.Request.ExternalLoginAndLinkRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Authentication.Api.Models.LoginResponse'];
-                    };
-                };
-                /**
-                 * @description 0: Token Validation Failed
-                 *     44: Login is unavailable in your country.
-                 */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/v1/external/signup': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Signs a user up for Roblox and links the account to the authenticated external provider ID */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Authentication.Api.Models.Request.ExternalSignupRequest'];
-                    'text/json': components['schemas']['Roblox.Authentication.Api.Models.Request.ExternalSignupRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /**
-                 * @description 0: Token Validation Failed
-                 *     36: Password is not complex enough.
-                 *     37: Password is too similar to username.
-                 */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/v1/external/unlink': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Unlink the logged in Roblox account from the current external provider ID */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Authentication.Api.Models.Request.ExternalUnlinkRequest'];
-                    'text/json': components['schemas']['Roblox.Authentication.Api.Models.Request.ExternalUnlinkRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: Token Validation Failed */
-                403: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -37936,80 +38237,6 @@ export interface paths {
         };
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/v1/social/{provider}/disconnect': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Removes the given social authentication method from current Roblox user if it is connected. */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description The social authentication provider, e.g. Facebook */
-                    provider: string;
-                };
-                cookie?: never;
-            };
-            /** @description The request body for additional parameters that may be required for disconnect */
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Authentication.Api.Models.SocialAuthenticationDisconnectRequest'];
-                    'text/json': components['schemas']['Roblox.Authentication.Api.Models.SocialAuthenticationDisconnectRequest'];
-                };
-            };
-            responses: {
-                /** @description Successfully disconnected the authentication provider, if it was connected */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
-                        'text/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
-                    };
-                };
-                /** @description Bad request */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: Authorization has been denied for this request. */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Forbidden */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Internal server error */
-                500: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
         delete?: never;
         options?: never;
         head?: never;
@@ -59644,6 +59871,27 @@ export interface components {
              */
             benchmarkTime?: string;
         };
+        /** @description Request model for Create Beta Feature endpoint */
+        BetaFeatureDto: {
+            /** @description Gets or Sets the FeatureName Property */
+            FeatureName: string;
+            /** @description Gets or Sets the Date Property */
+            Date: string;
+            /** @description Gets or Sets the Enabled Property */
+            Enabled: boolean;
+            /** @description Gets or Sets the Carryover Property */
+            Carryover?: boolean | null;
+            /**
+             * Format: int32
+             * @description Gets or Sets the Optout Property
+             */
+            Optout?: number | null;
+        };
+        /** @description Dto object for the Beta Features Metadata type */
+        BetaFeatureMetadataDto: {
+            /** @description Gets or Sets the BetaFeaturesEnrolled Property */
+            BetaFeaturesEnrolled: boolean;
+        };
         /** @description Response object for a billing statement. */
         BillDetailsResponse: {
             /** @description Gets or sets the account state. */
@@ -61271,6 +61519,22 @@ export interface components {
             /** Format: int32 */
             nanos?: number;
         };
+        /** @description Request model for Create Beta Feature endpoint */
+        CreateBetaFeatureRequest: {
+            /** @description Gets or Sets the FeatureName Property */
+            FeatureName: string;
+            /** @description Gets or Sets the Date Property */
+            Date: string;
+            /** @description Gets or Sets the Enabled Property */
+            Enabled: boolean;
+            /** @description Gets or Sets the Carryover Property */
+            Carryover?: boolean | null;
+            /**
+             * Format: int32
+             * @description Gets or Sets the Optout Property
+             */
+            Optout?: number | null;
+        };
         CreateCampaignRequest: {
             /** @description Whether ad credit is reloaded automatically when it runs low. Defaults to false. */
             autoReloadAdCreditEnabled?: boolean;
@@ -61605,6 +61869,11 @@ export interface components {
         CreateNotificationStringResponse: {
             id?: string | null;
         };
+        /** @description Request model for Create or Update Beta Features Metadata endpoint */
+        CreateOrUpdateBetaFeatureMetadataRequest: {
+            /** @description Gets or Sets the BetaFeaturesEnrolled Property */
+            BetaFeaturesEnrolled: boolean;
+        };
         /** @description Response object for Roblox.CloudPricing.ServiceEfficiencyApi.Operations.CreatePaymentProfileOperation */
         CreatePaymentProfileResponse: {
             /** @description Gets or sets the client secret to complete payment profile creation. */
@@ -61633,6 +61902,32 @@ export interface components {
              * @example 7
              */
             versionNumber?: number;
+        };
+        /** @description Request model for Create Plugin Metadata endpoint */
+        CreatePluginMetadataRequest: {
+            /**
+             * Format: int64
+             * @description Gets or Sets the pluginAssetId Property
+             */
+            pluginAssetId: number;
+            /**
+             * Format: int64
+             * @description Gets or Sets the assetVersionId Property
+             */
+            assetVersionId: number;
+            /**
+             * Format: int64
+             * @description Gets or Sets the latestVersion Property
+             */
+            latestVersion: number;
+            /** @description Gets or Sets the enabled Property */
+            enabled: boolean;
+            /** @description Gets or Sets the moderated Property */
+            moderated: boolean;
+            /** @description Gets or Sets the pluginName Property */
+            pluginName: string;
+            /** @description Gets or Sets the autoUpdateEnabled Property */
+            autoUpdateEnabled: boolean;
         };
         /** @description An create request for a private server */
         CreatePrivateServerRequest: {
@@ -62961,47 +63256,18 @@ export interface components {
          * @enum {string}
          */
         DataStatus: 'Valid' | 'Projected' | 'NotStatisticallySignificant' | 'InsufficientSampleSize';
-        /** @description Represents a data store. */
+        /** @description The data store object with its name and created time. */
         DataStore: {
             /**
-             * @description The resource path of the data store.
-             *
-             *     Format: `universes/{universe_id}/data-stores/{data_store_id}`
-             * @example universes/123/data-stores/some-data-store
+             * Format: binary
+             * @description The name of your data store.
              */
-            path?: string;
+            name?: string;
             /**
              * Format: date-time
-             * @description The timestamp when the data store was created.
-             * @example 2023-07-05T12:34:56Z
+             * @description The timestamp of when the data store was created in the ISO time format.
              */
-            readonly createTime?: string;
-            /**
-             * Format: date-time
-             * @description The timestamp when the data store will expire (or did expire).
-             *
-             *     This field is set when the data store is soft-deleted and indicates
-             *     when it will be permanently removed.
-             * @example 2023-07-05T12:34:56Z
-             */
-            readonly expireTime?: string;
-            /**
-             * Format: enum
-             * @description The state of the data store.
-             *
-             *     Possible values:
-             *
-             *       | Value | Description |
-             *       | --- | --- |
-             *       | STATE_UNSPECIFIED | The default value. This value is used if the state is omitted. |
-             *       | ACTIVE | The data store is active. |
-             *       | DELETED | The data store is deleted.  After the expiration time passes, it will be permanently deleted. |
-             * @example STATE_UNSPECIFIED
-             * @enum {string}
-             */
-            readonly state?: 'STATE_UNSPECIFIED' | 'ACTIVE' | 'DELETED';
-            /** @description The ID of the data store. Matches the last segment of the path. */
-            readonly id?: string;
+            createdTime?: string | null;
         };
         /** @description A key-value entry in a data store. */
         DataStoreEntry: {
@@ -63069,7 +63335,7 @@ export interface components {
              *     * Negative infinity: `{"m": null, "t": "numeric", "v": "-inf"}`
              *     * NaN: `{"m": null, "t": "numeric", "v": "nan"}`
              */
-            value?: components['schemas']['GoogleProtobufValue'];
+            value?: unknown;
             /**
              * @description The resource ID of the entry.
              *
@@ -63082,7 +63348,6 @@ export interface components {
              *
              *     Each value must be a user resource path in the format `users/{user_id}`,
              *     not a bare user ID.
-             * @example users/123
              */
             users?: string[];
             /** @description An arbitrary set of attributes associated with the entry. */
@@ -63098,6 +63363,59 @@ export interface components {
             keyTemplate?: string | null;
             /** @description A JSON path to a value if it lives in a JSON object. */
             valuePath?: string | null;
+        };
+        /** @description Represents a data store. */
+        'DataStores.DataStore': {
+            /**
+             * @description The resource path of the data store.
+             *
+             *     Format: `universes/{universe_id}/data-stores/{data_store_id}`
+             * @example universes/123/data-stores/some-data-store
+             */
+            path?: string;
+            /**
+             * Format: date-time
+             * @description The timestamp when the data store was created.
+             * @example 2023-07-05T12:34:56Z
+             */
+            readonly createTime?: string;
+            /**
+             * Format: date-time
+             * @description The timestamp when the data store will expire (or did expire).
+             *
+             *     This field is set when the data store is soft-deleted and indicates
+             *     when it will be permanently removed.
+             * @example 2023-07-05T12:34:56Z
+             */
+            readonly expireTime?: string;
+            /**
+             * Format: enum
+             * @description The state of the data store.
+             *
+             *     Possible values:
+             *
+             *       | Value | Description |
+             *       | --- | --- |
+             *       | STATE_UNSPECIFIED | The default value. This value is used if the state is omitted. |
+             *       | ACTIVE | The data store is active. |
+             *       | DELETED | The data store is deleted.  After the expiration time passes, it will be permanently deleted. |
+             * @example STATE_UNSPECIFIED
+             * @enum {string}
+             */
+            readonly state?: 'STATE_UNSPECIFIED' | 'ACTIVE' | 'DELETED';
+            /** @description The ID of the data store. Matches the last segment of the path. */
+            readonly id?: string;
+        };
+        'DataStores.Google.Protobuf.WellKnownTypes.Any': {
+            '@type': string;
+        } & {
+            [key: string]: unknown;
+        };
+        'DataStores.Google.Rpc.Status': {
+            /** Format: int32 */
+            code?: number;
+            message?: string;
+            details?: components['schemas']['DataStores.Google.Protobuf.WellKnownTypes.Any'][];
         };
         /** @description Representation of a decal asset. */
         Decal:
@@ -63149,6 +63467,11 @@ export interface components {
         /** @description Insight for default thumbnail. */
         DefaultThumbnailInsight: {
             isDefaultThumbnail?: boolean;
+        };
+        /** @description Request model for Delete Beta Features endpoint */
+        DeleteBetaFeaturesRequest: {
+            /** @description Gets or Sets the betaFeatures Property - list of feature names to delete */
+            betaFeatures: string[];
         };
         /** @description Response to delete a custom matchmaking signal. */
         DeleteCustomMatchmakingSignalResponse: {
@@ -64293,8 +64616,10 @@ export interface components {
             tagline?: string | null;
             categories?: components['schemas']['CategoryResponse'][] | null;
             thumbnails?: components['schemas']['ThumbnailResponse'][] | null;
-            /** @description Whether all requested thumbnails were successfully persisted. Returned on Create/Update. */
+            /** @description Whether all requested thumbnails were successfully persisted. Returned on Create and Update if new thumbnails are requested. */
             allThumbnailsCreated?: boolean | null;
+            /** @description Whether all requested categories were updated. Returned on Update if new categories are requested. */
+            categoriesUpdated?: boolean | null;
             /** @description Authenticated caller's RSVP status. Omitted for unauthenticated callers. */
             userRsvpStatus?: components['schemas']['RsvpStatus'] | null;
             /** Format: date-time */
@@ -64596,6 +64921,28 @@ export interface components {
         GameVoteResponseApiArrayResponse: {
             data?: components['schemas']['GameVoteResponse'][] | null;
         };
+        /** @description The operation response for a !:GenerateMaterialAsyncOperation */
+        GenerateMaterialOperationResponse: {
+            /**
+             * Format: uuid
+             * @description The operation id
+             */
+            operationId?: string;
+            /** @description Public error code for fialure */
+            error?: components['schemas']['TextToImagePublicError'] | null;
+            /** @description The text used to generate the color map. Can be used to give user feedback. */
+            filteredText?: string | null;
+        };
+        /** @description The request response */
+        GenerateMaterialRequest: {
+            /** @description Text prompt to generate the material with */
+            textPrompt?: string | null;
+            /**
+             * Format: int32
+             * @description Number of samples to request
+             */
+            samples?: number | null;
+        };
         /** @description The request to generate a metrics summary. */
         GenerateMetricsSummaryRequest: {
             /** Format: int64 */
@@ -64688,6 +65035,12 @@ export interface components {
             readonly '@type'?: string | null;
             /** @description URI for the generated thumbnail. */
             imageUri?: string | null;
+        };
+        GeneratedMaterial: {
+            colorMapUrl?: string | null;
+            normalMapUrl?: string | null;
+            metalnessMapUrl?: string | null;
+            roughnessMapUrl?: string | null;
         };
         GenericCurrencyResponse: {
             /** Format: int64 */
@@ -64883,6 +65236,28 @@ export interface components {
         GetFeedsResponse: {
             feedItems?: components['schemas']['MixedContentFeedItem'][] | null;
             meta?: components['schemas']['PaginationMeta'] | null;
+        };
+        /** @description The operation response for a !:GetGenerateMaterialAsyncOperation */
+        GetGenerateMaterialOperationResponse: {
+            /**
+             * Format: uuid
+             * @description The operation id
+             */
+            operationId?: string;
+            /** @description The status of the operation */
+            status?: components['schemas']['MaterialGenerationService.OperationStatus'];
+            /** @description Roblox asset ids for the generated material */
+            materials?: components['schemas']['GeneratedMaterial'][] | null;
+            /** @description Public error code for fialure */
+            error?: components['schemas']['TextToImagePublicError'] | null;
+        };
+        /** @description The request response */
+        GetGenerateMaterialRequest: {
+            /**
+             * Format: uuid
+             * @description The operation ID
+             */
+            operationId?: string;
         };
         /** @description The response message for GetInsight. */
         GetInsightResponse: {
@@ -65082,6 +65457,25 @@ export interface components {
             /** @description The status of the game update. */
             updateStatusList: components['schemas']['GameUpdateStatus'][] | null;
         };
+        /** @description Request of Roblox.MaterialVariants.MaterialGenerationService.Operations.GetUploadMaterialAsyncOperation */
+        GetUploadMaterialAsyncRequest: {
+            /** Format: uuid */
+            operationId?: string;
+        };
+        /** @description Response of Roblox.MaterialVariants.MaterialGenerationService.Operations.GetUploadMaterialAsyncOperation */
+        GetUploadMaterialAsyncResponse: {
+            /**
+             * Format: uuid
+             * @description The operation id
+             */
+            operationId?: string;
+            /** @description The status of the operation */
+            status?: components['schemas']['MaterialGenerationService.OperationStatus'];
+            /** @description Roblox asset ids for the generated material */
+            materials?: components['schemas']['GeneratedMaterial'][] | null;
+            /** @description Public error */
+            error?: components['schemas']['TextToImagePublicError'] | null;
+        };
         /** @description model for voting. */
         GetVoteResponse: {
             /** @description Gets or sets user vote. */
@@ -65091,6 +65485,7 @@ export interface components {
             typeUrl?: string | null;
             value?: number[] | null;
         };
+        'Google.Protobuf.WellKnownTypes.Empty': Record<string, never>;
         'Google.Protobuf.WellKnownTypes.Timestamp': {
             /** Format: int64 */
             Seconds?: number;
@@ -65108,8 +65503,6 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
-        /** @description Represents a dynamically typed value which can be either null, a number, a string, a boolean, a recursive struct value, or a list of values. */
-        GoogleProtobufValue: unknown;
         Google_Protobuf_WellKnownTypes_Empty: Record<string, never>;
         /** @description Single error for BatchGrantPermissionsResponse. */
         GrantPermissionError: {
@@ -65970,7 +66363,6 @@ export interface components {
              *     not a bare user ID.
              *
              *     If this is not provided, existing user IDs are cleared.
-             * @example users/123
              */
             users?: string[];
             /**
@@ -66417,6 +66809,18 @@ export interface components {
              */
             advertisableUniverses: components['schemas']['AdvertisableUniverse'][];
         };
+        ListAllBetaFeaturesResponse: {
+            /** @description Gets or Sets the betaFeatures Property */
+            betaFeatures: components['schemas']['BetaFeatureDto'][];
+            /** @description Gets or Sets the cursor Property */
+            cursor?: string | null;
+        };
+        ListAllPluginMetadataResponse: {
+            /** @description Gets or Sets the pluginMetadata Property */
+            pluginMetadata: components['schemas']['PluginMetadataDto'][];
+            /** @description Gets or Sets the cursor Property */
+            cursor?: string | null;
+        };
         /** @description A list of AssetQuotas in the parent collection. */
         ListAssetQuotasResponse: {
             /** @description The AssetQuotas from the specified User. */
@@ -66512,7 +66916,7 @@ export interface components {
         /** @description A list of DataStores in the parent collection. */
         ListDataStoresResponse: {
             /** @description The DataStores from the specified Universe. */
-            dataStores?: components['schemas']['DataStore'][];
+            dataStores?: components['schemas']['DataStores.DataStore'][];
             /**
              * @description A token that you can send as a `pageToken` parameter to retrieve the next
              *     page. If this field is omitted, there are no subsequent pages.
@@ -66790,6 +67194,10 @@ export interface components {
         ListRevisionsResponse: {
             /** @description The list of revisions. */
             revisions?: components['schemas']['RevisionResponse'][] | null;
+        };
+        ListScheduledNotificationsResponse: {
+            notifications?: components['schemas']['ScheduledNotificationResource'][] | null;
+            nextPageToken?: string | null;
         };
         ListValue: {
             readonly values?: components['schemas']['Value'][] | null;
@@ -67745,6 +68153,8 @@ export interface components {
             weight: number;
             signalType: components['schemas']['MatchmakingSignalType'];
         };
+        /** @enum {string} */
+        'MaterialGenerationService.OperationStatus': 'Pending' | 'Complete' | 'Failed';
         /**
          * @description Async operation result for a `:calculateMde` call. When Done is true
          *     exactly one of Error or Mde is set; when false, neither is.
@@ -68288,19 +68698,6 @@ export interface components {
              */
             max?: number | null;
         };
-        /** @description The data store object with its name and created time. */
-        'OCV1.DataStores.DataStore': {
-            /**
-             * Format: binary
-             * @description The name of your data store.
-             */
-            name?: string;
-            /**
-             * Format: date-time
-             * @description The timestamp of when the data store was created in the ISO time format.
-             */
-            createdTime?: string | null;
-        };
         /** @description Provides a summary of the mesh characteristics of an object, such as triangle and vertex counts. */
         ObjectMeshSummary: {
             /**
@@ -68540,7 +68937,7 @@ export interface components {
              *
              *     Format:
              *     `universes/{universe_id}/ordered-data-stores/{ordered_data_store_id}/scopes/{ordered_data_store_scope_id}/entries/{ordered_data_store_entry_id}`
-             * @example universes/123/ordered-data-stores/some-ordered-data-store-id/scopes/some-ordered-data-store-scope-id/entries/some-ordered-data-store-entry-id
+             * @example universes/123/ordered-data-stores/some-ordered-data-store/scopes/some-ordered-data-store-scope/entries/some-ordered-data-store-entry
              */
             path?: string;
             /**
@@ -69624,6 +70021,74 @@ export interface components {
                   scriptCount?: number;
               } & components['schemas']['Asset'])
             | null;
+        /** @description Dto object for the plugin Metadata object */
+        PluginMetadataDto: {
+            /**
+             * Format: int64
+             * @description Gets or Sets the pluginAssetId Property
+             */
+            pluginAssetId: number;
+            /**
+             * Format: int64
+             * @description Gets or Sets the assetVersionId Property
+             */
+            assetVersionId: number;
+            /**
+             * Format: int64
+             * @description Gets or Sets the latestVersion Property
+             */
+            latestVersion: number;
+            /** @description Gets or Sets the enabled Property */
+            enabled: boolean;
+            /** @description Gets or Sets the moderated Property */
+            moderated: boolean;
+            /** @description Gets or Sets the pluginName Property */
+            pluginName: string;
+            /** @description Gets or Sets the autoUpdateEnabled Property */
+            autoUpdateEnabled: boolean;
+        };
+        /**
+         * @description Base class for PluginPermissionResponse
+         *     All data member names are camelCased instead of PascalCased because studio expects the JSON data returned to be camelCased.
+         *     This is not an issue for converting requests from camelCase to PascalCase because C# handles the case conversion implicitly.
+         */
+        PluginPermissionResponse: {
+            /**
+             * Format: int64
+             * @description Gets or sets the PluginPermission Id.
+             */
+            id: number;
+            /** @description Gets or sets the PluginPermission Type. */
+            type: string;
+            /** @description Gets or sets the PluginPermission IsAllowed. */
+            isAllowed: boolean;
+            /** @description Gets or sets the HttpService Domain (will only be set for HttpService permissions). */
+            domain?: string | null;
+            /**
+             * Format: date-time
+             * @description Gets or sets the PluginPermission update time.
+             */
+            updated: string;
+            /**
+             * Format: date-time
+             * @description Gets or sets the PluginPermission creation time.
+             */
+            created: string;
+        };
+        /** @description Base class for PluginPermissionResponse Collection */
+        PluginPermissionResponseCollection: {
+            /**
+             * Format: int64
+             * @description Gets or sets the Plugin Id.
+             */
+            pluginId: number;
+            /** @description Gets or sets the base PluginPermissionResponse collection. */
+            permissions: components['schemas']['PluginPermissionResponse'][];
+        };
+        PluginPermissionResponseCollectionPaginatedResponse: {
+            data?: components['schemas']['PluginPermissionResponseCollection'][] | null;
+            nextCursor?: string | null;
+        };
         /** @description Represents information about a plugin. */
         PluginResponse: {
             /**
@@ -69814,6 +70279,14 @@ export interface components {
             /** @description True if pricing is allowed */
             isAllowed?: boolean;
         };
+        /** @description A group a private server is or can be shared with. */
+        PrivateServerGroupResponse: {
+            /**
+             * Format: int64
+             * @description The group id
+             */
+            id?: number;
+        };
         /** @enum {string} */
         PrivateServerInviteResponseType:
             | 'Invalid'
@@ -69832,6 +70305,13 @@ export interface components {
              *     Using a simple shape to avoid pulling large dependencies.
              */
             users?: components['schemas']['SkinnyUserResponse'][] | null;
+            /** @description The groups the server is shared with. */
+            groups?: components['schemas']['PrivateServerGroupResponse'][] | null;
+            /**
+             * @description The groups the owner can share the server with, whether or not they are shared yet.
+             *     Empty when the owner can't share with any group.
+             */
+            availableGroups?: components['schemas']['PrivateServerGroupResponse'][] | null;
         };
         /** @description A response model representing a game server player. */
         PrivateServerPlayerResponse: {
@@ -69919,6 +70399,10 @@ export interface components {
             usersToAdd?: number[] | null;
             /** @description Users to remove */
             usersToRemove?: number[] | null;
+            /** @description Ids of the groups to share the server with */
+            groupIdsToAdd?: number[] | null;
+            /** @description Ids of the groups to stop sharing the server with */
+            groupIdsToRemove?: number[] | null;
         };
         /** @description Request model to update a private server. */
         PrivateServerUpdateRequest: {
@@ -74584,26 +75068,6 @@ export interface components {
                 [key: string]: unknown;
             };
         };
-        'Roblox.Authentication.Api.Models.Request.ExternalLoginAndLinkRequest': {
-            /**
-             * Format: int32
-             * @description ['Email' = 0, 'Username' = 1, 'PhoneNumber' = 2, 'EmailOtpSessionToken' = 3, 'AuthToken' = 4, 'Passkey' = 5, 'AsUser' = 6, 'TwoStepVerification' = 7, 'XboxLive' = 8, 'PlatformLive' = 9, 'MagicLink' = 10]
-             * @enum {integer}
-             */
-            ctype?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
-            cvalue?: string;
-            password?: string;
-            authenticationProof?: string;
-            /**
-             * Format: int32
-             * @description ['Undefined' = 0, 'Xbox' = 1, 'Playstation' = 2, 'Web' = 3, 'Steam' = 4, 'Android' = 5, 'Ios' = 6, 'MacOs' = 7]
-             * @enum {integer}
-             */
-            IdentityProviderPlatformType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-            additionalInfoPayload?: {
-                [key: string]: unknown;
-            };
-        };
         'Roblox.Authentication.Api.Models.Request.ExternalLoginRequest': {
             /**
              * Format: int32
@@ -74614,34 +75078,6 @@ export interface components {
                 [key: string]: unknown;
             };
             authenticationProof?: string;
-        };
-        'Roblox.Authentication.Api.Models.Request.ExternalSignupRequest': {
-            username?: string;
-            password?: string;
-            /** Format: date-time */
-            birthday?: string;
-            locale?: string;
-            authenticationProof?: string;
-            /**
-             * Format: int32
-             * @description ['Undefined' = 0, 'Xbox' = 1, 'Playstation' = 2, 'Web' = 3, 'Steam' = 4, 'Android' = 5, 'Ios' = 6, 'MacOs' = 7]
-             * @enum {integer}
-             */
-            IdentityProviderPlatformType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-            additionalInfoPayload?: {
-                [key: string]: unknown;
-            };
-        };
-        'Roblox.Authentication.Api.Models.Request.ExternalUnlinkRequest': {
-            /**
-             * Format: int32
-             * @description ['Undefined' = 0, 'Xbox' = 1, 'Playstation' = 2, 'Web' = 3, 'Steam' = 4, 'Android' = 5, 'Ios' = 6, 'MacOs' = 7]
-             * @enum {integer}
-             */
-            IdentityProviderPlatformType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-            additionalInfoPayload?: {
-                [key: string]: unknown;
-            };
         };
         'Roblox.Authentication.Api.Models.Request.FinishARPreAuthPasskeyRegistrationRequest': {
             recoverySession?: string;
@@ -74872,9 +75308,6 @@ export interface components {
             starterPlaceId?: number;
             returnUrl?: string;
             accountBlob?: string;
-        };
-        'Roblox.Authentication.Api.Models.SocialAuthenticationDisconnectRequest': {
-            Password?: string;
         };
         'Roblox.Authentication.Api.Models.SocialProvidersResponse': {
             providers?: components['schemas']['Roblox.Authentication.Api.Models.ProviderInfoModel'][];
@@ -79708,7 +80141,7 @@ export interface components {
              * @description Denied reason when the access is rejected.
              *     Can return the following denied reasons
              *     (MissingIdVerification, MissingTwoStepVerification, CreationAccessBlocked, MissingPremiumSubscriptionTier,
-             *     GroupOwnerMissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153, 'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156]
+             *     GroupOwnerMissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153, 'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156, 'NameContainsReservedKeyword' = 157]
              * @enum {integer}
              */
             deniedReason?:
@@ -79860,7 +80293,8 @@ export interface components {
                 | 153
                 | 154
                 | 155
-                | 156;
+                | 156
+                | 157;
         };
         /** @description Defines the response model for the GET v1/collectibles/check-item-publish-access. */
         'Roblox.ItemConfiguration.Api.CheckItemPublishAccessResponse': {
@@ -79871,7 +80305,7 @@ export interface components {
              * @description Denied reason when the access is rejected.
              *     Can return the following denied reasons
              *     (MissingIdVerification, MissingTwoStepVerification, CreationAccessBlocked, MissingPremiumSubscriptionTier,
-             *     GroupOwnerMissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153, 'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156]
+             *     GroupOwnerMissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153, 'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156, 'NameContainsReservedKeyword' = 157]
              * @enum {integer}
              */
             deniedReason?:
@@ -80023,7 +80457,8 @@ export interface components {
                 | 153
                 | 154
                 | 155
-                | 156;
+                | 156
+                | 157;
         };
         /** @description Defines the response model for the GET v1/collectibles/check-item-upload-access. */
         'Roblox.ItemConfiguration.Api.CheckItemUploadAccessResponse': {
@@ -80033,7 +80468,7 @@ export interface components {
              * Format: int32
              * @description Denied reason when the access is rejected.
              *     Can return the following denied reasons
-             *     (MissingIdVerification, MissingTwoStepVerification, CreationAccessBlocked, MissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153, 'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156]
+             *     (MissingIdVerification, MissingTwoStepVerification, CreationAccessBlocked, MissingPremiumSubscriptionTier, MissingCicRoleset). ['Unknown' = 0, 'InvalidTargetType' = 1, 'FailedToFetchPublishingFee' = 2, 'ServiceUnavailable' = 3, 'InvalidArgument' = 4, 'NotFound' = 5, 'FailedToGetCollectibleItemId' = 6, 'FailedToGetCommissionRates' = 7, 'NullParameterRequest' = 8, 'PublishLimitExceeded' = 9, 'AssetIsPendingValidation' = 10, 'AssetContainsInvalidContent' = 11, 'UserDoesNotHavePermissionsForGroupAsset' = 12, 'AssetTypeCannotBeReleased' = 13, 'AssetIsPendingReview' = 14, 'AssetIsModerated' = 15, 'ItemIsReleased' = 16, 'UserDoesNotHavePermissionToRelease' = 17, 'UserDoesNotOwnTheItem' = 18, 'ItemPriceTooLow' = 19, 'ItemPriceTooHigh' = 20, 'InvalidAssetId' = 21, 'InvalidAgent' = 22, 'NoExperiencesListed' = 23, 'NameIsModerated' = 24, 'DescriptionIsModerated' = 25, 'TextIsModerated' = 26, 'FailedToFilterText' = 27, 'AssetAlreadyReleasedAsUnlimited' = 28, 'AssetInDelayedRelease' = 29, 'InvalidIdempotencyToken' = 30, 'InvalidAgreedPublishingFee' = 31, 'GatewayCouldNotPublishItem' = 32, 'GroupAssetNotSupported' = 33, 'CouldNotFindInitialUserAsset' = 34, 'InvalidQuantity' = 35, 'SaleLocationCurrentlyNotSupported' = 36, 'InvalidCollectibleItemId' = 37, 'FailedToGetCollectibleItemInformation' = 38, 'GroupItemsNotSupported' = 39, 'FailedToUpdateCollectibleItem' = 40, 'PublishQuotaUnavailable' = 41, 'FailedToFetchMarketplaceFee' = 42, 'QuantityLimitCurrentlyNotSupported' = 43, 'InvalidQuantityLimit' = 44, 'ExactCopyOfAssetHasBeenPublished' = 45, 'ItemIsInBundle' = 46, 'ResaleRestrictionCurrentlyNotSupported' = 47, 'InvalidResaleRestriction' = 48, 'FailedToUpdateCollectibleDescription' = 49, 'InvalidBundleId' = 50, 'BundleTypeCannotBeReleased' = 51, 'BundleIsModerated' = 52, 'BundleAlreadyReleasedAsUnlimited' = 53, 'BundlesGatewayUnexpectedErrorCode' = 54, 'CissUnexpectedException' = 55, 'PublishingGatewayUnexpectedException' = 56, 'NonLimitedPublishingNotSupported' = 57, 'InvalidPublishingType' = 58, 'InvalidPriceOffset' = 59, 'InvalidMinimumPrice' = 60, 'InvalidSaleStatus' = 61, 'InvalidPriceConfiguration' = 62, 'FailedToGetPriceConfiguration' = 63, 'CannotBeFree' = 64, 'UnexpectedPlaceIds' = 65, 'MissingAuthenticatedUser' = 66, 'InvalidCreatorType' = 67, 'PermissionProviderNotEnabled' = 68, 'InvalidGroupId' = 69, 'InsufficientRobux' = 70, 'ItemNotFound' = 71, 'ItemIsModerated' = 72, 'ItemModerationUnknown' = 73, 'InvalidItemType' = 74, 'ItemHasArchivedDependencies' = 75, 'ItemIsDelisted' = 76, 'ResellableCreationNotAllowed' = 77, 'PolicyError' = 78, 'InvalidSaleLocationUpdate' = 79, 'InExperienceCreationPublishingBlocked' = 80, 'TokenServiceUnexpectedException' = 81, 'InvalidScheduledSaleStatus' = 82, 'InvalidCancelScheduledSaleStatus' = 83, 'ScheduledPublishingNotEnabled' = 84, 'OnSaleTimeInThePast' = 85, 'OffSaleTimeInThePast' = 86, 'OnSaleTimeTooFarInTheFuture' = 87, 'OffSaleTimeTooFarInTheFuture' = 88, 'OffSaleTimeBeforeOnSaleTime' = 89, 'ScheduledTimeOnSaleTooShort' = 90, 'ScheduledTimeAlreadySet' = 91, 'ScheduledTimeCannotSetItemOnSaleAgain' = 92, 'ScheduledTimeCannotSetItemOffSaleAgain' = 93, 'ActorIsModerated' = 94, 'CalendarQuotaExceeded' = 101, 'CalendarQuotaUnavailable' = 102, 'PublishingGatewayMissingReason' = 103, 'PublishingGatewayUnexpectedReason' = 104, 'PublishingGatewayUnexpectedAccessStatus' = 105, 'MissingIdVerification' = 106, 'CreationAccessBlocked' = 107, 'MissingPremiumSubscriptionTier' = 108, 'GroupOwnerMissingPremiumSubscriptionTier' = 109, 'MissingCicRoleset' = 110, 'AssetRestrictedByCommerce' = 111, 'DisallowedItemType' = 112, 'InvalidTargetId' = 113, 'PriceFloorNotFound' = 114, 'UserNotAuthorizedForAction' = 115, 'FailedToGetRevenueSplit' = 116, 'InvalidTransactionType' = 117, 'GrantedItemCannotBePublished' = 118, 'InvalidRentableType' = 119, 'LimitedItemsCannotBeRentable' = 120, 'TooManyPurchaseAttempts' = 121, 'InvalidName' = 122, 'InvalidDescription' = 123, 'RequestCancelled' = 124, 'MissingTwoStepVerification' = 125, 'FreeAvatarSystemNotEnabled' = 126, 'LookNotLinkedToUniverse' = 127, 'FreeAvatarMaxUniversesExceeded' = 128, 'LookItemCreatorMismatch' = 130, 'LookContainsLimitedItem' = 131, 'LookItemCollectibleDelisted' = 133, 'BundleNotFound' = 134, 'RestockingNotEnabled' = 135, 'ItemNotEligibleForRestocking' = 136, 'InvalidAgreedRestockingFee' = 137, 'FailedToRestockCollectibleItem' = 138, 'InvalidRestockQuantity' = 139, 'FailedToFetchRestockingFee' = 140, 'FailedToGetRestockEligibility' = 141, 'ResaleLockedAfterRestock' = 142, 'AiGeneratedItemPublishingBlocked' = 143, 'FailedToGetAgreement' = 144, 'FailedToGetLicense' = 145, 'AgreementNotPublishable' = 146, 'ResaleNotAllowedByLicense' = 147, 'ImmediateOnSaleNotAllowedForPendingAgreement' = 148, 'OnSaleTimeOutsideAgreementWindow' = 149, 'OffSaleTimeOutsideAgreementWindow' = 150, 'OffSaleTimeRequiredForAgreement' = 151, 'FailedToGetApproval' = 152, 'LicenseApprovalRequired' = 153, 'LicenseApprovalPending' = 154, 'LicenseApprovalRejected' = 155, 'LicenseApprovalMetadataMismatch' = 156, 'NameContainsReservedKeyword' = 157]
              * @enum {integer}
              */
             deniedReason?:
@@ -80185,7 +80620,8 @@ export interface components {
                 | 153
                 | 154
                 | 155
-                | 156;
+                | 156
+                | 157;
         };
         'Roblox.ItemConfiguration.Api.CollectiblesMetadataResponse': {
             /** @description Determines if the Collectibles controller and its APIs are enabled. */
@@ -83948,7 +84384,7 @@ export interface components {
             id?: number;
             /**
              * Format: int32
-             * @description ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98]
+             * @description ['Image' = 1, 'TShirt' = 2, 'Audio' = 3, 'Mesh' = 4, 'Lua' = 5, 'HTML' = 6, 'Text' = 7, 'Hat' = 8, 'Place' = 9, 'Model' = 10, 'Shirt' = 11, 'Pants' = 12, 'Decal' = 13, 'Avatar' = 16, 'Head' = 17, 'Face' = 18, 'Gear' = 19, 'Badge' = 21, 'GroupEmblem' = 22, 'Animation' = 24, 'Arms' = 25, 'Legs' = 26, 'Torso' = 27, 'RightArm' = 28, 'LeftArm' = 29, 'LeftLeg' = 30, 'RightLeg' = 31, 'Package' = 32, 'YouTubeVideo' = 33, 'GamePass' = 34, 'App' = 35, 'Code' = 37, 'Plugin' = 38, 'SolidModel' = 39, 'MeshPart' = 40, 'HairAccessory' = 41, 'FaceAccessory' = 42, 'NeckAccessory' = 43, 'ShoulderAccessory' = 44, 'FrontAccessory' = 45, 'BackAccessory' = 46, 'WaistAccessory' = 47, 'ClimbAnimation' = 48, 'DeathAnimation' = 49, 'FallAnimation' = 50, 'IdleAnimation' = 51, 'JumpAnimation' = 52, 'RunAnimation' = 53, 'SwimAnimation' = 54, 'WalkAnimation' = 55, 'PoseAnimation' = 56, 'LocalizationTableManifest' = 59, 'LocalizationTableTranslation' = 60, 'EmoteAnimation' = 61, 'Video' = 62, 'TexturePack' = 63, 'TShirtAccessory' = 64, 'ShirtAccessory' = 65, 'PantsAccessory' = 66, 'JacketAccessory' = 67, 'SweaterAccessory' = 68, 'ShortsAccessory' = 69, 'LeftShoeAccessory' = 70, 'RightShoeAccessory' = 71, 'DressSkirtAccessory' = 72, 'FontFamily' = 73, 'FontFace' = 74, 'MeshHiddenSurfaceRemoval' = 75, 'EyebrowAccessory' = 76, 'EyelashAccessory' = 77, 'MoodAnimation' = 78, 'DynamicHead' = 79, 'CodeSnippet' = 80, 'AdsVideo' = 81, 'OtaUpdate' = 82, 'Screenshot' = 83, 'RuntimePropertySet' = 84, 'StorePreviewVideo' = 85, 'GamePreviewVideo' = 86, 'CreatorExperienceConfig' = 87, 'FaceMakeup' = 88, 'LipMakeup' = 89, 'EyeMakeup' = 90, 'VoxelFragment' = 91, 'AvatarBackground' = 92, 'TextDocument' = 93, 'Post' = 94, 'AnimatedImage' = 95, 'ComputeFunction' = 96, 'AvatarSpawnEffect' = 97, 'Voice' = 98, 'Experience' = 99]
              * @enum {integer}
              */
             type?:
@@ -84042,7 +84478,8 @@ export interface components {
                 | 95
                 | 96
                 | 97
-                | 98;
+                | 98
+                | 99;
             name?: string;
         };
         'Roblox.Web.Responses.RelatedEntityTypeResponse_Roblox.Platform.Badges.BadgeAwarderType_': {
@@ -84696,6 +85133,30 @@ export interface components {
             /** @description The value that is published when the event ends. */
             eventEndValue?: unknown;
         };
+        ScheduledNotificationJoinExperience: {
+            launchData?: string | null;
+        };
+        ScheduledNotificationParameterValue: {
+            stringValue?: string | null;
+        };
+        ScheduledNotificationPayload: {
+            messageId?: string | null;
+            parameters?: {
+                [key: string]: components['schemas']['ScheduledNotificationParameterValue'];
+            } | null;
+            joinExperience?: components['schemas']['ScheduledNotificationJoinExperience'] | null;
+            place?: string | null;
+        };
+        ScheduledNotificationResource: {
+            path?: string | null;
+            id?: string | null;
+            user?: string | null;
+            universe?: string | null;
+            payload?: components['schemas']['ScheduledNotificationPayload'] | null;
+            /** Format: date-time */
+            scheduleTime?: string | null;
+            state?: string | null;
+        };
         /**
          * @description Represents audio type values that will be properly displayed in Swagger UI.
          * @enum {string}
@@ -85229,7 +85690,6 @@ export interface components {
             /**
              * @description Whether a new snapshot was taken by this operation.
              *     (Only one snapshot can be taken per experience per UTC day.)
-             * @example true
              */
             newSnapshotTaken?: boolean;
             /**
@@ -85598,6 +86058,38 @@ export interface components {
              */
             savedValue?: string | null;
         };
+        /** @description Represents an error that occurred */
+        TextToImagePublicError: {
+            /** @description Error code to report. */
+            errorCode?: components['schemas']['TextToImagePublicErrorCode'];
+            /** @description Error message to report */
+            message?: string | null;
+        };
+        /**
+         * @description The error types possible for ImageToMaterial errors
+         * @enum {string}
+         */
+        TextToImagePublicErrorCode:
+            | 'Unknown'
+            | 'GenerationNotEnabled'
+            | 'NotAuthenticated'
+            | 'BadRequestParamsOutOfRange'
+            | 'TextToImageService'
+            | 'TextFullyFiltered'
+            | 'ImageModeration'
+            | 'ImageFiltered'
+            | 'TextFilterFailed'
+            | 'InternalConfiguration'
+            | 'AccountingUserHasNoBudget'
+            | 'AccountingFailed'
+            | 'RefillFailed'
+            | 'MapGenerationFailed'
+            | 'UploadFailed'
+            | 'BadMimeType'
+            | 'OperationDoesNotExist'
+            | 'BadUploadSamples'
+            | 'OperationNotComplete'
+            | 'QuotaExceeded';
         /**
          * @description This resource represents a long-running operation that is the result of a
          *     network API call.
@@ -86467,6 +86959,22 @@ export interface components {
             /** @description Gets or sets the account settings. */
             account: components['schemas']['Account'];
         };
+        /** @description Request model for Update Beta Feature endpoint */
+        UpdateBetaFeatureRequest: {
+            /** @description Gets or Sets the FeatureName Property */
+            FeatureName: string;
+            /** @description Gets or Sets the Date Property */
+            Date?: string | null;
+            /** @description Gets or Sets the Enabled Property */
+            Enabled?: boolean | null;
+            /** @description Gets or Sets the Carryover Property */
+            Carryover?: boolean | null;
+            /**
+             * Format: int32
+             * @description Gets or Sets the Optout Property
+             */
+            Optout?: number | null;
+        };
         UpdateBudget: {
             /**
              * @description The new budget amount in micro-USD, as a decimal string (for example,
@@ -86727,6 +87235,32 @@ export interface components {
         UpdatePlaceVersionNotesResponse: {
             placeVersion?: components['schemas']['PlaceVersion'] | null;
         };
+        /** @description Request model for Update Plugin Metadata endpoint */
+        UpdatePluginMetadataRequest: {
+            /**
+             * Format: int64
+             * @description Gets or Sets the pluginAssetId Property
+             */
+            pluginAssetId: number;
+            /**
+             * Format: int64
+             * @description Gets or Sets the assetVersionId Property
+             */
+            assetVersionId?: number | null;
+            /**
+             * Format: int64
+             * @description Gets or Sets the latestVersion Property
+             */
+            latestVersion?: number | null;
+            /** @description Gets or Sets the enabled Property */
+            enabled?: boolean | null;
+            /** @description Gets or Sets the moderated Property */
+            moderated?: boolean | null;
+            /** @description Gets or Sets the pluginName Property */
+            pluginName?: string | null;
+            /** @description Gets or Sets the autoUpdateEnabled Property */
+            autoUpdateEnabled?: boolean | null;
+        };
         UpdateSchedule: {
             /** @description The new duration from startTime, in days. Zero means the campaign has no end date. */
             durationInDays?: number;
@@ -86756,6 +87290,22 @@ export interface components {
             output?: string | null;
             /** @description Operation applied when the pattern matches. Required (cannot be Invalid). */
             regexOperation?: components['schemas']['RegexOperation'];
+        };
+        /** @description Request of Roblox.MaterialVariants.MaterialGenerationService.Operations.UploadMaterialAsyncOperation */
+        UploadMaterialAsyncRequest: {
+            /** Format: uuid */
+            operationId?: string;
+            sampleIds?: number[] | null;
+        };
+        /** @description Response of !:UploadMaterialOperation */
+        UploadMaterialAsyncResponse: {
+            /**
+             * Format: uuid
+             * @description Roblox asset ids for the generated material
+             */
+            operationId?: string;
+            /** @description Public error */
+            error?: components['schemas']['TextToImagePublicError'] | null;
         };
         /**
          * Format: int32
@@ -86869,6 +87419,9 @@ export interface components {
             source?: components['schemas']['UserNotification_Source'];
             /** @description The notification payload. */
             payload?: components['schemas']['UserNotification_Payload'];
+        };
+        UserNotificationOptInResponse: {
+            isOptedIn?: boolean;
         };
         /** @description Details about the notification. */
         UserNotification_Payload: {
@@ -91815,6 +92368,79 @@ export interface operations {
             };
         };
     };
+    Cloud_GetUserNotificationOptIn: {
+        parameters: {
+            query: {
+                /** @description The user, in the form users/{userId}. */
+                user: string;
+                /** @description The universe, in the form universes/{universeId}. */
+                universe: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UserNotificationOptInResponse'];
+                };
+            };
+        };
+    };
+    Cloud_ListScheduledNotifications: {
+        parameters: {
+            query: {
+                /** @description Filter. Example: universe == "universes/1234567890" && user == "users/2345678901" && state == Scheduled */
+                filter: string;
+                /** @description Maximum number of notifications to return. Defaults to 10. */
+                pageSize?: number;
+                /** @description Page token from a previous list response. */
+                pageToken?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ListScheduledNotificationsResponse'];
+                };
+            };
+        };
+    };
+    Cloud_CancelScheduledNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The scheduled notification ID. */
+                notificationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     Cloud_GetUniverse: {
         parameters: {
             query?: never;
@@ -92303,6 +92929,7 @@ export interface operations {
                  * @description The maximum number of data stores to return. The service might return fewer
                  *     than this value. If unspecified, at most 10 data stores are returned. The
                  *     maximum value is 100 and higher values are set to 100.
+                 * @example 10
                  */
                 maxPageSize?: number;
                 /**
@@ -92327,6 +92954,7 @@ export interface operations {
                 /**
                  * @description If true, resources marked for pending deletion will be included in the
                  *     results.
+                 * @example true
                  */
                 showDeleted?: boolean;
             };
@@ -92346,6 +92974,15 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['ListDataStoresResponse'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -92370,7 +93007,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['DataStore'];
+                    'application/json': components['schemas']['DataStores.DataStore'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -92382,6 +93028,7 @@ export interface operations {
                  * @description The maximum number of data store entries to return. The service might
                  *     return fewer than this value. If unspecified, at most 10 data store entries
                  *     are returned. The maximum value is 256 and higher values are set to 256.
+                 * @example 10
                  */
                 maxPageSize?: number;
                 /**
@@ -92406,6 +93053,7 @@ export interface operations {
                 /**
                  * @description If true, resources marked for pending deletion will be included in the
                  *     results.
+                 * @example true
                  */
                 showDeleted?: boolean;
             };
@@ -92429,19 +93077,29 @@ export interface operations {
                     'application/json': components['schemas']['ListDataStoreEntriesResponse'];
                 };
             };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
+            };
         };
     };
     Cloud_CreateDataStoreEntry__Using_Universes: {
         parameters: {
-            query?: {
+            query: {
                 /**
                  * @description The ID to use for the data store entry, which will become the final
                  *     component of the data store entry's resource path.
                  *
                  *     This value should be a 1-50 character string. We strongly recommend using
                  *     only lowercase letters, numeric digits, and hyphens.
+                 * @example my-entry
                  */
-                id?: string;
+                id: string;
             };
             header?: never;
             path: {
@@ -92465,6 +93123,15 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['DataStoreEntry'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -92494,6 +93161,15 @@ export interface operations {
                     'application/json': components['schemas']['DataStoreEntry'];
                 };
             };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
+            };
         };
     };
     Cloud_DeleteDataStoreEntry__Using_Universes_DataStores: {
@@ -92517,7 +93193,18 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    'application/json': components['schemas']['Google.Protobuf.WellKnownTypes.Empty'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
             };
         };
     };
@@ -92527,6 +93214,7 @@ export interface operations {
                 /**
                  * @description If set to true, and the data store entry is not found, a data store entry
                  *     is created.
+                 * @example true
                  */
                 allowMissing?: boolean;
             };
@@ -92554,6 +93242,15 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['DataStoreEntry'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -92587,6 +93284,15 @@ export interface operations {
                     'application/json': components['schemas']['DataStoreEntry'];
                 };
             };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
+            };
         };
     };
     Cloud_ListDataStoreEntryRevisions__Using_Universes_DataStores: {
@@ -92598,6 +93304,7 @@ export interface operations {
                  *     The service might return fewer than the maximum number of revisions.
                  *     If unspecified, at most 10 revisions are returned.
                  *     The maximum value is 100 values and higher values are set to 100.
+                 * @example 10
                  */
                 maxPageSize?: number;
                 /**
@@ -92642,6 +93349,15 @@ export interface operations {
                     'application/json': components['schemas']['ListDataStoreEntryRevisionsResponse'];
                 };
             };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
+            };
         };
     };
     Cloud_ListDataStoreEntries__Using_Universes_DataStores: {
@@ -92651,6 +93367,7 @@ export interface operations {
                  * @description The maximum number of data store entries to return. The service might
                  *     return fewer than this value. If unspecified, at most 10 data store entries
                  *     are returned. The maximum value is 256 and higher values are set to 256.
+                 * @example 10
                  */
                 maxPageSize?: number;
                 /**
@@ -92675,6 +93392,7 @@ export interface operations {
                 /**
                  * @description If true, resources marked for pending deletion will be included in the
                  *     results.
+                 * @example true
                  */
                 showDeleted?: boolean;
             };
@@ -92700,19 +93418,29 @@ export interface operations {
                     'application/json': components['schemas']['ListDataStoreEntriesResponse'];
                 };
             };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
+            };
         };
     };
     Cloud_CreateDataStoreEntry__Using_Universes_DataStores: {
         parameters: {
-            query?: {
+            query: {
                 /**
                  * @description The ID to use for the data store entry, which will become the final
                  *     component of the data store entry's resource path.
                  *
                  *     This value should be a 1-50 character string. We strongly recommend using
                  *     only lowercase letters, numeric digits, and hyphens.
+                 * @example my-entry
                  */
-                id?: string;
+                id: string;
             };
             header?: never;
             path: {
@@ -92738,6 +93466,15 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['DataStoreEntry'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -92769,6 +93506,15 @@ export interface operations {
                     'application/json': components['schemas']['DataStoreEntry'];
                 };
             };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
+            };
         };
     };
     Cloud_DeleteDataStoreEntry__Using_Universes_DataStores_Scopes: {
@@ -92794,7 +93540,18 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    'application/json': components['schemas']['Google.Protobuf.WellKnownTypes.Empty'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
             };
         };
     };
@@ -92804,6 +93561,7 @@ export interface operations {
                 /**
                  * @description If set to true, and the data store entry is not found, a data store entry
                  *     is created.
+                 * @example true
                  */
                 allowMissing?: boolean;
             };
@@ -92833,6 +93591,15 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['DataStoreEntry'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -92868,6 +93635,15 @@ export interface operations {
                     'application/json': components['schemas']['DataStoreEntry'];
                 };
             };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
+            };
         };
     };
     Cloud_ListDataStoreEntryRevisions__Using_Universes_DataStores_Scopes: {
@@ -92879,6 +93655,7 @@ export interface operations {
                  *     The service might return fewer than the maximum number of revisions.
                  *     If unspecified, at most 10 revisions are returned.
                  *     The maximum value is 100 values and higher values are set to 100.
+                 * @example 10
                  */
                 maxPageSize?: number;
                 /**
@@ -92925,6 +93702,15 @@ export interface operations {
                     'application/json': components['schemas']['ListDataStoreEntryRevisionsResponse'];
                 };
             };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
+            };
         };
     };
     Cloud_UndeleteDataStore: {
@@ -92951,7 +93737,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['DataStore'];
+                    'application/json': components['schemas']['DataStores.DataStore'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -92979,6 +93774,15 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['SnapshotDataStoresResponse'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -93424,6 +94228,7 @@ export interface operations {
                  *     might return fewer than this value. If unspecified, at most 10 ordered data
                  *     store entries are returned. The maximum value is 100 and higher values are
                  *     set to 100.
+                 * @example 10
                  */
                 maxPageSize?: number;
                 /**
@@ -93480,19 +94285,29 @@ export interface operations {
                     'application/json': components['schemas']['ListOrderedDataStoreEntriesResponse'];
                 };
             };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
+            };
         };
     };
     Cloud_CreateOrderedDataStoreEntry: {
         parameters: {
-            query?: {
+            query: {
                 /**
                  * @description The ID to use for the ordered data store entry, which will become the final
                  *     component of the ordered data store entry's resource path.
                  *
                  *     This value should be A 1-63 character string. We strongly recommend using
                  *     only lowercase letters, numeric digits, and hyphens.
+                 * @example my-entry
                  */
-                id?: string;
+                id: string;
             };
             header?: never;
             path: {
@@ -93518,6 +94333,15 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['OrderedDataStoreEntry'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -93549,6 +94373,15 @@ export interface operations {
                     'application/json': components['schemas']['OrderedDataStoreEntry'];
                 };
             };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
+            };
         };
     };
     Cloud_DeleteOrderedDataStoreEntry: {
@@ -93574,7 +94407,18 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    'application/json': components['schemas']['Google.Protobuf.WellKnownTypes.Empty'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
+                };
             };
         };
     };
@@ -93584,6 +94428,7 @@ export interface operations {
                 /**
                  * @description If set to true, and the ordered data store entry is not found, a ordered
                  *     data store entry is created.
+                 * @example true
                  */
                 allowMissing?: boolean;
             };
@@ -93613,6 +94458,15 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['OrderedDataStoreEntry'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -93646,6 +94500,15 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['OrderedDataStoreEntry'];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DataStores.Google.Rpc.Status'];
                 };
             };
         };
@@ -96909,7 +97772,7 @@ export interface operations {
                 content: {
                     'application/json': {
                         /** @description An array of data stores in the target experience. */
-                        data?: components['schemas']['OCV1.DataStores.DataStore'][];
+                        data?: components['schemas']['DataStore'][];
                         /** @description Indicates that there is more data available in the requested result set. */
                         nextPageCursor?: string | null;
                     };
@@ -98744,6 +99607,344 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['GetRequirementsResponse'];
+                };
+            };
+        };
+    };
+    MaterialGeneration_GenerateMaterialV2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['GenerateMaterialRequest'];
+                'application/json': components['schemas']['GenerateMaterialRequest'];
+                'text/json': components['schemas']['GenerateMaterialRequest'];
+                'application/*+json': components['schemas']['GenerateMaterialRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GenerateMaterialOperationResponse'];
+                };
+            };
+        };
+    };
+    MaterialGeneration_GetGenerateMaterial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['GetGenerateMaterialRequest'];
+                'application/json': components['schemas']['GetGenerateMaterialRequest'];
+                'text/json': components['schemas']['GetGenerateMaterialRequest'];
+                'application/*+json': components['schemas']['GetGenerateMaterialRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'application/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'text/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'application/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'text/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'application/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'text/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'application/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'text/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'application/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'text/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'application/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'text/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'text/plain': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'application/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                    'text/json': components['schemas']['GetGenerateMaterialOperationResponse'];
+                };
+            };
+        };
+    };
+    MaterialGeneration_GetUploadedMaterial: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['GetUploadMaterialAsyncRequest'];
+                'application/json': components['schemas']['GetUploadMaterialAsyncRequest'];
+                'text/json': components['schemas']['GetUploadMaterialAsyncRequest'];
+                'application/*+json': components['schemas']['GetUploadMaterialAsyncRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetUploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetUploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetUploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetUploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetUploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetUploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetUploadMaterialAsyncResponse'];
+                };
+            };
+        };
+    };
+    MaterialGeneration_UploadMaterialV2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['UploadMaterialAsyncRequest'];
+                'application/json': components['schemas']['UploadMaterialAsyncRequest'];
+                'text/json': components['schemas']['UploadMaterialAsyncRequest'];
+                'application/*+json': components['schemas']['UploadMaterialAsyncRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UploadMaterialAsyncResponse'];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UploadMaterialAsyncResponse'];
                 };
             };
         };
@@ -102427,6 +103628,311 @@ export interface operations {
             };
             /** @description Bad Request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BetaFeature_ListAllBetaFeatures: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ListAllBetaFeaturesResponse'];
+                };
+            };
+        };
+    };
+    BetaFeature_CreateBetaFeature: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateBetaFeatureRequest'];
+                'application/json': components['schemas']['CreateBetaFeatureRequest'];
+                'text/json': components['schemas']['CreateBetaFeatureRequest'];
+                'application/*+json': components['schemas']['CreateBetaFeatureRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BetaFeature_DeleteBetaFeatures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Request containing list of feature names to delete */
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['DeleteBetaFeaturesRequest'];
+                'application/json': components['schemas']['DeleteBetaFeaturesRequest'];
+                'text/json': components['schemas']['DeleteBetaFeaturesRequest'];
+                'application/*+json': components['schemas']['DeleteBetaFeaturesRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BetaFeature_UpdateBetaFeature: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['UpdateBetaFeatureRequest'][];
+                'application/json': components['schemas']['UpdateBetaFeatureRequest'][];
+                'text/json': components['schemas']['UpdateBetaFeatureRequest'][];
+                'application/*+json': components['schemas']['UpdateBetaFeatureRequest'][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BetaFeatureMetadata_GetBetaFeatureMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BetaFeatureMetadataDto'];
+                };
+            };
+        };
+    };
+    BetaFeatureMetadata_CreateOrUpdateBetaFeatureMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateOrUpdateBetaFeatureMetadataRequest'];
+                'application/json': components['schemas']['CreateOrUpdateBetaFeatureMetadataRequest'];
+                'text/json': components['schemas']['CreateOrUpdateBetaFeatureMetadataRequest'];
+                'application/*+json': components['schemas']['CreateOrUpdateBetaFeatureMetadataRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BetaFeature_InitializeBetaFeatures: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateBetaFeatureRequest'][];
+                'application/json': components['schemas']['CreateBetaFeatureRequest'][];
+                'text/json': components['schemas']['CreateBetaFeatureRequest'][];
+                'application/*+json': components['schemas']['CreateBetaFeatureRequest'][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PluginMetadata_ListAllPluginMetadata: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ListAllPluginMetadataResponse'];
+                };
+            };
+        };
+    };
+    PluginMetadata_CreatePluginMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreatePluginMetadataRequest'];
+                'application/json': components['schemas']['CreatePluginMetadataRequest'];
+                'text/json': components['schemas']['CreatePluginMetadataRequest'];
+                'application/*+json': components['schemas']['CreatePluginMetadataRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PluginMetadata_ClearPluginMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PluginMetadata_UpdatePluginMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['UpdatePluginMetadataRequest'];
+                'application/json': components['schemas']['UpdatePluginMetadataRequest'];
+                'text/json': components['schemas']['UpdatePluginMetadataRequest'];
+                'application/*+json': components['schemas']['UpdatePluginMetadataRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PluginMetadata_BatchUpdateOrCreatePluginMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreatePluginMetadataRequest'][];
+                'application/json': components['schemas']['CreatePluginMetadataRequest'][];
+                'text/json': components['schemas']['CreatePluginMetadataRequest'][];
+                'application/*+json': components['schemas']['CreatePluginMetadataRequest'][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PluginMetadata_RemovePluginMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                pluginAssetId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

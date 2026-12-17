@@ -359,6 +359,146 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/affiliate-links/v1/groups/{groupId}/eligibility': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the eligibility status of a group */
+        get: operations['AffiliateLinks_GetEligibilityByGroup'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/affiliate-links/v1/groups/{groupId}/links': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the links for the given request owned by group : paginated */
+        get: operations['AffiliateLinks_ListAffiliateLinksByGroup'];
+        /** Update an existing affiliate link by Group */
+        put: operations['AffiliateLinks_UpdateAffiliateLinkByGroup'];
+        /** Create a new affiliate link by Group */
+        post: operations['AffiliateLinks_CreateAffiliateLinkByGroup'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/affiliate-links/v1/groups/{groupId}/links/metadata': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the metadata pertaining to the group */
+        get: operations['AffiliateLinks_GetCreatorMetadataByGroup'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/affiliate-links/v1/links': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the links for the given request owned by user : paginated */
+        get: operations['AffiliateLinks_ListAffiliateLinksByUser'];
+        /** Update existing affiliate link by User */
+        put: operations['AffiliateLinks_UpdateAffiliateLinkByUser'];
+        /** Create a new affiliate link by User */
+        post: operations['AffiliateLinks_CreateAffiliateLinkByUser'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/affiliate-links/v1/links/metadata': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the metadata pertaining to the user */
+        get: operations['AffiliateLinks_GetCreatorMetadataByUser'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/affiliate-links/v1/links/requirements': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the outstanding requirements for the user being eligible for the affiliate program */
+        get: operations['AffiliateLinks_GetRequirementsByUser'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/affiliate-links/v1/links/resolve': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Resolve Affiliate link by referral code. */
+        get: operations['AffiliateLinks_ResolveAffiliateLinkByReferralCode'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/affiliate-links/v1/universes/{universeId}/eligibility': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the eligibility status of a universe for audience expansion */
+        get: operations['AffiliateLinks_GetUniverseEligibilityById'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/analytics-alert-control-plane/v1/resource/{resourceType}/id/{resourceId}/alerts': {
         parameters: {
             query?: never;
@@ -11568,6 +11708,387 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/marketplace-fiat-service/v1/purchaser/payments': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    'pageInfo.cursor'?: string;
+                    'pageInfo.pageSize'?: number;
+                    'pageInfo.previous'?: boolean;
+                    startDateTime?: string;
+                    endDateTime?: string;
+                    purchasePriceFilter?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.PurchasePriceFilter'];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetPurchaserPaymentsResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/marketplace-fiat-service/v1/purchaser/report/payments': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    startDate?: string;
+                    endDate?: string;
+                    /**
+                     * @description Represents which purchase price bucket to filter by in reports.
+                     *     Only used in the report download endpoints.
+                     */
+                    purchasePriceFilter?: components['schemas']['MarketplaceFiatService.Models.PriceFilter'];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'text/plain': string;
+                        'application/json': string;
+                        'text/json': string;
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/marketplace-fiat-service/v1/seller/balance': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetSellerAccountBalanceResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/marketplace-fiat-service/v1/seller/payments': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    'pageInfo.cursor'?: string;
+                    'pageInfo.pageSize'?: number;
+                    'pageInfo.previous'?: boolean;
+                    startDateTime?: string;
+                    endDateTime?: string;
+                    purchasePriceFilter?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.PurchasePriceFilter'];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetSellerPaymentsResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/marketplace-fiat-service/v1/seller/payouts': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    'pageInfo.cursor'?: string;
+                    'pageInfo.pageSize'?: number;
+                    'pageInfo.previous'?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetSellerPayoutsResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/marketplace-fiat-service/v1/seller/payouts-total': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetSellerPayoutsTotalResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/marketplace-fiat-service/v1/seller/products/{productType}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    isFree?: boolean;
+                    isPurchasablePerSeller?: boolean;
+                    includePricing?: boolean;
+                    'pageInfo.cursor'?: string;
+                    'pageInfo.pageSize'?: number;
+                    'pageInfo.previous'?: boolean;
+                };
+                header?: never;
+                path: {
+                    productType: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.ProductType'];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetSellerFiatProductsResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/marketplace-fiat-service/v1/seller/report/payments': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    startDate?: string;
+                    endDate?: string;
+                    /**
+                     * @description Represents which purchase price bucket to filter by in reports.
+                     *     Only used in the report download endpoints.
+                     */
+                    purchasePriceFilter?: components['schemas']['MarketplaceFiatService.Models.PriceFilter'];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'text/plain': string;
+                        'application/json': string;
+                        'text/json': string;
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/marketplace-publishing-requirements-api/v1/requirements': {
         parameters: {
             query?: never;
@@ -13212,6 +13733,147 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/packages-api/v1/canPublish': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check whether the user can publish an asset that contains the assetIds (textures/meshes) as dependencies. */
+        post: operations['PackageMetadata_CanPublishNestedAssets'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/packages-api/v1/packages/assets/versions/metadata/get': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gets the package metadata for a list of versions of assets. Supports a maximum of 25 objects per request. */
+        post: operations['PackageMetadata_GetAssetPackageMetadata'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/packages-api/v1/packages/assets/versions/notes/get': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gets the package version notes for a list of versions of assets. Supports a maximum of 25 objects per request. */
+        post: operations['PackageVersionNote_GetAssetPackageMetadata'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/packages-api/v1/packages/assets/{assetId}/versions/notes': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets the package version notes for an asset. Can retrieve notes for all versions or specific versions. */
+        get: operations['PackageVersionNote_GetAssetVersionNotes'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/packages-api/v1/packages/assets/{assetId}/versions/{assetVersionNumber}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sets the package metadata for an asset version. This turns an assetversion into a package version. */
+        post: operations['PackageMetadata_SetAssetPackageMetadata'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/packages-api/v1/packages/version-note/{assetId}/versions/{assetVersionNumber}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sets the package version note for an asset version. This turns an assetversion into a package version. */
+        post: operations['PackageVersionNote_SetPackageVersionNote'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/packages-api/v1/places/{placeId}/packages': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Removes all existing symbolic links in a place and adds provided asset Ids of packages as new symbolic links in the place. */
+        put: operations['SymbolicLinks_ReplaceSymbolicLinksInPlace'];
+        /** Adds symbolic links to a place with provided asset Ids of packages. If provided asset Ids already exist in the place, it will be unchanged. */
+        post: operations['SymbolicLinks_AddSymbolicLinksInPlace'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/packages-api/v1/universes/{universeId}/packages': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Gets all existing packages, which the current user can access (with UseView permission) in a universe.
+         * @description This endpoint guarantees that no redundant asset ids in one result, but same asset id can be included in the next page.
+         *                 It's because the backend keeps symbolic links of multiple places from a universe, so same asset ids can exist in a universe.
+         */
+        get: operations['SymbolicLinks_GetPackagesInUniverse'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/place-annotations-service/v1/channel-preference': {
         parameters: {
             query?: never;
@@ -13221,6 +13883,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Creates or updates the authenticated user's notification preference for an annotation thread. */
         post: operations['Annotations_CreateOrUpdateChannelPreference'];
         delete?: never;
         options?: never;
@@ -13237,6 +13900,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Gets the authenticated user's notification preference for an annotation thread. */
         post: operations['Annotations_GetChannelPreference'];
         delete?: never;
         options?: never;
@@ -13253,6 +13917,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Gets the authenticated user's annotation notification preference for a place. */
         post: operations['Annotations_GetPlacePreference'];
         delete?: never;
         options?: never;
@@ -13269,6 +13934,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Creates or updates the authenticated user's annotation notification preference for a place. */
         post: operations['Annotations_CreateOrUpdatePlacePreference'];
         delete?: never;
         options?: never;
@@ -14784,7 +15450,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Used to check if the vote exists */
+        /**
+         * Used to check if the vote exists
+         * @description Returns the vote of the authenticated user, never another user's: the signed-in user for cookie sessions,
+         *     the owner of a user-owned API key, or the user who authorized the app for OAuth 2.0.
+         *     Group-owned API keys can't be granted the feedback.vote:read scope, so they can't call this endpoint.
+         */
         get: operations['Toolbox_GetVote'];
         put?: never;
         post?: never;
@@ -14867,6 +15538,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Returns a paginated list of insights. */
         get: {
             parameters: {
                 query?: {
@@ -14923,6 +15595,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Returns the benchmark scorecard for a given metric. */
         get: {
             parameters: {
                 query?: {
@@ -14975,6 +15648,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Returns the metrics summary or in-progress status. */
         post: {
             parameters: {
                 query?: never;
@@ -15025,6 +15699,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** Snoozes an insight by the snooze key and insight type. */
         post: {
             parameters: {
                 query?: {
@@ -31192,62 +31867,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    '/v1/identity-verification/login': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Endpoint for login with identity verification */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Authentication.Api.Models.Request.IdentityVerificationLoginRequest'];
-                    'text/json': components['schemas']['Roblox.Authentication.Api.Models.Request.IdentityVerificationLoginRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
-                        'text/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
-                    };
-                };
-                /**
-                 * @description 0: Token Validation Failed
-                 *     1: Invalid login ticket.
-                 *     2: Invalid result token.
-                 *     3: Invalid user.
-                 *     4: Authentication failure.
-                 *     44: Login is unavailable in your country.
-                 */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     '/v1/identity/initialize-login': {
         parameters: {
             query?: never;
@@ -34646,6 +35265,60 @@ export interface paths {
                         'application/json': boolean;
                         'text/json': boolean;
                     };
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/my/friends/{userId}/status': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets friend status of a specified user against the requesting user. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The user to check the friend statuses against. */
+                    userId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Friends.Api.FriendStatusResponseV2'];
+                        'text/json': components['schemas']['Roblox.Friends.Api.FriendStatusResponseV2'];
+                    };
+                };
+                /** @description 1: The target user is invalid or does not exist. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
                 /** @description 0: Authorization has been denied for this request. */
                 401: {
@@ -47652,6 +48325,71 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v1/users/{userId}/friends/recommendations': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Friend Recommendations for a user, based on the recommendation source they're in an experiment for */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Specifies which source is the request from. */
+                    source?: string;
+                    includeProfileFrame?: boolean;
+                };
+                header?: never;
+                path: {
+                    /** @description The user Id to get the friend recommendations for. */
+                    userId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Friends.Api.FriendRecommendationResponse'];
+                        'text/json': components['schemas']['Roblox.Friends.Api.FriendRecommendationResponse'];
+                    };
+                };
+                /** @description 1: The target user is invalid or does not exist. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 1: The target user is invalid or does not exist. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v1/users/{userId}/friends/search': {
         parameters: {
             query?: never;
@@ -50741,7 +51479,7 @@ export interface paths {
                     /** @description Page size: 10, 25, 50, or 100. Defaults to 10. */
                     Limit?: number;
                     /** @description Sort order. Only `Asc` is currently supported; defaults to `Asc`. */
-                    SortOrder?: components['schemas']['SortOrder'];
+                    SortOrder?: components['schemas']['OrganizationsServiceApi.SortOrder'];
                 };
                 header?: never;
                 path: {
@@ -51120,7 +51858,7 @@ export interface paths {
                     /** @description Page size: 10, 25, 50, or 100. Defaults to 10. */
                     Limit?: number;
                     /** @description Sort order. Only `Asc` is currently supported; defaults to `Asc`. */
-                    SortOrder?: components['schemas']['SortOrder'];
+                    SortOrder?: components['schemas']['OrganizationsServiceApi.SortOrder'];
                 };
                 header?: never;
                 path: {
@@ -51691,62 +52429,6 @@ export interface paths {
         };
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/v2/identity-verification/login': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Endpoint for login with identity verification */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Authentication.Api.Models.Request.IdentityVerificationLoginRequest'];
-                    'text/json': components['schemas']['Roblox.Authentication.Api.Models.Request.IdentityVerificationLoginRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
-                        'text/json': components['schemas']['Roblox.Web.WebAPI.ApiEmptyResponseModel'];
-                    };
-                };
-                /**
-                 * @description 0: Token Validation Failed
-                 *     1: Invalid login ticket.
-                 *     2: Invalid result token.
-                 *     3: Invalid user.
-                 *     4: Authentication failure.
-                 *     44: Login is unavailable in your country.
-                 */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
         delete?: never;
         options?: never;
         head?: never;
@@ -53669,126 +54351,6 @@ export interface paths {
         };
         put?: never;
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    '/v2/revert/account': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Revert Account ticket info */
-        get: {
-            parameters: {
-                query: {
-                    /** @description Ticket Guid to revert account. */
-                    ticket: string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Authentication.Api.Models.RevertAccountInfoResponse'];
-                        'text/json': components['schemas']['Roblox.Authentication.Api.Models.RevertAccountInfoResponse'];
-                    };
-                };
-                /** @description 2: The account revert ticket is not valid */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 13: Revert links are disabled for users in the Enhanced Protection Program. */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 1: This feature is disabled */
-                503: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        put?: never;
-        /** Submit Revert Account Request */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            /** @description The Roblox.Authentication.Api.Models.RevertAccountSubmitRequest containing the necessary information to revert account. */
-            requestBody: {
-                content: {
-                    'application/json': components['schemas']['Roblox.Authentication.Api.Models.RevertAccountSubmitRequest'];
-                    'text/json': components['schemas']['Roblox.Authentication.Api.Models.RevertAccountSubmitRequest'];
-                };
-            };
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Authentication.Api.Models.LoginResponse'];
-                        'text/json': components['schemas']['Roblox.Authentication.Api.Models.LoginResponse'];
-                    };
-                };
-                /**
-                 * @description 2: The account revert ticket is not valid
-                 *     3: Password is not valid
-                 *     4: Passwords do not match
-                 *     5: Password cannot be used
-                 *     8: The account security ticket is expired.
-                 *     14: Password is not complex enough
-                 *     15: Password is too similar to username
-                 */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: Token Validation Failed */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /**
-                 * @description 0: Unknown
-                 *     1: This feature is disabled
-                 */
-                503: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
         delete?: never;
         options?: never;
         head?: never;
@@ -56399,7 +56961,7 @@ export interface paths {
                 header?: never;
                 path: {
                     /** @description The user Id to get the friends for. */
-                    userId: number;
+                    userId: components['schemas']['ScopedUser'];
                 };
                 cookie?: never;
             };
@@ -56411,8 +56973,8 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        'application/json': components['schemas']['Roblox.Paging.CursoredPagedResult_Roblox.Friends.Api.Models.Response.FriendResponse_'];
-                        'text/json': components['schemas']['Roblox.Paging.CursoredPagedResult_Roblox.Friends.Api.Models.Response.FriendResponse_'];
+                        'application/json': components['schemas']['Roblox.Paging.CursoredPagedResult_Roblox.Friends.Api.Models.Response.ScopedFriendResponse_'];
+                        'text/json': components['schemas']['Roblox.Paging.CursoredPagedResult_Roblox.Friends.Api.Models.Response.ScopedFriendResponse_'];
                     };
                 };
                 /**
@@ -57430,7 +57992,7 @@ export interface paths {
                 header?: never;
                 path: {
                     /** @description The user Id. */
-                    userId: number;
+                    userId: components['schemas']['ScopedUser'];
                 };
                 cookie?: never;
             };
@@ -57483,7 +58045,7 @@ export interface paths {
                 header?: never;
                 path: {
                     /** @description The user Id. */
-                    userId: number;
+                    userId: components['schemas']['ScopedUser'];
                 };
                 cookie?: never;
             };
@@ -57540,7 +58102,7 @@ export interface paths {
                 header?: never;
                 path: {
                     /** @description User id. */
-                    userId: number;
+                    userId: components['schemas']['ScopedUser'];
                     /** @description Badge id. */
                     badgeId: number;
                 };
@@ -58380,6 +58942,11 @@ export interface components {
             /** @description The format width in pixels. */
             width?: number;
         };
+        /** @description Request model to add / replace symbolic links in a place. */
+        AddOrReplaceSymbolicLinksInPlaceRequest: {
+            /** @description Asset IDs of packages to replace ones in a place. */
+            assetIds?: number[] | null;
+        };
         /** @description Represents an address. */
         Address: {
             /**
@@ -58428,6 +58995,72 @@ export interface components {
              *     Resolve its name via the Open Cloud Universe API.
              */
             universeId: string;
+        };
+        /** @description Individual Affiliate link object. */
+        AffiliateLink: {
+            /** @description Gets or Sets the CampaignName. */
+            campaignName: string;
+            /** @description The generated link Id. */
+            linkId: string;
+            /** @description The link type for the link Id. */
+            linkType: string;
+            /**
+             * Format: date-time
+             * @description Date when campaign was created.
+             */
+            createdUtc: string;
+            /**
+             * Format: date-time
+             * @description Date when campaign was updated.
+             */
+            updatedUtc: string;
+            /** @description Universe Metadata */
+            universe?: components['schemas']['Universe'] | null;
+            /** @description ReferralCode */
+            referralCode: string;
+            /** @description ReferralCode Type */
+            referralCodeType: components['schemas']['ReferralCodeType'];
+            /** @description Launch data */
+            launchData?: string | null;
+            /** @description Creator type */
+            creatorType?: components['schemas']['EntityType'];
+            /** @description Fallback type */
+            fallbackType?: components['schemas']['FallbackType'] | null;
+        };
+        /**
+         * @description Error code for AffiliateLinksApi.Models.Enums.ErrorCode.
+         * @enum {string}
+         */
+        'AffiliateLinksApi.ErrorCode':
+            | 'InternalError'
+            | 'NotAuthenticated'
+            | 'MissingArgument'
+            | 'InvalidArgument'
+            | 'UniqueConstraintError'
+            | 'InvalidNameError'
+            | 'InvalidRequest'
+            | 'UnauthorizedUserAccess'
+            | 'UnauthorizedGroupAccess'
+            | 'GroupNotFound'
+            | 'InvalidUniverseId'
+            | 'ForbiddenGroupAccess'
+            | 'UnauthorizedUniverseAccessByGroup'
+            | 'UnauthorizedUniverseAccessByUser'
+            | 'OperationNotAllowed'
+            | 'UpperLimitOfAffiliateLinksReached'
+            | 'ReferralCodeNotAvailable'
+            | 'LinkNotFound'
+            | 'UnauthorizedLinkAccess'
+            | 'DuplicateError'
+            | 'ForbiddenUniverseAccess';
+        /** @description Standard error response model. */
+        'AffiliateLinksApi.ErrorResponse': {
+            /** @description The error code. */
+            code: components['schemas']['AffiliateLinksApi.ErrorCode'];
+            /** @description The error message. */
+            message?: string | null;
+            /** @description Field on which endpoint failed. */
+            field?: string | null;
         };
         /** @description Insight for age guidelines. */
         AgeGuidelinesInsight: {
@@ -60544,6 +61177,17 @@ export interface components {
             /** @description Invite response type */
             inviteResponseType?: components['schemas']['PrivateServerInviteResponseType'];
         };
+        CanPublishRequest: {
+            assetIds?: number[] | null;
+            restrictedEntities?: components['schemas']['RestrictedEntity'][] | null;
+            /** Format: int64 */
+            universeId?: number | null;
+        };
+        CanPublishResponse: {
+            result?: {
+                [key: string]: boolean;
+            } | null;
+        };
         CanUseApiKeysRequest: {
             /**
              * Format: int64
@@ -60801,8 +61445,8 @@ export interface components {
              * @default false
              */
             previousPeriod: boolean | null;
-            /** @default false */
-            quota: boolean | null;
+            /** @description An omitted value lets clients apply the metric's default for older tiles. */
+            quota?: boolean | null;
             /**
              * @description DashboardPreviousPeriodConfig stores an authored previous-period comparison.
              *     relative_offset and custom_start_time are optional independently so the
@@ -61518,6 +62162,25 @@ export interface components {
             seconds?: number;
             /** Format: int32 */
             nanos?: number;
+        };
+        /** @description Request object in the post body to create Affiliate Link. */
+        CreateAffiliateLinkRequest: {
+            /**
+             * Format: int64
+             * @description Universe Id.
+             */
+            universeId?: number | null;
+            /** @description Name of the Campaign. */
+            campaignName: string;
+            /** @description Launch data */
+            launchData?: string | null;
+            /** @description Fallback type */
+            fallbackType?: components['schemas']['FallbackType'] | null;
+        };
+        /** @description Response for Create Affiliate Link both by user and group. */
+        CreateAffiliateLinkResponse: {
+            /** @description AffiliateLink object created */
+            affiliateLink: components['schemas']['AffiliateLink'];
         };
         /** @description Request model for Create Beta Feature endpoint */
         CreateBetaFeatureRequest: {
@@ -63736,6 +64399,29 @@ export interface components {
             /** @description Gets or sets a value indicating whether the account is eligible for this eligibility type. */
             eligible?: boolean;
         };
+        /** @enum {string} */
+        EntityType:
+            | 'Invalid'
+            | 'CompositeAccess'
+            | 'User'
+            | 'Group'
+            | 'Asset'
+            | 'Universe'
+            | 'Place'
+            | 'Roleset'
+            | 'AssetType'
+            | 'AssetHash'
+            | 'Team'
+            | 'Organization'
+            | 'TaxInfo'
+            | 'AdAccount'
+            | 'Bundle'
+            | 'Any'
+            | 'ArrakisRelationship'
+            | 'UserKey'
+            | 'AssetAccessCategory'
+            | 'GroupChannel'
+            | 'CommunicationsPlatformMessage';
         /** @description Represents an entry. */
         Entry: {
             /** @description The resource path of the request. */
@@ -63958,6 +64644,11 @@ export interface components {
          * @enum {string}
          */
         ExitReason: 'Crashed' | 'Ended' | 'Active';
+        ExperienceJoinData: {
+            /** Format: int64 */
+            experienceEventId?: number;
+            launchData?: string | null;
+        };
         /** @description Evidence for experience quality insights. */
         ExperienceQualityEvidence: {
             experienceQualityInsights?: components['schemas']['ExperienceQualityInsight'][];
@@ -64413,6 +65104,12 @@ export interface components {
         };
         /** @enum {string} */
         FailureReason: 'invalid' | 'invalidInput' | 'internalError' | 'notFound' | 'unauthorized';
+        /**
+         * @description Type of fallbacks for affiliate links modeled after <seealso cref="T:Roblox.Genericdeeplinks.Genericdeeplinks.V1Beta1.ExperienceAffiliateDeepLinkFallbackType" />.
+         *     See also  <seealso cref="!:IConfiguration" />
+         * @enum {string}
+         */
+        FallbackType: 'Invalid' | 'Profile' | 'Home';
         /** @description An attribute of the feature. */
         FeatureAttribute: {
             key?: string;
@@ -65104,6 +65801,19 @@ export interface components {
             /** @description The reason this child is accessed by the parent (relationship metadata from the dependency record). */
             accessReason?: components['schemas']['ChildAccessReason'] | null;
         };
+        /** @description The request model for the GetAssetPackageMetadata endpoint. */
+        GetAssetPackageMetadataRequest: {
+            /**
+             * Format: int64
+             * @description The id of the asset of the package.
+             */
+            assetId?: number;
+            /**
+             * Format: int32
+             * @description The id of the version of the asset of the package.
+             */
+            assetVersionNumber?: number;
+        };
         GetAudioMetadataResponse: {
             audioMetadataResults?: components['schemas']['AudioMetadataResult'][];
         };
@@ -65199,6 +65909,13 @@ export interface components {
             hasInvoicingContact: boolean;
             missingRequirements: components['schemas']['CreatorInvoiceReadinessRequirement'][];
         };
+        /** @description Response for Get Metadata by user and group. */
+        GetCreatorMetadataResponse: {
+            /** @description Whether the user is eligible to create/manage share links via permission model. */
+            isEligibleToCreate: boolean;
+            /** @description Whether the user/group is allowed to create affiliate links experiences it doesn't own via Star Code membership. */
+            isAllowedToCreateForAnyExperience: boolean;
+        };
         GetDashboardResponse: {
             /** @description CustomDashboard is the full dashboard response shape. */
             dashboard?: components['schemas']['CustomDashboard'] | (never | null);
@@ -65258,6 +65975,11 @@ export interface components {
              * @description The operation ID
              */
             operationId?: string;
+        };
+        /** @description Contains the GetGroupEligibilityResponse details. */
+        GetGroupEligibilityResponse: {
+            /** @description Whether a group is eligible for the affiliate program. */
+            IsEligible: boolean;
         };
         /** @description The response message for GetInsight. */
         GetInsightResponse: {
@@ -65357,6 +66079,35 @@ export interface components {
                   }[]
                 | null;
         };
+        GetPackageMetadata: {
+            /** Format: int64 */
+            assetId?: number;
+            /** Format: int32 */
+            assetVersionNumber?: number;
+            message?: string | null;
+        };
+        /** @description Representation of packages-api get package metadata response */
+        GetPackageMetadataResponse: {
+            data?: components['schemas']['GetPackageMetadata'][] | null;
+        };
+        /** @description The request model for the GetAssetPackageMetadata endpoint. */
+        GetPackageVersionNoteRequest: {
+            /**
+             * Format: int64
+             * @description The id of the asset of the package.
+             */
+            assetId?: number;
+            /**
+             * Format: int32
+             * @description The id of the version of the asset of the package.
+             */
+            assetVersionNumber?: number;
+        };
+        /** @description Representation of packages-api get package metadata response */
+        GetPackageVersionNoteResponse: {
+            /** @description Response data. */
+            data?: components['schemas']['PackageVersionNote'][] | null;
+        };
         GetPlaceContributorsResponse: {
             nextCursor?: string | null;
             hasMore?: boolean;
@@ -65375,23 +66126,10 @@ export interface components {
             /** @description Indicates whether joining games from this response is restricted. */
             gameJoinRestricted?: boolean;
         };
+        /** @description Contains the GetRequirementsResponse details. */
         GetRequirementsResponse: {
-            /** @description Fields related to publishing */
-            publishing?: components['schemas']['PublishingModel'] | null;
-            /** @description Fields related to verification */
-            verification?: components['schemas']['VerificationModel'] | null;
-            /** @description Fields related to seller onboarding requirements */
-            sellerOnboarding?: components['schemas']['SellerOnboardingModel'] | null;
-            /** @description Fields related to pricing requirements */
-            pricing?: components['schemas']['PricingModel'] | null;
-            /** @description Fields related to open use requirements */
-            openUse?: components['schemas']['OpenUseModel'] | null;
-            /** @description Fields related to special Creator Store roles that the user may have */
-            roles?: components['schemas']['RolesModel'] | null;
-            /** @description Fields related to asset config metadata requirements (e.g. social links) */
-            assetConfigMetadata?: components['schemas']['AssetConfigMetadataModel'] | null;
-            /** @description A collection of quotas */
-            quotas?: components['schemas']['QuotaModel'][] | null;
+            /** @description Outstanding requirements for the user that need to be completed to be eligible for monetization in the affiliate program. */
+            Requirements: components['schemas']['Requirements'][];
         };
         /** @description Response model for getting saves */
         GetSavesResponse: {
@@ -65451,6 +66189,11 @@ export interface components {
              *     Used as a fallback to identify the operation if the Operation ID is not available.
              */
             sourceAssetIdentifier?: components['schemas']['ExternalSourceAssetIdentifier'] | null;
+        };
+        /** @description Contains the GetUniverseEligibilityResponse details. */
+        GetUniverseEligibilityResponse: {
+            /** @description Whether a universe is eligible for audience expansion creator rewards. */
+            IsEligible: boolean;
         };
         /** @description Get Update Status response. */
         GetUpdateStatusResponse: {
@@ -66809,6 +67552,18 @@ export interface components {
              */
             advertisableUniverses: components['schemas']['AdvertisableUniverse'][];
         };
+        /** @description Response for List All Affiliate Links */
+        ListAffiliateLinksResponse: {
+            /** @description All the affiliate links owned by the creator / group */
+            affiliateLinks: components['schemas']['AffiliateLink'][];
+            /**
+             * Format: int32
+             * @description Total number of Affiliate links
+             */
+            totalCount: number;
+            /** @description Next page token for pagination. */
+            nextPageToken?: string | null;
+        };
         ListAllBetaFeaturesResponse: {
             /** @description Gets or Sets the betaFeatures Property */
             betaFeatures: components['schemas']['BetaFeatureDto'][];
@@ -67926,6 +68681,12 @@ export interface components {
             exponent?: number;
         };
         /**
+         * @description Represents which purchase price bucket to filter by in reports.
+         *     Only used in the report download endpoints.
+         * @enum {string}
+         */
+        'MarketplaceFiatService.Models.PriceFilter': 'Invalid' | 'All' | 'FreeOnly' | 'PaidOnly';
+        /**
          * @description Represents an amount of money with its currency type.
          *
          *     Examples:
@@ -67946,6 +68707,24 @@ export interface components {
             currencyCode?: string | null;
             /** @description The quantity of currency. */
             quantity?: components['schemas']['MarketplaceFiatService.Decimal'];
+        };
+        'MarketplacePublishingRequirementsApi.GetRequirementsResponse': {
+            /** @description Fields related to publishing */
+            publishing?: components['schemas']['PublishingModel'] | null;
+            /** @description Fields related to verification */
+            verification?: components['schemas']['VerificationModel'] | null;
+            /** @description Fields related to seller onboarding requirements */
+            sellerOnboarding?: components['schemas']['SellerOnboardingModel'] | null;
+            /** @description Fields related to pricing requirements */
+            pricing?: components['schemas']['PricingModel'] | null;
+            /** @description Fields related to open use requirements */
+            openUse?: components['schemas']['OpenUseModel'] | null;
+            /** @description Fields related to special Creator Store roles that the user may have */
+            roles?: components['schemas']['RolesModel'] | null;
+            /** @description Fields related to asset config metadata requirements (e.g. social links) */
+            assetConfigMetadata?: components['schemas']['AssetConfigMetadataModel'] | null;
+            /** @description A collection of quotas */
+            quotas?: components['schemas']['QuotaModel'][] | null;
         };
         /** @enum {string} */
         MarketplaceType: 'Invalid' | 'Creator';
@@ -68774,6 +69553,100 @@ export interface components {
         OpenCloudErrorResponseOfCustomDashboardError: {
             errors: components['schemas']['OpenCloudErrorOfCustomDashboardError'][] | null;
         };
+        /** @description Represents a Roblox experience. */
+        'OpenCloudUniversesService.Universe': {
+            /**
+             * @description The resource path of the universe.
+             *
+             *     Format: `universes/{universe_id}`
+             */
+            readonly path?: string;
+            /**
+             * Format: date-time
+             * @description The timestamp when the universe was created.
+             */
+            readonly createTime?: string;
+            /**
+             * Format: date-time
+             * @description The timestamp when the universe was last updated.
+             */
+            readonly updateTime?: string;
+            /**
+             * @description The name of the universe.
+             *
+             *     This field can be updated by updating the root place's name.
+             */
+            readonly displayName?: string;
+            /**
+             * @description The description of the universe.
+             *
+             *     This field can be updated by updating the root place's description.
+             */
+            readonly description?: string;
+            /** @description The universe is user-owned. */
+            readonly user?: string;
+            /** @description The universe is group-owned. */
+            group?: string;
+            /** @description Whether or not the universe is publicly accessible. */
+            readonly visibility?: components['schemas']['Universe_Visibility'];
+            /** @description The Facebook social link. */
+            facebookSocialLink?: components['schemas']['Universe_SocialLink'];
+            /** @description The Twitter social link. */
+            twitterSocialLink?: components['schemas']['Universe_SocialLink'];
+            /** @description The Youtube social link. */
+            youtubeSocialLink?: components['schemas']['Universe_SocialLink'];
+            /** @description The Twitch social link. */
+            twitchSocialLink?: components['schemas']['Universe_SocialLink'];
+            /** @description The Discord social link. */
+            discordSocialLink?: components['schemas']['Universe_SocialLink'];
+            /** @description The Roblox group social link. */
+            robloxGroupSocialLink?: components['schemas']['Universe_SocialLink'];
+            /** @description The Guilded social link. */
+            guildedSocialLink?: components['schemas']['Universe_SocialLink'];
+            /**
+             * @description Whether or not voice chat is enabled for users in the Experience.
+             *
+             *     Updating this value will not affect active servers.
+             */
+            voiceChatEnabled?: boolean;
+            /** @description The age rating of this universe. */
+            readonly ageRating?: components['schemas']['Universe_AgeRating'];
+            /**
+             * Format: int32
+             * @description Represents the price in Robux of private servers.
+             *
+             *     If unset, private servers are not supported for this universe.
+             *
+             *     Can only be disabled when using a field mask.
+             *
+             *     Setting to null will disable all active private servers.
+             *
+             *     Changing the price will cancel all private server subscriptions.
+             */
+            privateServerPriceRobux?: number;
+            /** @description Whether or not players can join the Experience via Desktop. */
+            desktopEnabled?: boolean;
+            /** @description Whether or not players can join the Experience via Mobile. */
+            mobileEnabled?: boolean;
+            /** @description Whether or not players can join the Experience via Tablet. */
+            tabletEnabled?: boolean;
+            /** @description Whether or not players can join the Experience via Console. */
+            consoleEnabled?: boolean;
+            /** @description Whether or not players can join the Experience via VR. */
+            vrEnabled?: boolean;
+            /**
+             * @description The resource path of the root place of this universe
+             *     Format: universes/{universe_id}/places/{place_id}
+             */
+            readonly rootPlace?: string;
+            /**
+             * @description The resource path of the template place, used for CreateUniverse.
+             *     The root place of the newly-created universe will be a clone of this
+             *     template. A list of the valid template places can be obtained from
+             *     ListTemplatePlaces. Format: universes/{universe_id}/places/{place_id}
+             */
+            templateRootPlace: string;
+        };
         /**
          * @description This resource represents a long-running operation that is the result of a
          *     network API call.
@@ -68987,6 +69860,11 @@ export interface components {
             /** @description Field on which model validation failed. */
             field?: string | null;
         };
+        /**
+         * @description Sort order for groups-api style paginated requests.
+         * @enum {string}
+         */
+        'OrganizationsServiceApi.SortOrder': 'Asc' | 'Desc';
         /** @description The data definition for outlier signal. */
         OutlierData: {
             segmentMetricName?: string;
@@ -69022,6 +69900,36 @@ export interface components {
             /** @description Field on which model validation failed. */
             field?: string | null;
         };
+        PackageVersionNote: {
+            /** Format: int64 */
+            assetId?: number;
+            /** Format: int32 */
+            assetVersionNumber?: number;
+            /** @description The version note description. */
+            versionDescription?: string | null;
+            /**
+             * Format: date-time
+             * @description The creation time.
+             */
+            created?: string;
+            /** @description The creator type. */
+            creatorType?: components['schemas']['PackagesApi.CreatorType'];
+            /**
+             * Format: int64
+             * @description The creator id.
+             */
+            creatorTargetId?: number;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        'PackagesApi.CreatorType': 0 | 1 | 2;
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        'PackagesApi.SortOrder': 1 | 2;
         /** @description A look as returned by the list endpoints, with fewer details than a full look. */
         PagedLook: {
             /** @description ID of the look, as a string. */
@@ -71083,6 +71991,11 @@ export interface components {
          */
         RecommendedEventType: 'Invalid' | 'EconomyEvents' | 'ProgressionEvents' | 'CustomEvents' | 'JourneyEvents';
         /**
+         * @description Type of Referral codes
+         * @enum {string}
+         */
+        ReferralCodeType: 'Custom' | 'Random';
+        /**
          * @description RegexOperation defines the operation type for a regex pattern, such as whether to ignore matching logs or to group them under a specific output.
          * @enum {string}
          */
@@ -71173,6 +72086,34 @@ export interface components {
             | 'Sharing'
             | 'OpenUse'
             | 'AssetConfig';
+        /**
+         * @description The requirements for a user to be eligible for the affiliate program
+         * @enum {string}
+         */
+        Requirements: 'Restricted' | 'Email' | 'Id' | 'UserAgreement' | 'ModerationStatus' | 'Payable';
+        /** @description Response for ResolveAffiliateLinkByReferralCode */
+        ResolveAffiliateLinkByReferralCodeResponse: {
+            /** @description Link Id to redirect to. */
+            linkId: string;
+            /** @description The link type for the link Id. */
+            linkType: string;
+            /**
+             * Format: int64
+             * @description Universe Id
+             */
+            universeId?: number | null;
+            /** @description Join data : this should get deprecated after the migration. */
+            experienceJoinData?: components['schemas']['ExperienceJoinData'] | null;
+            /** @description Join data */
+            joinData?: components['schemas']['ExperienceJoinData'] | null;
+            /** @description Fallback type */
+            fallbackType?: components['schemas']['FallbackType'] | null;
+            /**
+             * Format: int64
+             * @description Fallback Id
+             */
+            fallbackId?: number | null;
+        };
         Resource: {
             resourceType: components['schemas']['ResourceType'];
             /** Format: int64 */
@@ -71278,6 +72219,11 @@ export interface components {
         };
         /** @description Empty response. May later contain a status. */
         RestartUniverseServersResponse: Record<string, never>;
+        RestrictedEntity: {
+            /** Format: int64 */
+            id?: number;
+            creatorType?: components['schemas']['PackagesApi.CreatorType'];
+        };
         /** @enum {string} */
         Restriction:
             | 'Invalid'
@@ -75094,10 +76040,6 @@ export interface components {
             attestationResponse?: string;
             source?: string;
         };
-        'Roblox.Authentication.Api.Models.Request.IdentityVerificationLoginRequest': {
-            loginTicket?: string;
-            resultToken?: string;
-        };
         'Roblox.Authentication.Api.Models.Request.InitializeLoginRequest': {
             /**
              * Format: int32
@@ -77358,6 +78300,58 @@ export interface components {
             /** @description The userIds which the user may or may not be following. */
             targetUserIds?: number[];
         };
+        /** @description A response model representing a friend recommendation. */
+        'Roblox.Friends.Api.FriendRecommendation': {
+            friendRequest?: components['schemas']['Roblox.Friends.Api.FriendRequest'];
+            /**
+             * Format: int32
+             * @description The friend recommendation context type. ['None' = 0, 'MutualFriends' = 1, 'Frequents' = 2, 'Contacts' = 3, 'Classmates' = 4]
+             * @enum {integer}
+             */
+            contextType?: 0 | 1 | 2 | 3 | 4;
+            /** @description Mutual friends list. */
+            mutualFriendsList?: string[];
+            /**
+             * Format: int32
+             * @description Rank is used to order the sorting recommendations. Lower is higher priority.
+             */
+            rank?: number;
+            /** @description The verified badge status of the user. */
+            hasVerifiedBadge?: boolean;
+            /** @description Contact id of the user, populated for Contact friend recommendations only. */
+            contactId?: string;
+            /**
+             * Format: int64
+             * @description Avatar asset hash id, populated for Contact friend recommendations only.
+             */
+            avatarAssetHashId?: number;
+            /**
+             * Format: int32
+             * @description The friend recommendation type. ['None' = 0, 'Roblox' = 1, 'Platform' = 2]
+             * @enum {integer}
+             */
+            recommendationType?: 0 | 1 | 2;
+            thumbnailEntities?: components['schemas']['Roblox.Friends.Api.ThumbnailEntities'];
+            description?: string;
+            /** Format: date-time */
+            created?: string;
+            isBanned?: boolean;
+            externalAppDisplayName?: string;
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            displayName?: string;
+        };
+        /** @description A response model representing friend recommendations and associated metadata. */
+        'Roblox.Friends.Api.FriendRecommendationResponse': {
+            /** @description Data is an array of friend recommendations */
+            data?: components['schemas']['Roblox.Friends.Api.FriendRecommendation'][];
+            /**
+             * @description Recommendation request id is used to link backend events with frontend events, trace
+             *     back the server event and find details for every interaction with the recommendations.
+             */
+            recommendationRequestId?: string;
+        };
         /** @description A response model representing a friend request. */
         'Roblox.Friends.Api.FriendRequest': {
             /**
@@ -77433,6 +78427,15 @@ export interface components {
              */
             status?: 0 | 1 | 2 | 3;
         };
+        /** @description The friendship status response model. */
+        'Roblox.Friends.Api.FriendStatusResponseV2': {
+            /**
+             * Format: int32
+             * @description The friendship status. ['Ineligible' = 0, 'NotFriends' = 1, 'Friends' = 2, 'RequestSent' = 3, 'RequestReceived' = 4]
+             * @enum {integer}
+             */
+            status?: 0 | 1 | 2 | 3 | 4;
+        };
         /** @description Response model for Friends Count */
         'Roblox.Friends.Api.FriendsCountResponse': {
             /**
@@ -77487,6 +78490,13 @@ export interface components {
         };
         'Roblox.Friends.Api.Models.Response.RefreshQrSessionResponse': {
             Success?: boolean;
+        };
+        /** @description A response model representing friend information */
+        'Roblox.Friends.Api.Models.Response.ScopedFriendResponse': {
+            /** @description The friend's userId */
+            id?: components['schemas']['ScopedUser'];
+            /** @description The friend's verified badge status. */
+            hasVerifiedBadge?: boolean;
         };
         /** @description A friend that the authenticated user can add as a trusted friend. */
         'Roblox.Friends.Api.Models.Response.TrustedFriendCandidateResponse': {
@@ -77633,6 +78643,18 @@ export interface components {
              * @description Count of pending friend requests
              */
             count?: number;
+        };
+        /** @description A response model representing a thumbnail entity. */
+        'Roblox.Friends.Api.ThumbnailEntities': {
+            /** @description The url for the headshot of the avatar */
+            avatarImageUrl?: string;
+            /** @description The url for the headshot of the avatar */
+            headshotImageUrl?: string;
+            /**
+             * @description Whether the headshot thumbnail actually has a profile frame applied.
+             *     Only meaningful when includeProfileFrame was requested; a frame is not guaranteed.
+             */
+            hasProfileFrame?: boolean;
         };
         'Roblox.GameInternationalization.Api.AssociateLocalizationTablesToGameRequest': {
             tables?: components['schemas']['Roblox.GameInternationalization.Api.LocalizationTableGameAssociation'][];
@@ -78735,6 +79757,46 @@ export interface components {
             /** @description Localized body text for the upsell. */
             bodyText?: string;
         };
+        /** @enum {string} */
+        'Roblox.Global.Entities.V1.EntityIdWildcard': 'ENTITY_ID_WILDCARD_INVALID' | 'ENTITY_ID_WILDCARD_ANY';
+        /** @enum {string} */
+        'Roblox.Global.Entities.V1.EntityType':
+            | 'ENTITY_TYPE_INVALID'
+            | 'ENTITY_TYPE_COMPOSITE_ACCESS'
+            | 'ENTITY_TYPE_USER'
+            | 'ENTITY_TYPE_GROUP'
+            | 'ENTITY_TYPE_ASSET'
+            | 'ENTITY_TYPE_UNIVERSE'
+            | 'ENTITY_TYPE_PLACE'
+            | 'ENTITY_TYPE_ROLESET'
+            | 'ENTITY_TYPE_ASSET_TYPE'
+            | 'ENTITY_TYPE_ASSET_HASH'
+            | 'ENTITY_TYPE_TEAM'
+            | 'ENTITY_TYPE_ORGANIZATION'
+            | 'ENTITY_TYPE_TAX_INFO'
+            | 'ENTITY_TYPE_AD_ACCOUNT'
+            | 'ENTITY_TYPE_BUNDLE'
+            | 'ENTITY_TYPE_ANY'
+            | 'ENTITY_TYPE_ARRAKIS_RELATIONSHIP'
+            | 'ENTITY_TYPE_USER_KEY'
+            | 'ENTITY_TYPE_ASSET_ACCESS_CATEGORY'
+            | 'ENTITY_TYPE_GROUP_CHANNEL'
+            | 'ENTITY_TYPE_COMMUNICATIONS_PLATFORM_MESSAGE'
+            | 'ENTITY_TYPE_USER_EXPERIENCE_DATA'
+            | 'ENTITY_TYPE_IP_PLATFORM'
+            | 'ENTITY_TYPE_CHAT_CHANNEL';
+        'Roblox.Global.Ids.V1.EntityId': {
+            type?: components['schemas']['Roblox.Global.Entities.V1.EntityType'];
+            stringValue?: string | null;
+            /** Format: int64 */
+            longValue?: number;
+            wildcardValue?: components['schemas']['Roblox.Global.Entities.V1.EntityIdWildcard'];
+            /** Format: int32 */
+            enumOrdinal?: number;
+            uuidValue?: string | null;
+            valueOneofCase?: components['schemas']['Roblox.Global.Ids.V1.EntityId.ValueOneofOneofCase'];
+        };
+        'Roblox.Global.Ids.V1.EntityId.ValueOneofOneofCase': string;
         /** @description The vote counts of a poll. */
         'Roblox.Groups.Api.AggregatedResultsResponseModel': {
             /**
@@ -82529,6 +83591,120 @@ export interface components {
              */
             readonly OptionalIdCase?: 'None' | 'Id';
         };
+        'Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetPurchaserPaymentsResponse': {
+            readonly purchaserPayments?:
+                | components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.PurchaserPayment'][]
+                | null;
+            pageInfo?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.PageResponseInfo'];
+        };
+        'Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetSellerAccountBalanceResponse': {
+            totalBalance?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Money'];
+            availableBalance?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Money'];
+            pendingBalance?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Money'];
+        };
+        'Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetSellerFiatProductsResponse': {
+            readonly fiatProducts?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.FiatProduct'][] | null;
+            pageInfo?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.PageResponseInfo'];
+        };
+        'Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetSellerPaymentsResponse': {
+            readonly sellerPayments?:
+                | components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.SellerPayment'][]
+                | null;
+            pageInfo?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.PageResponseInfo'];
+        };
+        'Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetSellerPayoutsResponse': {
+            readonly payouts?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Payout'][] | null;
+            pageInfo?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.PageResponseInfo'];
+        };
+        'Roblox.MarketplaceFiat.MarketplaceFiatAccountService.V1Beta1.GetSellerPayoutsTotalResponse': {
+            totalPayoutAmount?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Money'];
+            totalPendingPayoutAmount?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Money'];
+        };
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.BasePayment': {
+            productKey?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.FiatProductKey'];
+            productName?: string | null;
+            totalAmount?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Money'];
+            /** Format: date-time */
+            paymentDateTime?: string | null;
+            purchaseChargeStatus?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.PurchaseChargeStatus'];
+        };
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.Decimal': {
+            /** Format: int64 */
+            significand?: number;
+            /** Format: int32 */
+            exponent?: number;
+        };
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.FiatProduct': {
+            productKey?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.FiatProductKey'];
+            price?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Money'];
+            purchasablePerSeller?: boolean;
+            readonly restrictions?:
+                | components['schemas']['Roblox.Marketplacepublishing.Marketplacepublishingrequirementsservice.V1Beta1.Restriction'][]
+                | null;
+            purchasable?: boolean;
+            seller?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Seller'];
+            isFree?: boolean;
+        };
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.FiatProductKey': {
+            productNamespace?: components['schemas']['Roblox.Payments.Shared.V1.ProductNamespace'];
+            productType?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.ProductType'];
+            productTargetId?: string | null;
+        };
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.Money': {
+            currencyCode?: string | null;
+            quantity?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Decimal'];
+        };
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.PageResponseInfo': {
+            nextCursor?: string | null;
+            hasMore?: boolean;
+            previousCursor?: string | null;
+        };
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.Payout': {
+            amount?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Money'];
+            status?: components['schemas']['Roblox.Payments.Shared.V1.PayoutStatus'];
+            /** Format: date-time */
+            payoutDateTime?: string | null;
+        };
+        /** @enum {string} */
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.ProductType':
+            | 'PRODUCT_TYPE_INVALID'
+            | 'PRODUCT_TYPE_AUDIO'
+            | 'PRODUCT_TYPE_MODEL'
+            | 'PRODUCT_TYPE_DECAL'
+            | 'PRODUCT_TYPE_PLUGIN'
+            | 'PRODUCT_TYPE_MESH_PART'
+            | 'PRODUCT_TYPE_VIDEO'
+            | 'PRODUCT_TYPE_FONT_FAMILY'
+            | 'PRODUCT_TYPE_PUBLIC_AUDIO_DISTRIBUTION';
+        /** @enum {string} */
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.PurchaseChargeStatus':
+            | 'PURCHASE_CHARGE_STATUS_INVALID'
+            | 'PURCHASE_CHARGE_STATUS_SUCCESS'
+            | 'PURCHASE_CHARGE_STATUS_REFUND'
+            | 'PURCHASE_CHARGE_STATUS_CHARGEBACK';
+        /** @enum {string} */
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.PurchasePriceFilter':
+            | 'PURCHASE_PRICE_FILTER_INVALID'
+            | 'PURCHASE_PRICE_FILTER_ALL'
+            | 'PURCHASE_PRICE_FILTER_FREE_ONLY'
+            | 'PURCHASE_PRICE_FILTER_PAID_ONLY';
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.Purchaser': {
+            entity?: components['schemas']['Roblox.Global.Ids.V1.EntityId'];
+        };
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.PurchaserPayment': {
+            basePayment?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.BasePayment'];
+            seller?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Seller'];
+            sellerName?: string | null;
+        };
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.Seller': {
+            entity?: components['schemas']['Roblox.Global.Ids.V1.EntityId'];
+        };
+        'Roblox.MarketplaceFiat.Shared.V1Beta1.SellerPayment': {
+            basePayment?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.BasePayment'];
+            purchaser?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Purchaser'];
+            purchaserName?: string | null;
+            netAmount?: components['schemas']['Roblox.MarketplaceFiat.Shared.V1Beta1.Money'];
+        };
         'Roblox.MarketplaceTopicDiscovery.TopicDiscoveryService.V1Beta1.AvatarItem': {
             /** Format: int64 */
             TargetId?: number;
@@ -82544,6 +83720,40 @@ export interface components {
             /** Format: int32 */
             Code?: number;
         };
+        /** @enum {string} */
+        'Roblox.Marketplacepublishing.Marketplacepublishingrequirementsservice.V1Beta1.Restriction':
+            | 'RESTRICTION_INVALID'
+            | 'RESTRICTION_AUTHORIZATION'
+            | 'RESTRICTION_VERIFICATION'
+            | 'RESTRICTION_QUOTA'
+            | 'RESTRICTION_ASSET_TYPE'
+            | 'RESTRICTION_SAFETY_STATUS'
+            | 'RESTRICTION_KILL_SWITCH'
+            | 'RESTRICTION_SELLER_ACCOUNT_NOT_ONBOARDED'
+            | 'RESTRICTION_SELLER_ACCOUNT_RESTRICTED'
+            | 'RESTRICTION_UNSUPPORTED_ASSET_OWNER'
+            | 'RESTRICTION_CHARGEBACKS'
+            | 'RESTRICTION_MODERATION'
+            | 'RESTRICTION_MODERATION_HISTORY'
+            | 'RESTRICTION_ASSET_MODERATION'
+            | 'RESTRICTION_AUDIO_DURATION'
+            | 'RESTRICTION_PACKAGES'
+            | 'RESTRICTION_COMPOSITE_ASSET_SUBCOMPONENTS_RESTRICTED'
+            | 'RESTRICTION_PRICED_ASSET'
+            | 'RESTRICTION_RIGHTS_CLAIM'
+            | 'RESTRICTION_COMPOSITE_ASSET_SUBCOMPONENTS_ELIGIBILITY_PENDING'
+            | 'RESTRICTION_UNSUPPORTED_SELLER_COUNTRY'
+            | 'RESTRICTION_COMPOSITE_ASSET_LATEST_VERSION_UNVERIFIED'
+            | 'RESTRICTION_COMPOSITE_ASSET_BROKEN_UNKNOWN_PERMISSIONS'
+            | 'RESTRICTION_COMPOSITE_ASSET_BROKEN_DEPENDENCIES_LIMIT'
+            | 'RESTRICTION_COMPOSITE_ASSET_BROKEN_REFERENCED_ASSET_NOT_FOUND'
+            | 'RESTRICTION_NOT_ORIGINAL_CREATOR_OF_GROUP_ASSET'
+            | 'RESTRICTION_COMPOSITE_ASSET_REVERTED_TO_UNEVALUATED_VERSION'
+            | 'RESTRICTION_TWO_STEP_VERIFICATION'
+            | 'RESTRICTION_AGE_VERIFICATION'
+            | 'RESTRICTION_SOCIAL_LINK_CREATE'
+            | 'RESTRICTION_SOCIAL_LINK_VIEW'
+            | 'RESTRICTION_NO_PUBLISHED_VERSION';
         /**
          * @description Type of the Asset.
          * @enum {string}
@@ -82791,12 +84001,39 @@ export interface components {
             NextCursor?: string;
             HasMore?: boolean;
         };
+        'Roblox.Paging.CursoredPagedResult_Roblox.Friends.Api.Models.Response.ScopedFriendResponse_': {
+            PreviousCursor?: string;
+            PageItems?: components['schemas']['Roblox.Friends.Api.Models.Response.ScopedFriendResponse'][];
+            NextCursor?: string;
+            HasMore?: boolean;
+        };
         'Roblox.Paging.CursoredPagedResult_Roblox.Friends.Api.Models.Response.TrustedFriendCandidateResponse_': {
             PreviousCursor?: string;
             PageItems?: components['schemas']['Roblox.Friends.Api.Models.Response.TrustedFriendCandidateResponse'][];
             NextCursor?: string;
             HasMore?: boolean;
         };
+        /** @enum {string} */
+        'Roblox.Payments.Shared.V1.PayoutStatus':
+            | 'PAYOUT_STATUS_INVALID'
+            | 'PAYOUT_STATUS_PENDING'
+            | 'PAYOUT_STATUS_SUCCEEDED'
+            | 'PAYOUT_STATUS_FAILED';
+        /** @enum {string} */
+        'Roblox.Payments.Shared.V1.ProductNamespace':
+            | 'PRODUCT_NAMESPACE_INVALID'
+            | 'PRODUCT_NAMESPACE_DEVELOPER_SUBSCRIPTION'
+            | 'PRODUCT_NAMESPACE_CREATOR_MARKETPLACE_ASSET'
+            | 'PRODUCT_NAMESPACE_INDEMNITY_DEPOSIT'
+            | 'PRODUCT_NAMESPACE_ROBUX_PACKAGE'
+            | 'PRODUCT_NAMESPACE_PREMIUM_SUBSCRIPTION'
+            | 'PRODUCT_NAMESPACE_BC'
+            | 'PRODUCT_NAMESPACE_VIRTUAL_GOOD'
+            | 'PRODUCT_NAMESPACE_CARD_VERIFICATION'
+            | 'PRODUCT_NAMESPACE_PAID_ACCESS'
+            | 'PRODUCT_NAMESPACE_CURRENCY_SUBSCRIPTION'
+            | 'PRODUCT_NAMESPACE_ROBLOX_PLUS_SUBSCRIPTION'
+            | 'PRODUCT_NAMESPACE_ROBUX_SUBSCRIPTION';
         'Roblox.Platform.Avatar.BodyColorsModelV2': {
             headColor3?: string;
             torsoColor3?: string;
@@ -85158,6 +86395,13 @@ export interface components {
             state?: string | null;
         };
         /**
+         * ScopedUser
+         * Format: roblox-scoped-user
+         * @description A scoped Roblox user identifier of the form `U{codecVersion}.{base64UrlId}`, where `base64UrlId` is the unpadded base64url encoding of 17 bytes (1-byte domain type, 8-byte domain ID, 8-byte effective user ID).
+         * @example U1.AQAAAAAAAAcaAAAAAAAAAAE
+         */
+        ScopedUser: string;
+        /**
          * @description Represents audio type values that will be properly displayed in Swagger UI.
          * @enum {string}
          */
@@ -85492,10 +86736,22 @@ export interface components {
             /** @description Gets or sets the list of resource usages. */
             resourceUsages: components['schemas']['ResourceUsage'][];
         };
+        /** @description The request model for the SetAssetVersionMetadata endpoint. */
+        SetAssetVersionMetadataRequest: {
+            /** @description The asset version's commit message. */
+            message?: string | null;
+        };
         /** @description Response to set the matchmaking scoring configuration. */
         SetMatchmakingScoringConfigurationResponse: {
             scoringConfiguration: components['schemas']['MatchmakingScoringConfiguration'];
         };
+        /** @description The request model for the SetPackageVersionNote endpoint. */
+        SetPackageVersionNoteRequest: {
+            /** @description The asset version's commit message. */
+            message?: string | null;
+        };
+        /** @description Empty response since there is no content needed for a successful response */
+        SetPackageVersionNoteResponse: Record<string, never>;
         /** @description Request to set the matchmaking scoring configuration for a place. */
         SetPlaceMatchmakingScoringConfigurationRequest: {
             /**
@@ -85731,10 +86987,10 @@ export interface components {
          */
         SortDirection: 'None' | 'Ascending' | 'Descending';
         /**
-         * @description Sort order for groups-api style paginated requests.
+         * @description A set of sort orders that pagination support
          * @enum {string}
          */
-        SortOrder: 'Asc' | 'Desc';
+        SortOrder: 'Desc' | 'Asc';
         /** @description Representation of a sound effect asset. */
         SoundEffect:
             | ({
@@ -86604,99 +87860,20 @@ export interface components {
             /** Format: int64 */
             universeId?: number;
         };
-        /** @description Represents a Roblox experience. */
+        /** @description Contains the Universe details. */
         Universe: {
             /**
-             * @description The resource path of the universe.
-             *
-             *     Format: `universes/{universe_id}`
+             * Format: int64
+             * @description Universe Id
              */
-            readonly path?: string;
+            universeId: number;
+            /** @description Name of the universe */
+            universeName: string;
             /**
-             * Format: date-time
-             * @description The timestamp when the universe was created.
+             * Format: int64
+             * @description Root place Id.
              */
-            readonly createTime?: string;
-            /**
-             * Format: date-time
-             * @description The timestamp when the universe was last updated.
-             */
-            readonly updateTime?: string;
-            /**
-             * @description The name of the universe.
-             *
-             *     This field can be updated by updating the root place's name.
-             */
-            readonly displayName?: string;
-            /**
-             * @description The description of the universe.
-             *
-             *     This field can be updated by updating the root place's description.
-             */
-            readonly description?: string;
-            /** @description The universe is user-owned. */
-            readonly user?: string;
-            /** @description The universe is group-owned. */
-            group?: string;
-            /** @description Whether or not the universe is publicly accessible. */
-            readonly visibility?: components['schemas']['Universe_Visibility'];
-            /** @description The Facebook social link. */
-            facebookSocialLink?: components['schemas']['Universe_SocialLink'];
-            /** @description The Twitter social link. */
-            twitterSocialLink?: components['schemas']['Universe_SocialLink'];
-            /** @description The Youtube social link. */
-            youtubeSocialLink?: components['schemas']['Universe_SocialLink'];
-            /** @description The Twitch social link. */
-            twitchSocialLink?: components['schemas']['Universe_SocialLink'];
-            /** @description The Discord social link. */
-            discordSocialLink?: components['schemas']['Universe_SocialLink'];
-            /** @description The Roblox group social link. */
-            robloxGroupSocialLink?: components['schemas']['Universe_SocialLink'];
-            /** @description The Guilded social link. */
-            guildedSocialLink?: components['schemas']['Universe_SocialLink'];
-            /**
-             * @description Whether or not voice chat is enabled for users in the Experience.
-             *
-             *     Updating this value will not affect active servers.
-             */
-            voiceChatEnabled?: boolean;
-            /** @description The age rating of this universe. */
-            readonly ageRating?: components['schemas']['Universe_AgeRating'];
-            /**
-             * Format: int32
-             * @description Represents the price in Robux of private servers.
-             *
-             *     If unset, private servers are not supported for this universe.
-             *
-             *     Can only be disabled when using a field mask.
-             *
-             *     Setting to null will disable all active private servers.
-             *
-             *     Changing the price will cancel all private server subscriptions.
-             */
-            privateServerPriceRobux?: number;
-            /** @description Whether or not players can join the Experience via Desktop. */
-            desktopEnabled?: boolean;
-            /** @description Whether or not players can join the Experience via Mobile. */
-            mobileEnabled?: boolean;
-            /** @description Whether or not players can join the Experience via Tablet. */
-            tabletEnabled?: boolean;
-            /** @description Whether or not players can join the Experience via Console. */
-            consoleEnabled?: boolean;
-            /** @description Whether or not players can join the Experience via VR. */
-            vrEnabled?: boolean;
-            /**
-             * @description The resource path of the root place of this universe
-             *     Format: universes/{universe_id}/places/{place_id}
-             */
-            readonly rootPlace?: string;
-            /**
-             * @description The resource path of the template place, used for CreateUniverse.
-             *     The root place of the newly-created universe will be a clone of this
-             *     template. A list of the valid template places can be obtained from
-             *     ListTemplatePlaces. Format: universes/{universe_id}/places/{place_id}
-             */
-            templateRootPlace: string;
+            rootPlaceId: number;
         };
         'UniverseAnalyticsInsightsApi.Any': {
             '@type': string;
@@ -86958,6 +88135,36 @@ export interface components {
         UpdateAccountResponse: {
             /** @description Gets or sets the account settings. */
             account: components['schemas']['Account'];
+        };
+        /**
+         * @description Request object in the put body to update Affiliate Link.
+         *     Currently only allowing changes in campaign name and universe
+         */
+        UpdateAffiliateLinkRequest: {
+            /** @description The generated link Id. */
+            linkId: string;
+            /**
+             * Format: int64
+             * @description Universe Id
+             *     If this field is null, then the universe reference will be None.
+             */
+            universeId?: number | null;
+            /** @description Launch data */
+            launchData?: string | null;
+            /**
+             * Format: int64
+             * @description New link owner creator id
+             */
+            newOwnerId?: number | null;
+            /** @description New link owner creator type */
+            newOwnerType?: components['schemas']['EntityType'] | null;
+            /** @description Fallback type */
+            fallbackType?: components['schemas']['FallbackType'] | null;
+        };
+        /** @description Response for Update Affiliate Link both by user and group. */
+        UpdateAffiliateLinkResponse: {
+            /** @description AffiliateLink object updated. */
+            affiliateLink: components['schemas']['AffiliateLink'];
         };
         /** @description Request model for Update Beta Feature endpoint */
         UpdateBetaFeatureRequest: {
@@ -89586,6 +90793,482 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['ErrorEnvelope'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_GetEligibilityByGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                groupId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetGroupEligibilityResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_ListAffiliateLinksByGroup: {
+        parameters: {
+            query?: {
+                /** @description Limit number of results for pagination */
+                maxPageSize?: number;
+                /** @description Sort result order */
+                sortOrder?: components['schemas']['SortOrder'];
+                /** @description String cursor to paginate */
+                pageToken?: string;
+            };
+            header?: never;
+            path: {
+                groupId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ListAffiliateLinksResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_UpdateAffiliateLinkByGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                groupId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['UpdateAffiliateLinkRequest'];
+                'application/json': components['schemas']['UpdateAffiliateLinkRequest'];
+                'text/json': components['schemas']['UpdateAffiliateLinkRequest'];
+                'application/*+json': components['schemas']['UpdateAffiliateLinkRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UpdateAffiliateLinkResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_CreateAffiliateLinkByGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                groupId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateAffiliateLinkRequest'];
+                'application/json': components['schemas']['CreateAffiliateLinkRequest'];
+                'text/json': components['schemas']['CreateAffiliateLinkRequest'];
+                'application/*+json': components['schemas']['CreateAffiliateLinkRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreateAffiliateLinkResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_GetCreatorMetadataByGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                groupId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetCreatorMetadataResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_ListAffiliateLinksByUser: {
+        parameters: {
+            query?: {
+                /** @description Limit number of results for pagination */
+                maxPageSize?: number;
+                /** @description Sort result order */
+                sortOrder?: components['schemas']['SortOrder'];
+                /** @description String cursor to paginate */
+                pageToken?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ListAffiliateLinksResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_UpdateAffiliateLinkByUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['UpdateAffiliateLinkRequest'];
+                'application/json': components['schemas']['UpdateAffiliateLinkRequest'];
+                'text/json': components['schemas']['UpdateAffiliateLinkRequest'];
+                'application/*+json': components['schemas']['UpdateAffiliateLinkRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UpdateAffiliateLinkResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_CreateAffiliateLinkByUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateAffiliateLinkRequest'];
+                'application/json': components['schemas']['CreateAffiliateLinkRequest'];
+                'text/json': components['schemas']['CreateAffiliateLinkRequest'];
+                'application/*+json': components['schemas']['CreateAffiliateLinkRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreateAffiliateLinkResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_GetCreatorMetadataByUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetCreatorMetadataResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_GetRequirementsByUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRequirementsResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_ResolveAffiliateLinkByReferralCode: {
+        parameters: {
+            query: {
+                referralCode: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ResolveAffiliateLinkByReferralCodeResponse'];
+                };
+            };
+        };
+    };
+    AffiliateLinks_GetUniverseEligibilityById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetUniverseEligibilityResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['AffiliateLinksApi.ErrorResponse'];
                 };
             };
         };
@@ -92459,7 +94142,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Universe'];
+                    'application/json': components['schemas']['OpenCloudUniversesService.Universe'];
                 };
             };
         };
@@ -92486,10 +94169,10 @@ export interface operations {
         /** @description The universe fields to update. */
         requestBody?: {
             content: {
-                'application/json-patch+json': components['schemas']['Universe'];
-                'application/json': components['schemas']['Universe'];
-                'text/json': components['schemas']['Universe'];
-                'application/*+json': components['schemas']['Universe'];
+                'application/json-patch+json': components['schemas']['OpenCloudUniversesService.Universe'];
+                'application/json': components['schemas']['OpenCloudUniversesService.Universe'];
+                'text/json': components['schemas']['OpenCloudUniversesService.Universe'];
+                'application/*+json': components['schemas']['OpenCloudUniversesService.Universe'];
             };
         };
         responses: {
@@ -92499,7 +94182,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['Universe'];
+                    'application/json': components['schemas']['OpenCloudUniversesService.Universe'];
                 };
             };
         };
@@ -99606,7 +101289,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GetRequirementsResponse'];
+                    'application/json': components['schemas']['MarketplacePublishingRequirementsApi.GetRequirementsResponse'];
                 };
             };
         };
@@ -100978,6 +102661,263 @@ export interface operations {
             };
         };
     };
+    PackageMetadata_CanPublishNestedAssets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The request that contains the optional creatorId and assetIds to check */
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['CanPublishRequest'];
+                'application/json': components['schemas']['CanPublishRequest'];
+                'text/json': components['schemas']['CanPublishRequest'];
+                'application/*+json': components['schemas']['CanPublishRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CanPublishResponse'];
+                };
+            };
+        };
+    };
+    PackageMetadata_GetAssetPackageMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The list of asset id and asset version number to query package metadata. */
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['GetAssetPackageMetadataRequest'][];
+                'application/json': components['schemas']['GetAssetPackageMetadataRequest'][];
+                'text/json': components['schemas']['GetAssetPackageMetadataRequest'][];
+                'application/*+json': components['schemas']['GetAssetPackageMetadataRequest'][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetPackageMetadataResponse'];
+                };
+            };
+        };
+    };
+    PackageVersionNote_GetAssetPackageMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The list of asset id and asset version number to query package metadata. */
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['GetPackageVersionNoteRequest'][];
+                'application/json': components['schemas']['GetPackageVersionNoteRequest'][];
+                'text/json': components['schemas']['GetPackageVersionNoteRequest'][];
+                'application/*+json': components['schemas']['GetPackageVersionNoteRequest'][];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetPackageVersionNoteResponse'];
+                };
+            };
+        };
+    };
+    PackageVersionNote_GetAssetVersionNotes: {
+        parameters: {
+            query?: {
+                /** @description Optional comma-separated list of version numbers. If not provided, will attempt to retrieve all available version notes. */
+                versionNumbers?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The asset id to query package metadata for. */
+                assetId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetPackageVersionNoteResponse'];
+                };
+            };
+        };
+    };
+    PackageMetadata_SetAssetPackageMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The asset the version belongs to. */
+                assetId: number;
+                /** @description the version id the package metadata should be written to. */
+                assetVersionNumber: number;
+            };
+            cookie?: never;
+        };
+        /** @description The request. */
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['SetAssetVersionMetadataRequest'];
+                'application/json': components['schemas']['SetAssetVersionMetadataRequest'];
+                'text/json': components['schemas']['SetAssetVersionMetadataRequest'];
+                'application/*+json': components['schemas']['SetAssetVersionMetadataRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PackageVersionNote_SetPackageVersionNote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The asset the version belongs to. */
+                assetId: number;
+                /** @description the version id the package version note should be written to. */
+                assetVersionNumber: number;
+            };
+            cookie?: never;
+        };
+        /** @description The request. */
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['SetPackageVersionNoteRequest'];
+                'application/json': components['schemas']['SetPackageVersionNoteRequest'];
+                'text/json': components['schemas']['SetPackageVersionNoteRequest'];
+                'application/*+json': components['schemas']['SetPackageVersionNoteRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['SetPackageVersionNoteResponse'];
+                };
+            };
+        };
+    };
+    SymbolicLinks_ReplaceSymbolicLinksInPlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id of a place to replace packages. */
+                placeId: number;
+            };
+            cookie?: never;
+        };
+        /** @description PackagesApi.Models.AddOrReplaceSymbolicLinksInPlaceRequest. */
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['AddOrReplaceSymbolicLinksInPlaceRequest'];
+                'application/json': components['schemas']['AddOrReplaceSymbolicLinksInPlaceRequest'];
+                'text/json': components['schemas']['AddOrReplaceSymbolicLinksInPlaceRequest'];
+                'application/*+json': components['schemas']['AddOrReplaceSymbolicLinksInPlaceRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SymbolicLinks_AddSymbolicLinksInPlace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Id of a place to replace packages. */
+                placeId: number;
+            };
+            cookie?: never;
+        };
+        /** @description PackagesApi.Models.AddOrReplaceSymbolicLinksInPlaceRequest. */
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['AddOrReplaceSymbolicLinksInPlaceRequest'];
+                'application/json': components['schemas']['AddOrReplaceSymbolicLinksInPlaceRequest'];
+                'text/json': components['schemas']['AddOrReplaceSymbolicLinksInPlaceRequest'];
+                'application/*+json': components['schemas']['AddOrReplaceSymbolicLinksInPlaceRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SymbolicLinks_GetPackagesInUniverse: {
+        parameters: {
+            query?: {
+                sortOrder?: components['schemas']['PackagesApi.SortOrder'];
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The id of the universe. */
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     Annotations_CreateOrUpdateChannelPreference: {
         parameters: {
             query?: never;
@@ -100985,6 +102925,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
+        /** @description The thread, its place, and the preference to set. The user ID must be the authenticated user's. */
         requestBody?: {
             content: {
                 'application/json-patch+json': components['schemas']['ChannelPreferenceRequest'];
@@ -101026,8 +102967,11 @@ export interface operations {
     Annotations_GetChannelPreference: {
         parameters: {
             query?: {
+                /** @description The ID of the annotation thread. */
                 channelId?: string;
+                /** @description The ID of the place the thread is in. */
                 placeId?: number;
+                /** @description The ID of the authenticated user. Users can only get their own preferences. */
                 userId?: number;
             };
             header?: never;
@@ -101068,7 +103012,9 @@ export interface operations {
     Annotations_GetPlacePreference: {
         parameters: {
             query?: {
+                /** @description The ID of the place. */
                 placeId?: number;
+                /** @description The ID of the authenticated user. Users can only get their own preferences. */
                 userId?: number;
             };
             header?: never;
@@ -101113,6 +103059,7 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
+        /** @description The place and the preference to set. The user ID must be the authenticated user's. */
         requestBody?: {
             content: {
                 'application/json-patch+json': components['schemas']['PlacePreferenceRequest'];

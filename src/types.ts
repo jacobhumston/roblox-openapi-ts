@@ -4796,6 +4796,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/content-safety/v1/places/{assetId}/safety-status': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retrieves the safety status of a place. Requires edit permission on the
+         *     place's universe.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The asset ID of the place. Must be a positive integer. */
+                    assetId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Returns the filtered place safety status */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['GetPlaceSafetyStatusByIdResponse'];
+                    };
+                };
+                /** @description Bad request - invalid asset ID */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['ErrorResult'];
+                    };
+                };
+                /** @description Unauthorized - the API key or OAuth2 token could not be verified (Gateway's errors body) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['GatewayErrorBody'];
+                    };
+                };
+                /** @description Forbidden - caller may not read this place's status. A credential without universe.place:read on the place's universe gets Gateway's {"errors":[{"code":0,"message":"..."}]} body instead of ErrorResult. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['ErrorResult'];
+                    };
+                };
+                /** @description Not found - place or its universe could not be resolved */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['ErrorResult'];
+                    };
+                };
+                /** @description Internal server error - unexpected failure */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['ErrorResult'];
+                    };
+                };
+                /** @description Bad gateway - the OAuth2 authorization check failed (Gateway's errors body) */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['GatewayErrorBody'];
+                    };
+                };
+                /** @description Upstream safety status service unavailable or returned an unusable response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['ErrorResult'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/core-content/v1/metadata': {
         parameters: {
             query?: never;
@@ -5703,6 +5808,203 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List active GameServers for a place, optionally scoped to a specific place version. Paginated:
+         *     pass the previous response's `nextPageToken` back as `pageToken` until it is absent.
+         */
+        get: operations['Dmaas.GameServer_ListServers'];
+        put?: never;
+        /**
+         * Create a new GameServer (provisions a game server instance).
+         *
+         *
+         *     For `TEAM_CREATE`, no place version can be given and the create response reports
+         *     `placeVersion` 0. Later gets and lists report the version server management currently reports
+         *     for the server, which has been observed to stay at the version it opened with after Studio saves newer
+         *     versions. The `versions/{n}` segment of the returned `path` follows it, so it differs from the
+         *     create response's `versions/0`.
+         *     Tasks submitted with an API key to a `TEAM_CREATE` server use the scopes on that key to
+         *     authorize their calls to Roblox cloud services; see the task create endpoint for how scope forwarding
+         *     works.
+         */
+        post: operations['Dmaas.GameServer_CreateServer'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a GameServer by ID.
+         *
+         *
+         *     For a few seconds after create, this can return 404 while the server registers;
+         *     retry with backoff for up to a minute.
+         */
+        get: operations['Dmaas.GameServer_GetServer'];
+        put?: never;
+        post?: never;
+        /**
+         * Stop a GameServer.
+         *
+         *
+         *     For a few seconds after create, this can return 404 while the server registers;
+         *     retry with backoff for up to a minute.
+         */
+        delete: operations['Dmaas.GameServer_DeleteServer'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List a GameServer's tasks, optionally filtered by status (`?filter=status=="QUEUED"`,
+         *     the same `==` grammar as list-clients; `?filter=status=QUEUED` is also accepted). Paginated: pass the previous response's `nextPageToken` back
+         *     as `pageToken` until it is absent. Returns task metadata only (no script or output).
+         */
+        get: operations['GameServerTask_ListTasks'];
+        put?: never;
+        /**
+         * Submit a script task to a GameServer
+         *
+         *
+         *     Authorization scope forwarding: a task submitted with an API key to a `TEAM_CREATE` server uses
+         *     the scopes on that key to authorize its calls to Roblox cloud services, both calls made through
+         *     `HttpService` and calls made by engine APIs that are backed by a Roblox cloud service. Engine API
+         *     coverage starts with `SavePlaceAsync` (which needs the `universe:write` and
+         *     `universe:publish` scopes) and will expand over time, so the calls an existing API key authorizes can
+         *     grow without any change on your side. For example, if your API key also has the
+         *     `universe.data-stores:write` scope, scripts run with it will be authorized to make mutating
+         *     `DataStoreService` calls once coverage includes `DataStoreService`. Follow the principle of least
+         *     privilege: give the API key you use here only the scopes you want forwarded to your scripts. Team Create
+         *     tasks submitted with an API key need a user-owned API key. Tasks on `TEAM_TEST` servers don't forward
+         *     scopes.
+         */
+        post: operations['GameServerTask_CreateTask'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks/{taskId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a script task by ID */
+        get: operations['GameServerTask_GetTask'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-runtime/v1/universes/{universeId}/places/{placeId}/game-servers/{jobId}/tasks/{taskId}/logs': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get logs for a script task */
+        get: operations['GameServerTask_GetTaskLogs'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List active GameServers for a place, optionally scoped to a specific place version. Paginated:
+         *     pass the previous response's `nextPageToken` back as `pageToken` until it is absent.
+         */
+        get: operations['GameServer_ListServers'];
+        put?: never;
+        /**
+         * Create a new GameServer (provisions a game server instance).
+         *
+         *
+         *     For `TEAM_CREATE`, no place version can be given and the create response reports
+         *     `placeVersion` 0. Later gets and lists report the version server management currently reports
+         *     for the server, which has been observed to stay at the version it opened with after Studio saves newer
+         *     versions. The `versions/{n}` segment of the returned `path` follows it, so it differs from the
+         *     create response's `versions/0`.
+         *     Tasks submitted with an API key to a `TEAM_CREATE` server use the scopes on that key to
+         *     authorize their calls to Roblox cloud services; see the task create endpoint for how scope forwarding
+         *     works.
+         */
+        post: operations['GameServer_CreateServer'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-runtime/v1/universes/{universeId}/places/{placeId}/versions/{placeVersion}/game-servers/{jobId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a GameServer by ID.
+         *
+         *
+         *     For a few seconds after create, this can return 404 while the server registers;
+         *     retry with backoff for up to a minute.
+         */
+        get: operations['GameServer_GetServer'];
+        put?: never;
+        post?: never;
+        /**
+         * Stop a GameServer.
+         *
+         *
+         *     For a few seconds after create, this can return 404 while the server registers;
+         *     retry with backoff for up to a minute.
+         */
+        delete: operations['GameServer_DeleteServer'];
         options?: never;
         head?: never;
         patch?: never;
@@ -13549,6 +13851,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Gets OpenID Connect and Open Cloud scopes that a user can add as allowed scopes for applications. */
         get: operations['Scope_GetScopes'];
         put?: never;
         post?: never;
@@ -30651,69 +30954,6 @@ export interface paths {
         };
         trace?: never;
     };
-    '/v1/groups/{groupId}/features': {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Gets the freeze status of each feature of a group. Also gets whether the group is locked. The caller must have permission to manage the features of the group. */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    /** @description The ID of the group. */
-                    groupId: number;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        'application/json': components['schemas']['Roblox.Groups.Api.GetGroupFeaturesResponse'];
-                    };
-                };
-                /** @description 1: Group is invalid or does not exist. */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description 0: Authorization has been denied for this request. */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /**
-                 * @description 23: Insufficient permissions to complete the request.
-                 *     49: User is invalid or does not exist
-                 */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     '/v1/groups/{groupId}/payouts/latest': {
         parameters: {
             query?: never;
@@ -31086,7 +31326,7 @@ export interface paths {
         /**
          * Creates a role in a group. Only the group owner or a user with permission to create roles can call it.
          *     The new role goes directly above the base Member role in the role list. In older groups that still have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older groups keep 255 for the owner role.
-         *     Role names must be unique in the group. The name goes through text filtering. Creating a role is free.
+         *     Role names must be unique in the group. The name and description go through text filtering. Creating a role is free.
          *     Callers get an error when the group is locked, when the group has the maximum number of roles, or when another role in the group is being created or moved at the same time.
          */
         post: {
@@ -31178,8 +31418,8 @@ export interface paths {
         /**
          * Deletes a role from a group. Only the group owner or a user with permission to delete roles can call it. Unless the caller is the owner, the role must be below the highest role of the caller in the role list.
          *     The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted either. Callers get an error when the group would have too few roles left, or when the group is locked.
-         *     If another role delete in the group is in progress, the role may not be deleted, and the call still succeeds. Get the roles of the group to confirm.
-         *     A 504 response does not mean that the delete failed. Get the roles of the group before you retry.
+         *     If another role delete in the group is in progress, the role is not deleted, and the call returns 409 or succeeds. Get the roles of the group to confirm.
+         *     A 500 or 504 response does not mean that the delete failed. Get the roles of the group before you retry.
          */
         delete: {
             parameters: {
@@ -31230,6 +31470,13 @@ export interface paths {
                  *     16: There are users in this role.
                  */
                 403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 23: The operation is temporarily unavailable. Please try again later. */
+                409: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -59509,7 +59756,10 @@ export interface components {
             dataPoints?: components['schemas']['AnalyticsQueryPublicApi.DataPoint'][];
         };
         ApiEmptyResponseModel: Record<string, never>;
-        /** @enum {string} */
+        /**
+         * @description Error code for ApplicationAuthorizationsApi.Models.Response.ErrorResponse.
+         * @enum {string}
+         */
         'ApplicationAuthorizationsApi.Models.Enum.ErrorCode':
             | 'InternalError'
             | 'NotAuthenticated'
@@ -59555,54 +59805,99 @@ export interface components {
             | 'PublishLimitExceeded'
             | 'ApplicationModerated'
             | 'ReviewSubmissionRequired';
+        /** @description Standard non-OAuth2.0 error response model. */
         'ApplicationAuthorizationsApi.Models.Response.ErrorResponse': {
+            /** @description The error code. */
             code: components['schemas']['ApplicationAuthorizationsApi.Models.Enum.ErrorCode'];
+            /** @description The error message. */
             message?: string | null;
+            /** @description Field on which endpoint failed. */
             field?: string | null;
         };
+        /** @description A supported operation. */
         'ApplicationAuthorizationsApi.Models.Response.OperationConfigurationEntry': {
+            /** @description Name of the operation. */
             name: string;
+            /** @description Translation key for the operation label. */
             translationKey?: string | null;
         };
+        /** @description A supported product. */
         'ApplicationAuthorizationsApi.Models.Response.ProductConfigurationEntry': {
+            /** @description Name of the product. */
             name: string;
+            /** @description Translation key for the product label. */
             translationKey?: string | null;
         };
+        /** @description A single supported scope, identified by the (scope type, operation) pair. */
         'ApplicationAuthorizationsApi.Models.Response.ScopeConfigurationEntry': {
+            /** @description Scope type this scope belongs to. */
             scopeType: string;
+            /** @description Operation this scope grants, e.g. "read"/"write". */
             operation: string;
+            /** @description Target type this scope applies to. */
             targetType?: string | null;
+            /** @description Translation key for this scope's description. Used by the front end. */
             translationKey?: string | null;
+            /** @description Localized scope description, or null when unavailable. */
             description?: string | null;
+            /** @description Risk level associated with this scope ("Low"/"Moderate"/"High"), or null. Used by the front end. */
             riskLevel?: string | null;
+            /** @description Whether this scope is allowed on group-owned API keys. */
             groupAllowed?: boolean;
+            /** @description Whether this scope may only be granted to first-party OAuth applications. */
             firstPartyOAuthOnly?: boolean;
+            /** @description App categories this scope belongs to, or null if none are assigned. */
             categories?: string[] | null;
         };
+        /** @description A supported scope type (translation string + product association). */
         'ApplicationAuthorizationsApi.Models.Response.ScopeTypeConfigurationEntry': {
+            /** @description Name of the scope type. */
             name: string;
+            /** @description Translation key for the scope type label. */
             translationKey?: string | null;
+            /** @description Product this scope type is associated with. */
             product?: string | null;
         };
+        /**
+         * @description Returns scopes as the primary list (keyed by scope type + operation, with per-scope translation key, risk
+         *     level and group-allowed flag) instead of scope types carrying operation overrides.
+         */
         'ApplicationAuthorizationsApi.Models.Response.ScopesConfigurationResponse': {
+            /** @description Scopes that are supported. Each scope references a scope type and an operation. */
             scopes: components['schemas']['ApplicationAuthorizationsApi.Models.Response.ScopeConfigurationEntry'][];
+            /** @description Scope types that are supported. Carries the translation string and product association only. */
             scopeTypes: components['schemas']['ApplicationAuthorizationsApi.Models.Response.ScopeTypeConfigurationEntry'][];
+            /** @description Target types that are supported. Contains references to the required and optional target parts. */
             targetTypes: components['schemas']['ApplicationAuthorizationsApi.Models.Response.TargetTypeConfigurationEntry'][];
+            /** @description Target parts that are supported. Contains the type and constraints of each target part. */
             targetParts: components['schemas']['ApplicationAuthorizationsApi.Models.Response.TargetPartConfigurationEntry'][];
+            /** @description Products that are supported. */
             products: components['schemas']['ApplicationAuthorizationsApi.Models.Response.ProductConfigurationEntry'][];
+            /** @description Operations that are supported. */
             operations: components['schemas']['ApplicationAuthorizationsApi.Models.Response.OperationConfigurationEntry'][];
+            /** @description OIDC scopes that are supported. */
             oidcScopes: string[];
         };
+        /** @description A supported target part. */
         'ApplicationAuthorizationsApi.Models.Response.TargetPartConfigurationEntry': {
+            /** @description Name of the target part. */
             name: string;
+            /** @description Value type of the target part ("Int64"/"String"). */
             type?: string | null;
+            /** @description Constraints on the target part value. */
             constraints?: string[] | null;
+            /** @description Translation key for the target part label. */
             translationKey?: string | null;
         };
+        /** @description A supported target type. */
         'ApplicationAuthorizationsApi.Models.Response.TargetTypeConfigurationEntry': {
+            /** @description Name of the target type. */
             name: string;
+            /** @description Target parts required for this target type. */
             requiredParts?: string[] | null;
+            /** @description Target parts optional for this target type. */
             optionalParts?: string[] | null;
+            /** @description Translation key for the target type label. */
             translationKey?: string | null;
         };
         ArchiveNotificationStringRequest: {
@@ -62397,6 +62692,22 @@ export interface components {
             /** @description Optional tagline. Length and content are validated server-side. */
             tagline?: string | null;
         };
+        CreateGameServerRequest: {
+            /**
+             * @description Required. The type of GameServer to create: `TEAM_CREATE` or `TEAM_TEST`.
+             * @enum {string}
+             */
+            serverType?: 'TEAM_CREATE' | 'TEAM_TEST';
+        };
+        CreateGameServerTaskRequest: {
+            /**
+             * @description Required. The Luau script to run. On a `TEAM_CREATE` server, when the task is submitted with an API
+             *     key, the script's calls to Roblox cloud services are authorized with the scopes on that key.
+             */
+            script?: string | null;
+            /** Format: int64 */
+            timeoutSeconds?: number | null;
+        };
         /** @description Request model for creating an avatar or makeup look. */
         CreateLookRequest: {
             /** @description Name of a look. */
@@ -64152,6 +64463,8 @@ export interface components {
             /** @description The previous draft hash for concurrency control. If provided, the delete will fail if it doesn't match. */
             draftHash?: string | null;
         };
+        /** @description Response for stopping a GameServer. */
+        DeleteGameServerResponse: Record<string, never>;
         /** @description The response for deleting a matchmaking player attribute definition. */
         DeleteMatchmakingPlayerAttributeDefinitionResponse: Record<string, never>;
         /** @description Response to delete a matchmaking scoring configuration. */
@@ -64326,6 +64639,14 @@ export interface components {
             /** Format: int64 */
             emoteAssetId?: number | null;
         };
+        'Dmaas.ListGameServersResponse': {
+            gameServers?: components['schemas']['GameServerResponse'][] | null;
+            /**
+             * @description Opaque token for the next page; null/absent when there are no more results. Pass it back as
+             *     the `pageToken` query parameter to fetch the next page.
+             */
+            nextPageToken?: string | null;
+        };
         /**
          * @description This resource represents a long-running operation that is the result of a
          *     network API call.
@@ -64366,6 +64687,16 @@ export interface components {
              *     `TakeSnapshotResponse`. Mutually exclusive with `error`.
              */
             response?: components['schemas']['GoogleProtobufAny'];
+        };
+        'Dmaas.ProblemDetails': {
+            type?: string | null;
+            title?: string | null;
+            /** Format: int32 */
+            status?: number | null;
+            detail?: string | null;
+            instance?: string | null;
+        } & {
+            [key: string]: unknown;
         };
         /** @description Response model containing the draft hash. */
         DraftHashResponse: {
@@ -64586,6 +64917,11 @@ export interface components {
             field?: string | null;
             /** @description A hint as to what caused the error, if applicable. */
             hint?: string | null;
+        };
+        /** @description The result of an error. */
+        ErrorResult: {
+            /** @description The message of the error. */
+            message?: string | null;
         };
         /**
          * @description The event category type of an event.
@@ -65541,56 +65877,46 @@ export interface components {
             displayName?: string | null;
             playerToken?: string | null;
         };
-        /** @description Game server list response model. */
         GameServerResponse: {
-            /**
-             * Format: uuid
-             * @description The game server ID.
-             */
-            id?: string | null;
-            /**
-             * Format: int32
-             * @description The max number of players allowed to enter the server at the same time.
-             */
-            maxPlayers?: number;
-            /**
-             * Format: int32
-             * @description The number of players actively in the server.
-             */
-            playing?: number;
-            /** @description The thumbnail tokens for all the players in the server. */
-            playerTokens?: string[] | null;
-            /** @description The players in the server. */
-            players?: components['schemas']['PrivateServerPlayerResponse'][] | null;
-            /**
-             * Format: double
-             * @description The current frames per second the server is running at.
-             */
-            fps?: number;
-            /**
-             * Format: int32
-             * @description The game server ping time (measured in milliseconds).
-             */
-            ping?: number;
-            /** @description The name of the private server. */
-            name?: string | null;
-            /**
-             * Format: int64
-             * @description The private server ID.
-             */
-            vipServerId?: number | null;
-            /**
-             * Format: uuid
-             * @description The private server access code.
-             */
-            accessCode?: string | null;
-            /** @description The private server owner. */
-            owner?: components['schemas']['VerifiedBadgeUserResponse'] | null;
+            path: string | null;
+            serverType: string | null;
+            status: string | null;
+            createTime?: string | null;
+            /** Format: int64 */
+            placeVersion?: number;
         };
         GameServerResponsePageResponse: {
             previousPageCursor?: string | null;
             nextPageCursor?: string | null;
             data?: components['schemas']['PublicServerBrowserService.GameServerResponse'][] | null;
+        };
+        GameServerTaskError: {
+            code: string | null;
+            message?: string | null;
+        };
+        /**
+         * @description A paginated list of log entries for a GameServer task. Uses the same envelope as the
+         *     `ListGameServerLogs` API.
+         */
+        GameServerTaskLogsResponse: {
+            /** @description Log entries emitted by the task's script. */
+            gameServerLogs?: components['schemas']['TaskLogEntry'][] | null;
+            /** @description Token to retrieve the next page of results. Absent when there are no more pages. */
+            nextPageToken?: string | null;
+        };
+        GameServerTaskOutput: {
+            results?: string[] | null;
+        };
+        GameServerTaskResponse: {
+            path: string | null;
+            state: string | null;
+            createTime: string | null;
+            updateTime: string | null;
+            /** Format: int64 */
+            timeoutSeconds?: number | null;
+            script?: string | null;
+            output?: components['schemas']['GameServerTaskOutput'] | null;
+            error?: components['schemas']['GameServerTaskError'] | null;
         };
         GameUpdateStatus: {
             /** Format: uuid */
@@ -65617,6 +65943,14 @@ export interface components {
         };
         GameVoteResponseApiArrayResponse: {
             data?: components['schemas']['GameVoteResponse'][] | null;
+        };
+        GatewayError: {
+            /** Format: int32 */
+            readonly code?: number;
+            readonly message?: string | null;
+        };
+        GatewayErrorBody: {
+            readonly errors?: components['schemas']['GatewayError'][] | null;
         };
         /** @description The operation response for a !:GenerateMaterialAsyncOperation */
         GenerateMaterialOperationResponse: {
@@ -66113,6 +66447,16 @@ export interface components {
             hasMore?: boolean;
             contributors?: number[] | null;
         };
+        /** @description The result of the place safety status API. */
+        GetPlaceSafetyStatusByIdResponse: {
+            /**
+             * @description The safety status of the place. This is represented as a dictionary of strings
+             *     and objects to support allowed statuses we want to expose to the public.
+             */
+            placeSafetyStatus?: {
+                [key: string]: unknown;
+            } | null;
+        };
         GetPlaceVersionHistoryResponse: {
             nextCursor?: string | null;
             hasMore?: boolean;
@@ -66120,7 +66464,7 @@ export interface components {
         };
         /** @description Response model for getting a list of private servers for a place. */
         GetPrivateServerListResponse: {
-            data?: components['schemas']['GameServerResponse'][] | null;
+            data?: components['schemas']['PrivateServersApi.GameServerResponse'][] | null;
             previousPageCursor?: string | null;
             nextPageCursor?: string | null;
             /** @description Indicates whether joining games from this response is restricted. */
@@ -67734,6 +68078,14 @@ export interface components {
             /**
              * @description A token that you can send as a `pageToken` parameter to retrieve the next
              *     page. If this field is omitted, there are no subsequent pages.
+             */
+            nextPageToken?: string | null;
+        };
+        ListGameServerTasksResponse: {
+            tasks?: components['schemas']['GameServerTaskResponse'][] | null;
+            /**
+             * @description Opaque token for the next page; null/absent when there are no more results. Pass it back as
+             *     the `pageToken` query parameter to fetch the next page.
              */
             nextPageToken?: string | null;
         };
@@ -71331,6 +71683,52 @@ export interface components {
              */
             price?: number | null;
         };
+        /** @description Game server list response model. */
+        'PrivateServersApi.GameServerResponse': {
+            /**
+             * Format: uuid
+             * @description The game server ID.
+             */
+            id?: string | null;
+            /**
+             * Format: int32
+             * @description The max number of players allowed to enter the server at the same time.
+             */
+            maxPlayers?: number;
+            /**
+             * Format: int32
+             * @description The number of players actively in the server.
+             */
+            playing?: number;
+            /** @description The thumbnail tokens for all the players in the server. */
+            playerTokens?: string[] | null;
+            /** @description The players in the server. */
+            players?: components['schemas']['PrivateServerPlayerResponse'][] | null;
+            /**
+             * Format: double
+             * @description The current frames per second the server is running at.
+             */
+            fps?: number;
+            /**
+             * Format: int32
+             * @description The game server ping time (measured in milliseconds).
+             */
+            ping?: number;
+            /** @description The name of the private server. */
+            name?: string | null;
+            /**
+             * Format: int64
+             * @description The private server ID.
+             */
+            vipServerId?: number | null;
+            /**
+             * Format: uuid
+             * @description The private server access code.
+             */
+            accessCode?: string | null;
+            /** @description The private server owner. */
+            owner?: components['schemas']['VerifiedBadgeUserResponse'] | null;
+        };
         /** @enum {string} */
         'PrivateServersApi.SortOrder': 'Asc' | 'Desc';
         /** @description Response model for getting whether a universe has private servers enabled. */
@@ -74522,6 +74920,8 @@ export interface components {
             allowedGearTypes?: string[];
             /** @description If all genres are allowed, or only the experience type */
             isAllGenresAllowed?: boolean;
+            /** @description Whether the place is configured for offline play. Omit to preserve the current setting. */
+            isOffline?: boolean;
         };
         /** @description A model containing information about a place */
         'Roblox.Api.Develop.Models.PlaceModel': {
@@ -74605,6 +75005,11 @@ export interface components {
             description?: string;
             /** @description Returns whether this place is the root place. */
             isRootPlace?: boolean;
+            /**
+             * @description Whether the place is configured for offline play. Existing places default to online.
+             *     Left out when the setting couldn't be read, isn't loaded by this endpoint, or is turned off.
+             */
+            isOffline?: boolean;
         };
         /** @description Whether one candidate user can currently be added as a private playtester. */
         'Roblox.Api.Develop.Models.PlaytesterEligibility': {
@@ -80001,13 +80406,6 @@ export interface components {
             /** @description The vote counts of each answer. */
             optionResults?: components['schemas']['Roblox.Groups.Api.OptionResultResponseModel'][];
         };
-        /** @description The lock status of a group and the freeze status of each feature. */
-        'Roblox.Groups.Api.GetGroupFeaturesResponse': {
-            /** @description Whether the group is locked. */
-            isLocked?: boolean;
-            /** @description The freeze status of each feature of the group. The list has one item for each feature. */
-            features?: components['schemas']['Roblox.Groups.Api.GroupFeatureResponse'][];
-        };
         /** @description The social links of a group. */
         'Roblox.Groups.Api.GetSocialLinkResponse': {
             /** @description The social links of the group. */
@@ -80076,28 +80474,6 @@ export interface components {
              */
             hasSocialModules?: boolean;
             communityTier?: components['schemas']['Roblox.Groups.Client.CommunityTierInfoResponse'];
-        };
-        /** @description The freeze status of a feature of a group. */
-        'Roblox.Groups.Api.GroupFeatureResponse': {
-            /**
-             * @description The feature. ['Payouts' = 0, 'ContentUpload' = 1, 'GroupOwnershipTransfer' = 2, 'GameOwnershipTransfer' = 3, 'ForumRead' = 4, 'ForumWrite' = 5]
-             * @enum {string}
-             */
-            feature?:
-                | 'Payouts'
-                | 'ContentUpload'
-                | 'GroupOwnershipTransfer'
-                | 'GameOwnershipTransfer'
-                | 'ForumRead'
-                | 'ForumWrite';
-            /** @description Whether the feature is frozen. */
-            isFeatureBlocked?: boolean;
-            /**
-             * Format: date-time
-             * @description The UTC time when the moderator lock on the freeze ends. After this time, the freeze can be removed on request.
-             *     Returned only while a moderator lock is active. Otherwise the field is absent.
-             */
-            expiration?: string;
         };
         'Roblox.Groups.Api.GroupPoliciesResponse': {
             groups?: components['schemas']['Roblox.Groups.Api.GroupPolicyResponse'][];
@@ -80247,7 +80623,7 @@ export interface components {
         'Roblox.Groups.Api.Models.Request.CreateRoleSetRequest': {
             /** @description The name of the role. Required. It must be unique in the group. */
             name?: string;
-            /** @description Deprecated. The description of the role. Responses may return it empty, and updates may be ignored. */
+            /** @description Deprecated. The description of the role. Responses may return it empty. */
             description?: string;
             /**
              * Format: int32
@@ -80266,7 +80642,7 @@ export interface components {
         'Roblox.Groups.Api.Models.Request.UpdateRoleSetRequest': {
             /** @description The name of the role. Required on every call, even when it does not change. It must be unique in the group. */
             name?: string;
-            /** @description Deprecated. The description of the role. Responses may return it empty, and updates may be ignored. */
+            /** @description Deprecated. The description of the role. Responses may return it empty, and updates may be ignored. When updates are not ignored, leaving it out clears the description. */
             description?: string;
             /**
              * Format: int32
@@ -87279,6 +87655,35 @@ export interface components {
                 | 'ROW'
                 | 'UAC'
             )[];
+        };
+        /**
+         * @description A single log entry emitted by a task. Uses the same entry shape as the `ListGameServerLogs` API, so a
+         *     client can parse both identically.
+         */
+        TaskLogEntry: {
+            /**
+             * Format: date-time
+             * @description When the entry was produced. Despite the `Ms` suffix, the value on the wire is an ISO-8601
+             *     timestamp string, not epoch milliseconds.
+             */
+            messageTimestampMs: string;
+            /**
+             * Format: int32
+             * @description Severity as an integer: Output=0, Info=1, Warning=2, Error=3. See
+             *     Dmaas.Models.TaskLogSeverity. Serialized as a number, not a string.
+             */
+            severity: number;
+            /** @description Log message text. */
+            message: string | null;
+            /** @description Stack trace for the entry. Reserved; not currently populated. */
+            stackTrace?: string | null;
+            /**
+             * @description Structured-logging message template (e.g. "User {UserId} joined"). Reserved; not currently
+             *     populated.
+             */
+            messageTemplate?: string | null;
+            /** @description Serialized structured-logging context (key/value properties). Reserved; not currently populated. */
+            context?: string | null;
         };
         TaxId: {
             type: components['schemas']['BrandPlatformApi.TaxIdType'];
@@ -100414,6 +100819,438 @@ export interface operations {
             };
         };
     };
+    'Dmaas.GameServer_ListServers': {
+        parameters: {
+            query?: {
+                pageToken?: string;
+                maxPageSize?: number;
+            };
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                placeVersion: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ListGameServersResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    'Dmaas.GameServer_CreateServer': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                placeVersion: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['CreateGameServerRequest'];
+                'text/json': components['schemas']['CreateGameServerRequest'];
+                'application/*+json': components['schemas']['CreateGameServerRequest'];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GameServerResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    'Dmaas.GameServer_GetServer': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                placeVersion: number;
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GameServerResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    'Dmaas.GameServer_DeleteServer': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                placeVersion: number;
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeleteGameServerResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    GameServerTask_ListTasks: {
+        parameters: {
+            query?: {
+                filter?: string;
+                pageToken?: string;
+                maxPageSize?: number;
+            };
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ListGameServerTasksResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    GameServerTask_CreateTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['CreateGameServerTaskRequest'];
+                'text/json': components['schemas']['CreateGameServerTaskRequest'];
+                'application/*+json': components['schemas']['CreateGameServerTaskRequest'];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GameServerTaskResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    GameServerTask_GetTask: {
+        parameters: {
+            query?: {
+                includeScript?: boolean;
+            };
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                jobId: string;
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GameServerTaskResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    GameServerTask_GetTaskLogs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                jobId: string;
+                taskId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GameServerTaskLogsResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    GameServer_ListServers: {
+        parameters: {
+            query?: {
+                pageToken?: string;
+                maxPageSize?: number;
+            };
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                placeVersion: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ListGameServersResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    GameServer_CreateServer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                placeVersion: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['CreateGameServerRequest'];
+                'text/json': components['schemas']['CreateGameServerRequest'];
+                'application/*+json': components['schemas']['CreateGameServerRequest'];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GameServerResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    GameServer_GetServer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                placeVersion: number;
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GameServerResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    GameServer_DeleteServer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+                placeId: number;
+                placeVersion: number;
+                jobId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeleteGameServerResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
     GameserverDatamodelDumps_ListCrashDumps: {
         parameters: {
             query: {
@@ -101902,6 +102739,7 @@ export interface operations {
     Scope_GetScopes: {
         parameters: {
             query?: {
+                /** @description Roblox locale code for descriptions, such as nl_nl. Defaults to en_us. */
                 locale?: string;
             };
             header?: never;
@@ -107218,7 +108056,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    'application/json': components['schemas']['GameServerResponse'];
+                    'application/json': components['schemas']['PrivateServersApi.GameServerResponse'];
                 };
             };
         };

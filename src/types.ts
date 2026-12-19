@@ -30,7 +30,7 @@ export interface paths {
         put?: never;
         /**
          * Estimate the addressable audience
-         * @description Returns a non-binding range of users reachable with the proposed targeting. campaignContext has the same shape as performance estimates, but accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND). targeting accepts the same values and combinations as CreateCampaign, including regions.
+         * @description Returns a non-binding range of users reachable with the proposed targeting. campaignContext has the same shape as performance estimates, but accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND, LONG_PLAYS). targeting accepts the same values and combinations as CreateCampaign, including regions.
          */
         post: operations['CreateAudienceEstimate'];
         delete?: never;
@@ -150,7 +150,7 @@ export interface paths {
         put?: never;
         /**
          * Recommend budget and duration
-         * @description Returns non-binding daily budget and duration suggestions for the proposed campaign. campaignContext accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND). targetUniverseId and targeting.audienceType influence the result; RETENTION and REACTIVATION get budget recommendations for that audience. targeting accepts only audienceType: ageGroups, countries, regions, and devices return 400 with reason UNSUPPORTED_VALUE.
+         * @description Returns non-binding daily budget and duration suggestions for the proposed campaign. campaignContext accepts every creatable objective (PLAYS, ENGAGEMENT, ROBUX_SPEND, LONG_PLAYS). targetUniverseId and targeting.audienceType influence the result; RETENTION and REACTIVATION get budget recommendations for that audience. targeting accepts only audienceType: ageGroups, countries, regions, and devices return 400 with reason UNSUPPORTED_VALUE.
          */
         post: operations['CreateCampaignRecommendation'];
         delete?: never;
@@ -2205,6 +2205,71 @@ export interface paths {
         };
         /** Get creator invoice readiness without returning account or contact details. */
         get: operations['BrandMetadata_GetCreatorInvoiceReadiness'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/catalog-api/v1/favorites/users/{userId}/favorites/{assetTypeId}/assets': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lists the marketplace assets favorited by a given user with the given assetTypeId. */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The number of results per request. */
+                    limit?: 10 | 18 | 24 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description The order the results are sorted in. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    userId: number;
+                    assetTypeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Catalog.Api.CatalogSearchDetailedResponseItem_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Catalog.Api.CatalogSearchDetailedResponseItem_'];
+                    };
+                };
+                /**
+                 * @description 1: Invalid user Id.
+                 *     8: Ascending order is not allowed.
+                 *     11: Invalid asset type id.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 99: Internal server error. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         put?: never;
         post?: never;
         delete?: never;
@@ -5372,6 +5437,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/creator-notifications/v1/creator-stream-notifications/users/{userId}/notification/{notificationId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Sets the read status of a notification. */
+        put: operations['CreatorStreamNotifications_MarkCreatorStreamNotificationsRead'];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/creator-notifications/v1/creator-stream-notifications/users/{userId}/notifications': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets creator notifications for a user. */
+        get: operations['CreatorStreamNotifications_GetCreatorStreamNotificationsByUser'];
+        /** Marks all notifications in a channel as read. */
+        put: operations['CreatorStreamNotifications_MarkAllCreatorStreamNotificationsRead'];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/creator-recommended-events-api/v1/live-stats/universes/{universeId}': {
         parameters: {
             query?: never;
@@ -5387,6 +5487,88 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    '/creator-settings/v1/notifications/settings': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Get all Creator Notifications preferences organized by category and type. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    'application/json': components['schemas']['GetAllCreatorNotificationSettingsRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['GetAllCreatorNotificationSettingsResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Status'];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update the Creator Notification preferences for the given user. */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    'application/json': components['schemas']['UpdateCreatorNotificationSettingsRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['UpdateCreatorNotificationSettingsResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Status'];
+                    };
+                };
+            };
+        };
         trace?: never;
     };
     '/creator-updates-api/v1/changelog/posts': {
@@ -5643,6 +5825,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/developer-products/v1/universes/{universeId}/gifting-trading': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get gifting/trading status for a universe. */
+        get: operations['DeveloperProductsApi_GetGiftingTradingStatus'];
+        put?: never;
+        /** Set gifting/trading status for a universe. */
+        post: operations['DeveloperProductsApi_SetGiftingTradingStatus'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/developer-products/v2/universes/{universeId}/developer-products': {
         parameters: {
             query?: never;
@@ -5674,6 +5874,23 @@ export interface paths {
         get: operations['DeveloperProducts_ListDeveloperProductConfigsByUniverseV2'];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/developer-products/v2/universes/{universeId}/developer-products/creator:batchGet': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Batch get developer product configs by product IDs */
+        post: operations['DeveloperProducts_BatchGetDeveloperProductConfigs'];
         delete?: never;
         options?: never;
         head?: never;
@@ -5738,6 +5955,778 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/event-subscription/v1/subscribe': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * subscribe user/client to a list of specific events
+         *     (request size limited)
+         */
+        post: operations['EventSubscription_Subscribe'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/event-subscription/v1/unsubscribe': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * unsubscribe user/client from a list of specific events
+         *     (request size limited)
+         */
+        post: operations['EventSubscription_Unsubscribe'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/event-subscription/v1/unsubscribe-client': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** unsubscribe a client from all events to which it is subscribed associated with the requesting user */
+        post: operations['EventSubscription_UnsubscribeAllByClient'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/event-subscription/v1/unsubscribe-user': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** unsubscribe a user from all events to which they are subscribed */
+        post: operations['EventSubscription_UnsubscribeAllByUser'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/experience-guidelines-api/experience-guidelines/get-age-recommendation': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gets the age recommendation for an experience. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    'application/json': components['schemas']['V1Beta1.GetAgeRecommendationsRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['V1Beta1.GetAgeRecommendationResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Status'];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/experience-guidelines-service/v1beta1/countries': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets all country names. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['V1Beta1.GetAllCountriesResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/experience-guidelines-service/v1beta1/creator-controls-age-restriction/{universeId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets the creator controls age restriction for an experience. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    universeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['V1Beta1.GetCreatorControlsAgeRestrictionResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Saves the creator controls age restriction for an experience. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    universeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    'application/json': components['schemas']['V1Beta1.SaveCreatorControlsAgeRestrictionRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['V1Beta1.SaveCreatorControlsAgeRestrictionResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Status'];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/experience-guidelines-service/v1beta1/creator-controls-geo-restriction/{universeId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets the creator controls geo restriction for an experience. */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    universeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['V1Beta1.GetCreatorControlsGeoRestrictionResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        /** Saves the creator controls geo restriction for an experience. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    universeId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    'application/json': components['schemas']['V1Beta1.SaveCreatorControlsGeoRestrictionRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['V1Beta1.SaveCreatorControlsGeoRestrictionResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Status'];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/experience-guidelines-service/v2beta1/detailed-guidelines': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gets the detailed age guidelines for an experience. */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    'application/json': components['schemas']['V2Beta1.GetDetailedGuidelinesRequest'];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['V2Beta1.GetDetailedGuidelinesResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Status'];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get developer subscription products for a universe. */
+        get: operations['DeveloperSubscriptionProducts_GetDeveloperSubscriptionProductsByUniverse'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions/analytics': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Get the developer subscriptions analytics for a universe. */
+        post: operations['DeveloperSubscriptionProducts_GetDeveloperSubscriptionsAnalytics'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions/permission': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the developer subscription permission for the requesting user. */
+        get: operations['DeveloperSubscriptionProducts_GetDeveloperSubscriptionPermission'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions/prices': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Gets the USD prices per price tier. */
+        get: operations['DeveloperSubscriptionProducts_GetDeveloperSubscriptionPricing'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/experience-subscriptions/v1/experiences/{experienceId}/experience-subscriptions/{subscriptionProductId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get an existing developer subscription product by id. */
+        get: operations['DeveloperSubscriptionProducts_GetDeveloperSubscriptionProductById'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update a developer subscription product. */
+        patch: operations['DeveloperSubscriptionProducts_UpdateDeveloperSubscriptionProduct'];
+        trace?: never;
+    };
+    '/feedback-api/v1/feedback/create-localization': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ingest a new localization feedback event.
+         *     This endpoint is necessary cause RCC does not support protobuf, thus can't use default CreateFeedback ep.
+         */
+        post: operations['FeedbackIngestion_CreateLocalizationFeedback'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/fiat-paid-access-service/v1/payout/account-status': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.GetFiatPayoutAccountStatusResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/fiat-paid-access-service/v1/product/prices': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.GetConfiguredPricesResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/fiat-paid-access-service/v1/product/seller': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    groupId?: number;
+                    cursor?: string;
+                    fetchBackwardsFromCursor?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.GetProductsBySellerResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/fiat-paid-access-service/v1/purchase/list': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    rootPlaceId?: number;
+                    limit?: number;
+                    fetchBackwardsFromCursor?: boolean;
+                    startTime?: string;
+                    endTime?: string;
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.GetPurchasesByProductResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/fiat-paid-access-service/v1/purchase/refund-eligibility': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    rootPlaceId?: number;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.GetRefundEligibilityResponse'];
+                    };
+                };
+                /** @description Error */
+                default: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Google.Rpc.Status'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-passes/v1/game-passes/universes/{universeid}/sales-limit': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Checks if a game pass can be put on sale */
+        get: operations['GamePasses_GetSalesLimitInfo'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-passes/v1/game-passes/{gamePassId}:revokeOwnership': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post request to revoke a game pass from a user */
+        post: operations['GamePasses_RevokeGamePass'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-passes/v1/metadata': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get request to fetch metadata on the service */
+        get: operations['GamePasses_GetGamePassMetadata'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/game-passes/v1/universes/{universeId}/game-passes': {
         parameters: {
             query?: never;
@@ -5769,6 +6758,23 @@ export interface paths {
         get: operations['GamePasses_ListGamePassConfigsByUniverse'];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-passes/v1/universes/{universeId}/game-passes/creator:batchGet': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Batch get game pass configs by their game pass ids */
+        post: operations['GamePasses_BatchGetGamePassConfigs'];
         delete?: never;
         options?: never;
         head?: never;
@@ -6005,6 +7011,57 @@ export interface paths {
          *     retry with backoff for up to a minute.
          */
         delete: operations['GameServer_DeleteServer'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-update-notifications/v1/filter': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Filters game update text. */
+        post: operations['GameUpdateNotifications_FilterGameUpdateText'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-update-notifications/v1/history/{universeId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieves historical records of game update messages. */
+        get: operations['GameUpdateNotifications_GetGameUpdateHistory'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/game-update-notifications/v1/publish/{universeId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publishes a new Game Update Notification for a Roblox.Platform.Universes.IUniverse universe. */
+        post: operations['GameUpdateNotifications_PublishGameUpdateNotification'];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -10544,10 +11601,13 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Gets a page of the audit log of a group. The caller needs permission to view the audit log of the group.
-         *     Callers get an error when the group is locked. A limit above 500 gets an error.
-         *     When no action type is set, the page does not include join and leave actions.
-         *     The number of entries on a page can differ from the limit.
+         * List Group Audit Log Entries
+         * @description Lists one page of audit log entries. You need permission to view the
+         *     audit log. The request fails if the group is locked.
+         *
+         *     If you omit `actionType`, the results exclude join and leave
+         *     actions. A `limit` above 500 returns an error. The number of entries
+         *     can differ from the requested page size.
          */
         get: {
             parameters: {
@@ -10636,7 +11696,7 @@ export interface paths {
                         | 'DeactivateGroup';
                     /** @description The ID of a user. When it is set, the page includes only actions that this user did. */
                     userId?: number;
-                    /** @description The number of results per request. */
+                    /** @description Requested page size, up to 500. The number of entries returned can differ. */
                     limit?: 10 | 25 | 50 | 100;
                     /** @description The paging cursor for the previous or next page. */
                     cursor?: string;
@@ -10710,9 +11770,13 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Changes the description of a group. Only the group owner or a user with permission to change the group description can call it.
-         *     The new description goes through text filtering. The change is recorded in the audit log of the group.
-         *     Callers get an error when the group is locked, or when policy does not allow content for the group.
+         * Update Group Description
+         * @description Changes the group description. You must own the group or have
+         *     permission to change its description.
+         *
+         *     The text filter checks the new description. The change appears in
+         *     the audit log. The request fails if the group is locked or policy
+         *     prevents the group from posting content.
          */
         patch: {
             parameters: {
@@ -10849,7 +11913,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets the settings of a group. Only members of the group can call it. Callers get an error when the group is locked. */
+        /**
+         * Get Group Settings
+         * @description Gets the group's settings. You must be a member of the group. The
+         *     request fails if the group is locked.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -10971,7 +12039,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets groups that the authenticated user has requested to join */
+        /**
+         * List Pending Group Join Requests
+         * @description Lists the groups that the authenticated user has pending join
+         *     requests for. The response is unpaginated.
+         *
+         *     - Groups where the user is banned are excluded.
+         *     - Each returned group uses an abbreviated shape: `description` is an
+         *       empty string, `shout` is `null`, and `memberCount` and
+         *       `communityTier` are omitted.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -14365,6 +15442,76 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/price-experimentation-api/v2/universes/{universeId}/experiments/{experimentId}/product-details': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Returns fully hydrated product details for an experiment,
+         *     resolving legacy target IDs to actual product identifiers and enriching with metadata.
+         */
+        get: operations['PriceExperimentationApiV2_ListExperimentProductDetails'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/price-experimentation-api/v2/universes/{universeId}/experiments/{experimentId}/summary': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns a result summary for an experiment. */
+        get: operations['PriceExperimentationApiV2_GetExperimentSummary'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/price-experimentation-api/v2/universes/{universeId}/product-transaction-volumes:batchGet': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Returns 30-day transaction volumes for a batch of products in a universe. */
+        post: operations['PriceExperimentationApiV2_BatchGetProductTransactionVolumes'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/profile-insights-api/v1/multiProfileInsights': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations['ProfileInsightsApi_Get'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/research-api/v1/research/query': {
         parameters: {
             query?: never;
@@ -15131,6 +16278,133 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/shops-api/v1/shops': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns a list of shops for the given scope. */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Scope type. */
+                    'scope.type': components['schemas']['ScopeType'];
+                    /** @description Identifier of the scoped resource (e.g. universe ID). */
+                    'scope.scopeId': string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['ListShopsByScopeResponse'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/shops-api/v1/shops/{shopId}/creator': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns the creator-facing shop configuration for a given shop. */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Controls whether the full category catalog is included in the response. */
+                    shopView?: components['schemas']['ShopViewType'];
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the shop to retrieve. */
+                    shopId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['GetShopConfigResponse'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/shops-api/v1/shops/{shopId}/items/creator': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns a paginated list of products in a shop. */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Maximum number of items to return, or null for the default page size. */
+                    pageSize?: number;
+                    /** @description Pagination cursor from a previous response, or null for the first page. */
+                    pageToken?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the shop to query. */
+                    shopId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['ListShopItemsResponse'];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/studio-plugin-api/v1/plugins': {
         parameters: {
             query?: never;
@@ -15596,6 +16870,23 @@ export interface paths {
                 };
             };
         };
+        trace?: never;
+    };
+    '/teamcreate/v1/MultiGetUniversesActiveSessionMembers': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Invokes Roblox.TeamCreatePresence.Service.MultiGetUniversesActiveSessionMembersOperation operation. */
+        get: operations['TeamCreatePresence_MultiGetUniversesActiveSessionMembers'];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     '/thumbnail-personalization-api/v1/universes/{universeId}/personalization': {
@@ -30146,14 +31437,19 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Lists the published announcements of a group, newest first, one page at a time. The page
-         *     size can be 10 or 25. Other page sizes return 400. The sortOrder parameter has no effect. To
-         *     get specific announcements, pass up to 25 IDs in announcementIds. The response is then one
-         *     page with only those announcements. IDs that do not exist, belong to another group, or are
-         *     drafts are left out. The caller must have permission to view the group's announcements. A
-         *     caller who is not signed in has the guest role of the group. If announcement history is not
-         *     available for the group, the list is empty, but lookup by announcementIds still works.
-         *     Returns 405 when announcements are not available for the group.
+         * List Group Announcements
+         * @description Lists published announcements newest first. You need permission to
+         *     view announcements. Signed-out callers have the Guest role.
+         *
+         *     - To browse announcements, set `limit` to 10 or 25. Other sizes
+         *       return `400`. The API ignores `sortOrder`.
+         *     - To look up announcements, pass up to 25 IDs in `announcementIds`.
+         *       The response contains one page and omits drafts, unknown IDs, and
+         *       announcements from other groups.
+         *
+         *     If announcement history is disabled, browsing returns an empty list.
+         *     Lookup by ID still works. If announcements are unavailable for the
+         *     group, the request returns `405`.
          */
         get: {
             parameters: {
@@ -30162,11 +31458,11 @@ export interface paths {
                     announcementIds: string[];
                     /** @description Optional. The format of the text: plainText, slate, or markdown. If omitted, the text is Slate when rich text is on for the group, and plain text otherwise. */
                     contentFormat?: string;
-                    /** @description The number of results per request. */
+                    /** @description Page size. Use 10 or 25. Ignored when you supply `announcementIds`. */
                     limit?: 10 | 25 | 50 | 100;
-                    /** @description The paging cursor for the previous or next page. */
+                    /** @description The previous or next page cursor. Ignored when you supply `announcementIds`. */
                     cursor?: string;
-                    /** @description The order the results are sorted in. */
+                    /** @description Ignored. Announcements are listed newest first. */
                     sortOrder?: 'Asc' | 'Desc';
                 };
                 header?: never;
@@ -30247,14 +31543,22 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Creates an announcement draft in a group. Publish the draft to make it visible. The caller
-         *     must be able to post announcements in the group. Each user can have one unpublished draft per
-         *     group, and a limited number across all groups. Drafts cannot be deleted. To post again, edit
-         *     and publish the existing draft. The text filter checks the title and the text. An optional
-         *     image must be an Image asset that the caller created. Upload it with the Assets API first. Any
-         *     other image fails the request with 500. This is a known issue. A draft cannot be published
-         *     until moderation approves its image. Returns 405 when announcements are not available for the
-         *     group.
+         * Create Group Announcement Draft
+         * @description Creates a draft. You need permission to post announcements. Publish
+         *     the draft to make it visible.
+         *
+         *     - You can have one unpublished draft per group and a limited number
+         *       across groups. You can't delete drafts. Edit and publish your
+         *       existing draft before creating another.
+         *     - The text filter checks the title and body.
+         *     - To include an image, follow the Assets API
+         *       [guide](https://create.roblox.com/docs/cloud/guides/usage-assets)
+         *       to upload an Image asset you created.
+         *       Other images currently return `500`. Wait for moderation to
+         *       approve the image before publishing.
+         *
+         *     If announcements are unavailable for the group, the request returns
+         *     `405`.
          */
         post: {
             parameters: {
@@ -30362,13 +31666,19 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Publishes a draft that the caller wrote, so that callers who can view the group's
-         *     announcements can see it. The caller must be able to post announcements in the group. The
-         *     text filter checks the text again. A draft cannot be published until moderation approves its
-         *     image. Try again after the image is approved. Other callers' drafts return 403. An ID that
-         *     does not exist or is not a draft returns 400. By default, members who turned on announcement
-         *     notifications get a notification. Publishing is recorded in the group's audit log. Returns 405
-         *     when announcements are not available for the group.
+         * Publish Group Announcement Draft
+         * @description Publishes your draft to everyone who can view the group's
+         *     announcements. You need permission to post announcements. Publishing
+         *     adds an audit log entry.
+         *
+         *     The text filter checks the body again. If the draft includes an
+         *     image, wait for moderation to approve it before retrying. By
+         *     default, members who opted in receive a notification. Set
+         *     `sendNotifications` to `false` to skip it.
+         *
+         *     - `400` — The ID doesn't exist or doesn't identify a draft.
+         *     - `403` — The draft belongs to someone else.
+         *     - `405` — Announcements are unavailable for the group.
          */
         post: {
             parameters: {
@@ -30472,11 +31782,15 @@ export interface paths {
         put?: never;
         post?: never;
         /**
-         * Deletes a published announcement from a group. Any caller who can post announcements in the
-         *     group can delete any announcement in it, not only their own. A poll on the announcement is
-         *     deleted too. Drafts cannot be deleted. An ID that does not exist or is a draft returns 400. An
-         *     ID from another group returns 403. Deleting is recorded in the group's audit log. Returns 405
-         *     when announcements are not available for the group.
+         * Delete Group Announcement
+         * @description Deletes a published announcement and its poll, if any. Anyone with
+         *     permission to post announcements can delete another author's
+         *     announcement. Deletion adds an audit log entry.
+         *
+         *     - `400` — The announcement doesn't exist or is a draft. You can't
+         *       delete drafts.
+         *     - `403` — The announcement belongs to another group.
+         *     - `405` — Announcements are unavailable for the group.
          */
         delete: {
             parameters: {
@@ -30556,13 +31870,19 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Edits an announcement or a draft that the caller wrote. Only the author can edit. Other
-         *     callers get 403, and so does an ID from another group. The caller must still be able to post
-         *     announcements in the group. Fields that are not set do not change. An ID that does not exist
-         *     returns 400. The title of a published announcement cannot change. The text filter checks new
-         *     text again. A new image must be an Image asset that the caller created. Any other image fails
-         *     the request with 500. This is a known issue. While moderation reviews a new image, readers
-         *     still see the old image. Returns 405 when announcements are not available for the group.
+         * Update Group Announcement
+         * @description Edits your announcement or draft. You still need permission to post
+         *     announcements. Omitted fields stay unchanged.
+         *
+         *     - You can't change the title after publishing. The text filter
+         *       checks new text again.
+         *     - A replacement image must be an Image asset you created. Other
+         *       images currently return `500`. Readers see the previous image
+         *       during moderation.
+         *
+         *     An unknown ID returns `400`. Another author's or group's
+         *     announcement returns `403`. If announcements are unavailable for the
+         *     group, the request returns `405`.
          */
         patch: {
             parameters: {
@@ -30666,10 +31986,13 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Gets a page of the audit log of a group. The caller needs permission to view the audit log of the group.
-         *     Callers get an error when the group is locked. A limit above 500 gets an error.
-         *     When no action type is set, the page does not include join and leave actions.
-         *     The number of entries on a page can differ from the limit.
+         * List Group Audit Log Entries
+         * @description Lists one page of audit log entries. You need permission to view the
+         *     audit log. The request fails if the group is locked.
+         *
+         *     If you omit `actionType`, the results exclude join and leave
+         *     actions. A `limit` above 500 returns an error. The number of entries
+         *     can differ from the requested page size.
          */
         get: {
             parameters: {
@@ -30758,7 +32081,7 @@ export interface paths {
                         | 'DeactivateGroup';
                     /** @description The ID of a user. When it is set, the page includes only actions that this user did. */
                     userId?: number;
-                    /** @description The number of results per request. */
+                    /** @description Requested page size, up to 500. The number of entries returned can differ. */
                     limit?: 10 | 25 | 50 | 100;
                     /** @description The paging cursor for the previous or next page. */
                     cursor?: string;
@@ -30803,6 +32126,186 @@ export interface paths {
                 };
                 /** @description 23: Insufficient permissions to complete the request. */
                 403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/bans': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Group Bans
+         * @description Lists banned users for a group. You must have permission to ban
+         *     members in the group.
+         *
+         *     - Unresolved banned users are filtered out of each page.
+         *     - Only forward pagination using `nextPageCursor` is supported.
+         *       Backward pagination with `previousPageCursor` is not supported,
+         *       and the API ignores `sortOrder`.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The number of results per request. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The next page cursor. Only forward pagination using `nextPageCursor` is supported. */
+                    cursor?: string;
+                    /** @description Ignored. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.GroupBanMemberResponse_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.GroupBanMemberResponse_'];
+                    };
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 19: You have insufficient permissions for this request. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 1: The group is invalid or does not exist. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 18: The operation is temporarily unavailable. Please try again later. */
+                405: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Something went wrong. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/blocked-keywords': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Group Blocked Keywords
+         * @description Lists active blocked keywords for a group, along with the total
+         *     active keyword count.
+         *
+         *     - You must be authenticated, have permission to view or manage the
+         *       keyword block list, and not be banned from the group.
+         *     - The API ignores `sortOrder`.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The number of results per request. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description Ignored. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.BlockedKeywordPageResponse_Roblox.Groups.Client.BlockedKeywordModel_'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.BlockedKeywordPageResponse_Roblox.Groups.Client.BlockedKeywordModel_'];
+                    };
+                };
+                /**
+                 * @description 1: Group is invalid or does not exist.
+                 *     6: Limit is invalid.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 9: User is invalid or does not exist.
+                 *     10: Insufficient permissions to complete the request.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: An unknown error occurred. */
+                500: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -30889,9 +32392,13 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Changes the description of a group. Only the group owner or a user with permission to change the group description can call it.
-         *     The new description goes through text filtering. The change is recorded in the audit log of the group.
-         *     Callers get an error when the group is locked, or when policy does not allow content for the group.
+         * Update Group Description
+         * @description Changes the group description. You must own the group or have
+         *     permission to change its description.
+         *
+         *     The text filter checks the new description. The change appears in
+         *     the audit log. The request fails if the group is locked or policy
+         *     prevents the group from posting content.
          */
         patch: {
             parameters: {
@@ -30952,6 +32459,560 @@ export interface paths {
                 };
             };
         };
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/forums': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Group Forum Categories
+         * @description Lists active or archived forum categories for a group.
+         *
+         *     - A category can appear even if you aren't eligible to read its
+         *       posts.
+         *     - The service enforces a configurable maximum `limit` (default 25).
+         *       Use `10` or `25` under default settings; larger values return
+         *       `400`. The API ignores `sortOrder`.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Optional. Set to `true` to return archived categories instead of active categories. Defaults to `false`. */
+                    archived: boolean;
+                    /** @description Page size. Use 10 or 25 under default settings. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description Ignored. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.ForumCategoryModel_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.ForumCategoryModel_'];
+                    };
+                };
+                /**
+                 * @description 1: Group is invalid or does not exist.
+                 *     8: Limit is invalid.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: An unknown error occurred. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/forums/{categoryId}/posts': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Group Forum Posts
+         * @description Lists posts in a group forum category, or looks up specific posts by
+         *     ID. You need applicable forum-view permission and caller eligibility
+         *     to read posts.
+         *
+         *     - To browse posts, set `limit` to `10` or `25` under default
+         *       settings (configurable maximum, default 25); larger values return
+         *       `400`. The API ignores `sortOrder`.
+         *     - To look up posts, pass IDs in `postIds` (up to the configurable
+         *       page limit, default 25). When `postIds` is provided,
+         *       `includeCommentCount` and pagination parameters are ignored,
+         *       cursors are `null`, and blank IDs or IDs from another category
+         *       return `400`.
+         *     - Support-ticket details and media attachments can be omitted based
+         *       on feature availability.
+         *
+         *     Reading posts can repair missing support-ticket links or remove
+         *     unresolved support-ticket attachments that have exceeded the
+         *     reconciliation window.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Optional. Whether to include the comment count on each post. Ignored when `postIds` is provided. */
+                    includeCommentCount: boolean;
+                    /** @description Optional. Specific post IDs to retrieve instead of paging through the category (up to the configurable page limit, default 25). */
+                    postIds: string[];
+                    /** @description Page size. Use 10 or 25 under default settings. Ignored when you supply `postIds`. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The previous or next page cursor. Ignored when you supply `postIds`. */
+                    cursor?: string;
+                    /** @description Ignored. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the forum category. */
+                    categoryId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.ForumPostModel_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.ForumPostModel_'];
+                    };
+                };
+                /**
+                 * @description 1: Group is invalid or does not exist.
+                 *     2: Category is invalid or does not exist.
+                 *     4: Posts are invalid or do not exist.
+                 *     8: Limit is invalid.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: An unknown error occurred.
+                 *     19: Insufficient permissions to complete the request.
+                 *     20: Age requirements not met to complete the request.
+                 *     21: Age verification is required to complete the request.
+                 *     22: Age verification is required to complete the request.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 16: The requested resource was not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: An unknown error occurred. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/forums/{categoryId}/posts/pinned': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Pinned Group Forum Posts
+         * @description Lists pinned posts in a group forum category. You need applicable
+         *     forum-view permission and caller eligibility to read posts.
+         *
+         *     - The service enforces a configurable maximum `limit` (default 25).
+         *       Use `10` or `25` under default settings; larger values return
+         *       `400`. The API ignores `sortOrder`.
+         *     - Support-ticket details and media attachments can be omitted based
+         *       on feature availability.
+         *
+         *     Reading posts can repair missing support-ticket links or remove
+         *     unresolved support-ticket attachments that have exceeded the
+         *     reconciliation window.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Optional. Whether to include the comment count on each post. */
+                    includeCommentCount: boolean;
+                    /** @description Page size. Use 10 or 25 under default settings. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description Ignored. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the forum category. */
+                    categoryId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.ForumPostModel_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.ForumPostModel_'];
+                    };
+                };
+                /**
+                 * @description 1: Group is invalid or does not exist.
+                 *     2: Category is invalid or does not exist.
+                 *     8: Limit is invalid.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: An unknown error occurred.
+                 *     19: Insufficient permissions to complete the request.
+                 *     20: Age requirements not met to complete the request.
+                 *     21: Age verification is required to complete the request.
+                 *     22: Age verification is required to complete the request.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 16: The requested resource was not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: An unknown error occurred. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/forums/{categoryId}/posts/{postId}/comments': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Forum Post Comments
+         * @description Lists comments on a group forum post, or replies to a specific
+         *     parent comment when `commentId` is provided. You need applicable
+         *     forum-view permission and caller eligibility to read comments.
+         *
+         *     - The service enforces a configurable maximum `limit` (default 25).
+         *       Use `10` or `25` under default settings; larger values return
+         *       `400`. The API ignores `sortOrder`.
+         *     - Comments can include inline replies (default maximum 3), and media
+         *       attachments can be omitted based on feature availability.
+         */
+        get: {
+            parameters: {
+                query: {
+                    /** @description Optional. The ID of a parent comment to retrieve replies for. */
+                    commentId: string;
+                    /** @description Page size. Use 10 or 25 under default settings. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description Ignored. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the forum category. */
+                    categoryId: string;
+                    /** @description The ID of the forum post. */
+                    postId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.PostCommentModel_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.PostCommentModel_'];
+                    };
+                };
+                /**
+                 * @description 1: Group is invalid or does not exist.
+                 *     3: Post is invalid or does not exist.
+                 *     8: Limit is invalid.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /**
+                 * @description 0: An unknown error occurred.
+                 *     19: Insufficient permissions to complete the request.
+                 *     20: Age requirements not met to complete the request.
+                 *     21: Age verification is required to complete the request.
+                 *     22: Age verification is required to complete the request.
+                 */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 16: The requested resource was not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: An unknown error occurred. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/join-requests': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Group Join Requests
+         * @description Lists pending join requests for a group. You must have permission to
+         *     accept join requests.
+         *
+         *     - Initial requests accept `limit` values of `10`, `25`, `50`, or
+         *       `100` (default `10`).
+         *     - Banned requesters are filtered after paging, so a page can contain
+         *       fewer entries than requested.
+         *     - The request fails if the group doesn't exist or is locked.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The number of results per request. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description The order the results are sorted in. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.GroupJoinRequestResponse_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.GroupJoinRequestResponse_'];
+                    };
+                };
+                /**
+                 * @description 1: The group is invalid or does not exist.
+                 *     36: The pagination cursor is invalid.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 19: You have insufficient permissions for this request. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/groups/{groupId}/join-requests/users/{userId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Group Join Request
+         * @description Gets a specific user's pending join request for a group. You must
+         *     have permission to accept join requests.
+         *
+         *     - Returns HTTP `200` with JSON `null` if the user doesn't have a
+         *       pending join request.
+         *     - Unsupported user IDs above `30,000,000,000,000` return HTTP `200`
+         *       with JSON `null` before group and permission checks.
+         *     - Otherwise, the request fails if the group doesn't exist or is
+         *       locked.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the user. */
+                    userId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Groups.Api.GroupJoinRequestResponse'];
+                        'text/json': components['schemas']['Roblox.Groups.Api.GroupJoinRequestResponse'];
+                    };
+                };
+                /** @description 1: The group is invalid or does not exist. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 19: You have insufficient permissions for this request. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 3: The user is invalid or does not exist. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     '/v1/groups/{groupId}/payouts/latest': {
@@ -31169,7 +33230,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets the roles of a group. Each role includes its member count. Private roles are absent unless the caller asks for them and can view private roles in the group. Role descriptions are returned only when the caller can change member ranks in the group. Callers get an error when the group does not exist. A locked group still returns its roles. */
+        /**
+         * List Group Roles
+         * @description Lists the group's roles and their member counts. A locked group
+         *     still returns its roles. An unknown group returns an error.
+         *
+         *     - Set `includePrivate` to `true` to include private roles you can
+         *       view.
+         *     - Role descriptions appear only if you can change member ranks.
+         */
         get: {
             parameters: {
                 query: {
@@ -31223,10 +33292,20 @@ export interface paths {
         put?: never;
         post?: never;
         /**
-         * Removes one role from a member of a group. The member stays in the group and keeps their other roles. To remove a member from the group, use a different endpoint.
-         *     Only the group owner or a user with permission to change member ranks can call it. Unless the caller is the owner, the role must be below the highest role of the caller in the role list.
-         *     The base Member role and the Guest role cannot be removed. If the member does not have the role, the call succeeds and changes nothing.
-         *     Callers get an error when the group is locked, or when another role change for the member is in progress.
+         * Remove Role from Group Member
+         * @description Removes one role from a member. The member stays in the group and
+         *     keeps their other roles. Removing a member from the group requires a
+         *     separate endpoint.
+         *
+         *     - You must own the group or have permission to change member ranks.
+         *       Unless you own the group, the role must rank below your highest
+         *       role.
+         *     - You can't remove the base Member or Guest role.
+         *     - If the member doesn't have the role, the request succeeds without
+         *       changes.
+         *
+         *     The request fails if the group is locked or another role change for
+         *     this member is in progress.
          */
         delete: {
             parameters: {
@@ -31314,6 +33393,87 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v1/groups/{groupId}/roles/{roleSetId}/users': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Group Role Members
+         * @description Lists users who hold a specific role in a group.
+         *
+         *     - Private roles require an authenticated caller with permission to
+         *       view private roles in the group.
+         *     - When the group's member list isn't visible to non-members, you
+         *       must be a member of the group (signed-out callers receive `400`;
+         *       authenticated non-members receive `403`).
+         *     - Initial requests accept `limit` values of `10`, `25`, `50`, or
+         *       `100` (default `10`). An already-bound cursor count above `500`
+         *       returns `400`.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The number of results per request. */
+                    limit?: 10 | 25 | 50 | 100;
+                    /** @description The paging cursor for the previous or next page. */
+                    cursor?: string;
+                    /** @description The order the results are sorted in. */
+                    sortOrder?: 'Asc' | 'Desc';
+                };
+                header?: never;
+                path: {
+                    /** @description The ID of the group. */
+                    groupId: number;
+                    /** @description The ID of the role. */
+                    roleSetId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.Models.Response.UserModel_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.Models.Response.UserModel_'];
+                    };
+                };
+                /**
+                 * @description 1: The group is invalid or does not exist.
+                 *     2: The roleset is invalid or does not exist.
+                 *     3: The user is invalid or does not exist.
+                 *     21: Request size was over limit.
+                 *     36: The pagination cursor is invalid.
+                 */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description 35: You do not have permission to view this group's member list. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v1/groups/{groupId}/rolesets/create': {
         parameters: {
             query?: never;
@@ -31324,10 +33484,19 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Creates a role in a group. Only the group owner or a user with permission to create roles can call it.
-         *     The new role goes directly above the base Member role in the role list. In older groups that still have an auto-assigned role, it goes above that role. Its rank can be from 1 to 255. Some older groups keep 255 for the owner role.
-         *     Role names must be unique in the group. The name and description go through text filtering. Creating a role is free.
-         *     Callers get an error when the group is locked, when the group has the maximum number of roles, or when another role in the group is being created or moved at the same time.
+         * Create Group Role
+         * @description Creates a role for free. You must own the group or have permission
+         *     to create roles.
+         *
+         *     - The new role appears directly above the base Member role, or above
+         *       the auto-assigned role in older groups that have one.
+         *     - Set `rank` from 1 to 255. Some older groups reserve 255 for the
+         *       owner role.
+         *     - The role name must be unique in the group. The text filter checks
+         *       the name and description.
+         *
+         *     The request fails if the group is locked, has reached its role
+         *     limit, or another role is being created or moved in the group.
          */
         post: {
             parameters: {
@@ -31416,10 +33585,20 @@ export interface paths {
         put?: never;
         post?: never;
         /**
-         * Deletes a role from a group. Only the group owner or a user with permission to delete roles can call it. Unless the caller is the owner, the role must be below the highest role of the caller in the role list.
-         *     The Guest and base Member roles cannot be deleted. In older groups, the owner role cannot be deleted either. Callers get an error when the group would have too few roles left, or when the group is locked.
-         *     If another role delete in the group is in progress, the role is not deleted, and the call returns 409 or succeeds. Get the roles of the group to confirm.
-         *     A 500 or 504 response does not mean that the delete failed. Get the roles of the group before you retry.
+         * Delete Group Role
+         * @description Deletes a group role. You must own the group or have permission to
+         *     delete roles. Unless you own the group, the role must rank below
+         *     your highest role.
+         *
+         *     - You can't delete the Guest or base Member role. Older groups also
+         *       protect the owner role.
+         *     - The request fails if the group is locked or too few roles would
+         *       remain.
+         *
+         *     **Before retrying**, list the group's roles to confirm the outcome.
+         *     If another deletion is in progress, this request can return `409` or
+         *     succeed without deleting the role. A `500` or `504` can occur even
+         *     if the deletion succeeded.
          */
         delete: {
             parameters: {
@@ -31487,11 +33666,18 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Updates a role in a group. Only the group owner or a user with permission to edit roles can call it. Unless the caller is the owner, the role must be below the highest role of the caller in the role list.
-         *     Send all fields on every call: name and rank are required, even when they do not change.
-         *     The rank is updated first, then the other fields. If the call fails, get the role again: the rank may already be updated.
-         *     The Guest role cannot be updated, and the rank of the base Member role cannot change. The name goes through text filtering.
-         *     Callers get an error when the group is locked.
+         * Update Group Role
+         * @description Updates a group role. You must own the group or have permission to
+         *     edit roles. Unless you own the group, the role must rank below your
+         *     highest role.
+         *
+         *     - Send all fields each time. Both `name` and `rank` are required
+         *       even when unchanged. The text filter checks the name.
+         *     - You can't update the Guest role or change the base Member role's
+         *       rank. The request fails if the group is locked.
+         *
+         *     **If the request fails**, fetch the role again. The API updates the
+         *     rank first, so it may have changed even if other fields didn't.
          */
         patch: {
             parameters: {
@@ -31572,7 +33758,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets the settings of a group. Only members of the group can call it. Callers get an error when the group is locked. */
+        /**
+         * Get Group Settings
+         * @description Gets the group's settings. You must be a member of the group. The
+         *     request fails if the group is locked.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -31691,7 +33881,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets the social links of a group. Callers who are not eligible to view social links get an error. Callers get an error where local policy does not allow external links. */
+        /**
+         * List Group Social Links
+         * @description Lists the group's social links. The request fails if you're
+         *     ineligible to view social links or local policy prohibits external
+         *     links.
+         */
         get: {
             parameters: {
                 query?: never;
@@ -31758,7 +33953,15 @@ export interface paths {
             };
         };
         put?: never;
-        /** Creates a social link on a group. The caller must own the group or have permission to configure the social links of the group. Callers who are not eligible to create social links get an error. A group has a maximum number of social links. The text filter checks the title. A moderated title gets an error. */
+        /**
+         * Create Group Social Link
+         * @description Adds a social link. You must be eligible to create social links and
+         *     either own the group or have permission to configure its social
+         *     links.
+         *
+         *     Each group has a limit on social links. The text filter checks the
+         *     title and rejects moderated titles.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -31853,7 +34056,15 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** Deletes a social link from a group. The caller must own the group or have permission to configure the social links of the group. Callers who are not eligible to manage social links get an error. The social link must belong to the group. If the social link does not exist, the call succeeds and changes nothing. */
+        /**
+         * Delete Group Social Link
+         * @description Deletes a social link. You must be eligible to manage social links
+         *     and either own the group or have permission to configure its social
+         *     links.
+         *
+         *     The link must belong to the group. If it doesn't exist, the request
+         *     succeeds without changes.
+         */
         delete: {
             parameters: {
                 query?: never;
@@ -31918,7 +34129,16 @@ export interface paths {
         };
         options?: never;
         head?: never;
-        /** Updates a social link on a group. The request replaces the type, URL, and title of the link. The caller must own the group or have permission to configure the social links of the group. Callers who are not eligible to create social links get an error. The social link must belong to the group. The text filter checks the title. A moderated title gets an error. A group can have only one social link of each type. */
+        /**
+         * Update Group Social Link
+         * @description Replaces the type, URL, and title of a social link. You must be
+         *     eligible to create social links and either own the group or have
+         *     permission to configure its social links.
+         *
+         *     The link must belong to the group. Each group can have only one link
+         *     of each type. The text filter checks the title and rejects moderated
+         *     titles.
+         */
         patch: {
             parameters: {
                 query?: never;
@@ -35233,7 +37453,7 @@ export interface paths {
                     /** @description The active two step verification challenge ID if there is one. */
                     challengeId?: string;
                     /** @description The Roblox.TwoStepVerification.Client.TwoStepVerificationActionType associated with the challenge. */
-                    actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+                    actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
                 };
                 header?: never;
                 path?: never;
@@ -38793,7 +41013,14 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets roles by their IDs. You can request up to 100 roles. The response omits IDs that are not valid or do not exist. The response omits private roles unless the caller asks for them and can view private roles in the group of the role. The response does not include role descriptions or member counts. */
+        /**
+         * Get Group Roles by ID
+         * @description Gets up to 100 roles by ID. The response omits invalid and unknown
+         *     IDs, role descriptions, and member counts.
+         *
+         *     Set `includePrivate` to `true` to include private roles you can view
+         *     in each group.
+         */
         get: {
             parameters: {
                 query: {
@@ -43627,6 +45854,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/v1/user/groups/pending': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Pending Group Join Requests
+         * @description Lists the groups that the authenticated user has pending join
+         *     requests for. The response is unpaginated.
+         *
+         *     - Groups where the user is banned are excluded.
+         *     - Each returned group uses an abbreviated shape: `description` is an
+         *       empty string, `shout` is `null`, and `memberCount` and
+         *       `communityTier` are omitted.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        'application/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Groups.Api.GroupDetailResponse_'];
+                        'text/json': components['schemas']['Roblox.Web.WebAPI.Models.ApiArrayResponse_Roblox.Groups.Api.GroupDetailResponse_'];
+                    };
+                };
+                /** @description 0: Authorization has been denied for this request. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v1/user/passwords/change': {
         parameters: {
             query?: never;
@@ -47113,7 +49393,7 @@ export interface paths {
                     /** @description The active challenge for the user (as an alternative when the user is unauthenticated). */
                     challengeId?: string;
                     /** @description The action type the challengeId is associated with. */
-                    actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+                    actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
                 };
                 header?: never;
                 path: {
@@ -51477,7 +53757,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Gets groups by their IDs. You can request up to 100 groups. The response omits groups that do not exist. The response includes locked groups. The response does not include member counts. */
+        /**
+         * Get Groups by ID
+         * @description Gets up to 100 groups by ID. The response includes locked groups and
+         *     omits unknown groups and member counts.
+         */
         get: {
             parameters: {
                 query: {
@@ -51528,8 +53812,13 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group.
-         *     When you omit groupId, the entity type must be universes. The caller must be authenticated.
+         * Get Resolved Permissions
+         * @description Gets your permissions on a group or one of its entities. You must be
+         *     authenticated.
+         *
+         *     - Omit `entityType` and `entityId` to get permissions on the group
+         *       itself.
+         *     - If you omit `groupId`, set `entityType` to `universes`.
          */
         get: {
             parameters: {
@@ -52017,8 +54306,13 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group.
-         *     When you omit groupId, the entity type must be universes. The caller must be authenticated.
+         * Get Resolved Permissions
+         * @description Gets your permissions on a group or one of its entities. You must be
+         *     authenticated.
+         *
+         *     - Omit `entityType` and `entityId` to get permissions on the group
+         *       itself.
+         *     - If you omit `groupId`, set `entityType` to `universes`.
          */
         get: {
             parameters: {
@@ -52188,9 +54482,15 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Gets the permissions of a role on a group, or on an experience or forum category of the group. When you omit entityType and entityId, the entity is the group.
-         *     The group owner can call it. Other callers must have permission to view role permissions, and their highest role must rank above the target role.
-         *     Callers who can view and edit role permissions can also view the permissions of their own highest role.
+         * Get Group Role Permissions
+         * @description Gets a role's permissions on a group, one of its experiences, or a
+         *     forum category. Omit `entityType` and `entityId` to get permissions
+         *     on the group itself.
+         *
+         *     The group owner can view any role's permissions. Other callers need
+         *     permission to view role permissions and must outrank the target
+         *     role. If you can both view and edit role permissions, you can also
+         *     view permissions for your highest role.
          */
         get: {
             parameters: {
@@ -52274,9 +54574,15 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Gets the permissions of a role on a group, or on an experience or forum category of the group. When you omit entityType and entityId, the entity is the group.
-         *     The group owner can call it. Other callers must have permission to view role permissions, and their highest role must rank above the target role.
-         *     Callers who can view and edit role permissions can also view the permissions of their own highest role.
+         * Get Group Role Permissions
+         * @description Gets a role's permissions on a group, one of its experiences, or a
+         *     forum category. Omit `entityType` and `entityId` to get permissions
+         *     on the group itself.
+         *
+         *     The group owner can view any role's permissions. Other callers need
+         *     permission to view role permissions and must outrank the target
+         *     role. If you can both view and edit role permissions, you can also
+         *     view permissions for your highest role.
          */
         get: {
             parameters: {
@@ -52375,7 +54681,12 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Searches the members of a group by name. The caller must be authenticated. When the member list of the group is not public, the caller must be a member of the group. */
+        /**
+         * Search Group Members
+         * @description Searches members by username or display name. You must be
+         *     authenticated. If the member list is private, you must also belong
+         *     to the group.
+         */
         get: {
             parameters: {
                 query: {
@@ -52527,15 +54838,19 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Gets the roles of a group and the permissions that the caller has on each role. The caller must be authenticated.
-         *     The response includes the private roles that the caller can view. All roles are on one page, and the response has no page cursors.
+         * List Resolved Permissions for Group Roles
+         * @description Lists the group's roles and your permissions on each role. You must
+         *     be authenticated. The response includes private roles you can view.
+         *
+         *     All roles appear on one page. The API ignores `limit` and `cursor`
+         *     and returns no page cursors. Use `sortOrder` to order the roles.
          */
         get: {
             parameters: {
                 query?: {
-                    /** @description The number of results per request. */
+                    /** @description Ignored. All roles are returned on one page. */
                     limit?: 10 | 25 | 50 | 100;
-                    /** @description The paging cursor for the previous or next page. */
+                    /** @description Ignored. All roles are returned on one page. */
                     cursor?: string;
                     /** @description The order the results are sorted in. */
                     sortOrder?: 'Asc' | 'Desc';
@@ -52611,8 +54926,13 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group.
-         *     When you omit groupId, the entity type must be universes. The caller must be authenticated.
+         * Get Resolved Permissions
+         * @description Gets your permissions on a group or one of its entities. You must be
+         *     authenticated.
+         *
+         *     - Omit `entityType` and `entityId` to get permissions on the group
+         *       itself.
+         *     - If you omit `groupId`, set `entityType` to `universes`.
          */
         get: {
             parameters: {
@@ -57747,8 +60067,13 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Gets the permissions that the caller has on a group, or on an entity of the group. When you omit entityType and entityId, the entity is the group.
-         *     When you omit groupId, the entity type must be universes. The caller must be authenticated.
+         * Get Resolved Permissions
+         * @description Gets your permissions on a group or one of its entities. You must be
+         *     authenticated.
+         *
+         *     - Omit `entityType` and `entityId` to get permissions on the group
+         *       itself.
+         *     - If you omit `groupId`, set `entityType` to `universes`.
          */
         get: {
             parameters: {
@@ -59117,6 +61442,96 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    '/webhook-configuration/v1/groups/{groupId}/webhooks': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List a group's webhooks. */
+        get: operations['WebhookConfiguration_GetWebhookConfigurationsByGroupId'];
+        put?: never;
+        /** Create a webhook under a group. */
+        post: operations['WebhookConfiguration_CreateWebhookConfigurationForGroup'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/webhook-configuration/v1/universes/{universeId}/webhooks': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get request to get all webhook configurations for a universe (experience). */
+        get: operations['WebhookConfiguration_GetWebhookConfigurationsByUniverseId'];
+        put?: never;
+        /** Creates a webhook configuration for a universe (experience). */
+        post: operations['WebhookConfiguration_CreateWebhookConfigurationForUniverse'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/webhook-configuration/v1/users/{userId}/webhooks': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List a user's webhooks. */
+        get: operations['WebhookConfiguration_GetWebhookConfigurationsByUserId'];
+        put?: never;
+        /** Create a webhook under a user. */
+        post: operations['WebhookConfiguration_CreateWebhookConfigurationForUser'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/webhook-configuration/v1/webhooks/event/trigger': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Trigger a sample webhook event */
+        post: operations['WebhookConfiguration_TriggerWebhookEvent'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/webhook-configuration/v1/webhooks/{webhookConfigurationId}': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get information about a webhook. */
+        get: operations['WebhookConfiguration_GetWebhookConfigurationsByWebhookConfigurationId'];
+        /** Update a webhook. */
+        put: operations['WebhookConfiguration_UpdateWebhookConfiguration'];
+        post?: never;
+        /** Delete a webhook. */
+        delete: operations['WebhookConfiguration_DeleteWebhookConfiguration'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -59754,6 +62169,11 @@ export interface components {
             breakdowns?: components['schemas']['AnalyticsQueryPublicApi.BreakdownValue'][];
             /** @description The data points for this series. */
             dataPoints?: components['schemas']['AnalyticsQueryPublicApi.DataPoint'][];
+        };
+        Any: {
+            '@type': string;
+        } & {
+            [key: string]: unknown;
         };
         ApiEmptyResponseModel: Record<string, never>;
         /**
@@ -60637,6 +63057,26 @@ export interface components {
          * @enum {string}
          */
         AvatarType: 'Invalid' | 'R6' | 'R15';
+        /** @description Request body for batch getting developer product configs by product IDs. */
+        BatchGetDeveloperProductConfigsRequest: {
+            /** @description The list of product IDs to get the developer product configs for. */
+            productIds: number[];
+        };
+        /** @description Response body for batch getting developer product configs by product IDs. */
+        BatchGetDeveloperProductConfigsResponse: {
+            /** @description The list of developer product configs. */
+            developerProducts: components['schemas']['DeveloperProductConfigV2'][];
+        };
+        /** @description Request object to get game pass configs by their ids */
+        BatchGetGamePassConfigsRequest: {
+            /** @description The ids of the game passes to get configs for */
+            gamePassIds: number[];
+        };
+        /** @description Response for getting game passes. */
+        BatchGetGamePassConfigsResponse: {
+            /** @description The game pass configs. */
+            gamePasses: components['schemas']['GamePassConfigV2'][];
+        };
         /** @description Request to retrieve multiple hash map items by key. */
         BatchGetMemoryStoreHashMapItemsRequest: {
             /** @description The keys of the items to retrieve. Must contain 1-200 keys. */
@@ -60649,6 +63089,16 @@ export interface components {
         BatchGetMemoryStoreHashMapItemsResponse: {
             /** @description The retrieved hash map items. */
             items?: components['schemas']['MemoryStoreHashMapItem'][] | null;
+        };
+        /** @description Request to retrieve transaction volumes for a batch of products. */
+        BatchGetProductTransactionVolumesRequest: {
+            /** @description Products to retrieve transaction volumes for. */
+            products: components['schemas']['ProductReference'][];
+        };
+        /** @description Response containing transaction volumes for a batch of products. */
+        BatchGetProductTransactionVolumesResponse: {
+            /** @description Transaction volumes per product. Missing products are omitted. */
+            productsTransactionVolumes: components['schemas']['ProductTransactionVolume'][];
         };
         BatchGetStatusRequest: {
             /** @description The campaign IDs to look up. Required. At most 100 per request. */
@@ -61262,9 +63712,9 @@ export interface components {
             name?: string;
             /**
              * @description The advertising goal of the campaign. For campaigns created via this API, the
-             *     value is `PLAYS` or `ENGAGEMENT`. `ENGAGEMENT` is the API value for the Qualify for
-             *     Kids and Select objective in Ads Manager. Campaigns from other surfaces may report
-             *     `AWARENESS`, `REACH`, `VIDEO_VIEWS`, `ROBUX_SPEND`, or `LONG_PLAYS`.
+             *     value is `PLAYS`, `ENGAGEMENT`, `ROBUX_SPEND`, or `LONG_PLAYS`. `ENGAGEMENT` is the
+             *     API value for the Roblox Kids and Select objective in Ads Manager. Campaigns
+             *     from other surfaces may also report `AWARENESS`, `REACH`, or `VIDEO_VIEWS`.
              * @enum {string}
              */
             objective?: 'PLAYS' | 'ENGAGEMENT' | 'AWARENESS' | 'REACH' | 'VIDEO_VIEWS' | 'ROBUX_SPEND' | 'LONG_PLAYS';
@@ -61372,11 +63822,11 @@ export interface components {
              */
             objectiveOptions?: components['schemas']['ObjectiveOption'][];
             /**
-             * @description The campaign objectives you can create. Values can be `PLAYS`, `ENGAGEMENT`, or
-             *     `ROBUX_SPEND`. `ENGAGEMENT` is the API value for the Qualify for Kids and Select
+             * @description The campaign objectives you can create. Values can be `PLAYS`, `ENGAGEMENT`,
+             *     `ROBUX_SPEND`, or `LONG_PLAYS`. `ENGAGEMENT` is the API value for the Roblox Kids and Select
              *     objective in Ads Manager. objectiveOptions tells you whether each one is available.
              */
-            objectives?: ('PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND')[];
+            objectives?: ('PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND' | 'LONG_PLAYS')[];
             /**
              * @description The payment types a campaign may choose. Values can be `CREDIT_CARD`,
              *     `ADS_CREDIT`, `INVOICE`, or `FIAT_WALLET`. With universeId, these are the payment types
@@ -62443,6 +64893,11 @@ export interface components {
             /** @description The reactions to the message, if this feature is enabled for this message. */
             readonly messageReaction?: components['schemas']['MessageReaction'][];
         };
+        /**
+         * @description Content type supported for the outgoing webhook message.
+         * @enum {string}
+         */
+        ContentType: 'Invalid' | 'Json' | 'FormUrlEncoded';
         /** @description Standard error response model. */
         'CoreContentTransactionApi.ErrorResponse': {
             /** @description The error code. */
@@ -62523,13 +64978,14 @@ export interface components {
             /** @description The display name of the campaign. Required. */
             name: string;
             /**
-             * @description The advertising goal. Required. Can be `PLAYS`, `ENGAGEMENT`, or
-             *     `ROBUX_SPEND`. `ENGAGEMENT` is the API value for the Qualify for Kids and Select
-             *     objective in Ads Manager. `ENGAGEMENT` does not support targeting; `ENGAGEMENT` and
-             *     `ROBUX_SPEND` are not available for every experience.
+             * @description The advertising goal. Required. Can be `PLAYS`, `ENGAGEMENT`, `ROBUX_SPEND`, or
+             *     `LONG_PLAYS`. `ENGAGEMENT` is the API value for the Roblox Kids and Select
+             *     objective in Ads Manager. `ENGAGEMENT` does not support targeting, and `LONG_PLAYS`
+             *     does not support age targeting. `ENGAGEMENT` and `ROBUX_SPEND` are not available for
+             *     every experience.
              * @enum {string}
              */
-            objective: 'PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND';
+            objective: 'PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND' | 'LONG_PLAYS';
             /**
              * @description How the campaign is paid for. Required. Choose a value that the billing account
              *     supports: `CREDIT_CARD`, `ADS_CREDIT`, `INVOICE`, or `FIAT_WALLET`.
@@ -62707,6 +65163,11 @@ export interface components {
             script?: string | null;
             /** Format: int64 */
             timeoutSeconds?: number | null;
+        };
+        /** @description Request for M:FeedbackApi.Controllers.FeedbackIngestionController.CreateLocalizationFeedback(FeedbackApi.Models.Requests.CreateLocalizationFeedbackRequest,System.Threading.CancellationToken) */
+        CreateLocalizationFeedbackRequest: {
+            /** @description The localization feedback */
+            localizationFeedback: components['schemas']['LocalizationFeedbackMessage'];
         };
         /** @description Request model for creating an avatar or makeup look. */
         CreateLookRequest: {
@@ -62983,6 +65444,11 @@ export interface components {
              */
             depositRobuxAmount: number;
         };
+        /** @description Request for creating webhook configuration. */
+        CreateWebhookConfigurationRequest: {
+            /** @description Webhook configuration metadata */
+            webhookConfiguration: components['schemas']['WebhookConfiguration'];
+        };
         /** @description The context of creation that is not part of the asset content, such as metadata and creator information. Required for [Create Asset](#Assets_CreateAsset). */
         CreationContext: {
             creator?: components['schemas']['AssetsUploadApi.Creator'];
@@ -63258,6 +65724,40 @@ export interface components {
             /** @description This value only exists for group-based creators and represents the name of the creator who most recently updated the asset. */
             latestGroupUpdaterUserName?: string | null;
         } | null;
+        /** @description A Notification and it's status. */
+        CreatorNotification: {
+            notificationType?: string;
+            /**
+             * @deprecated
+             * @description Retaining this as this is still being used. Field has to be deprecated once transitioned.
+             */
+            status?: components['schemas']['NotificationPreferenceStatus'];
+            localizedNotificationTypeName?: string;
+            localizedNotificationTypeDescription?: string;
+            /** @description Contains only the channels supported by Creator */
+            notificationChannelPreferences?: components['schemas']['NotificationChannelPreferences'][];
+        };
+        /** @description A category which contains a set of Notifications. */
+        CreatorNotificationCategory: {
+            notificationCategoryName?: string;
+            localizedNotificationCategoryName?: string;
+            notifications?: components['schemas']['CreatorNotification'][];
+        };
+        /**
+         * Format: int32
+         * @description Error code for the exceptions thrown.
+         * @enum {integer}
+         */
+        'CreatorNotificationStreamsApi.ErrorCode': 0 | 1 | 2 | 3 | 4 | 5;
+        /** @description Standard error response model. */
+        'CreatorNotificationStreamsApi.ErrorResponse': {
+            /** @description The error code. */
+            code: components['schemas']['CreatorNotificationStreamsApi.ErrorCode'];
+            /** @description The error message. */
+            message?: string | null;
+            /** @description Request field associated with the error. */
+            field?: string | null;
+        };
         /** @description Representation of a creator store asset. */
         CreatorStoreAsset: {
             /** @description The asset's voting details. */
@@ -63295,6 +65795,54 @@ export interface components {
             /** @description Whether or not the asset can be purchased in the Creator Store. */
             purchasable: boolean;
         } | null;
+        /** @description A notification in a user's creator notification stream. */
+        CreatorStreamNotification: {
+            /** @description Unique identifier for the notification. */
+            notificationId: string;
+            /** @description Type of notification. */
+            notificationType: string;
+            /**
+             * Format: int64
+             * @description ID of the user that sent the notification.
+             */
+            senderUserId?: number;
+            /**
+             * Format: int64
+             * @description Time the notification was created, as a Unix timestamp in milliseconds.
+             */
+            createdUtcTimeInMs?: number;
+            /**
+             * Format: int64
+             * @description Time the notification was last updated, as a Unix timestamp in milliseconds.
+             */
+            updatedUtcTimeInMs?: number;
+            /** @description Content displayed to the user. */
+            creatorStreamNotificationContent?: components['schemas']['CreatorStreamNotificationContent'] | null;
+            /** @description Whether the notification has been read. */
+            read?: boolean;
+            /**
+             * Format: int64
+             * @description Time the notification was read, as a Unix timestamp in milliseconds.
+             */
+            readUtcTimeInMs?: number;
+            /** @description Identifier for the notification's source template or subtype. */
+            referenceId: string;
+        };
+        /** @description Content displayed for a creator notification. */
+        CreatorStreamNotificationContent: {
+            /** @description Title for the notification. */
+            title: string;
+            /** @description Body of the notification. */
+            body: string;
+            /** @description ID of the resource associated with the notification. */
+            targetId: string;
+            /** @description Type of resource associated with the notification. */
+            targetType: components['schemas']['TargetType'];
+            /** @description URL opened when the user selects the notification. */
+            clickAction: string;
+            /** @description Optional actions displayed with the notification. */
+            buttons?: components['schemas']['NotificationButton'][] | null;
+        };
         /** @enum {string} */
         CreatorType: 'Invalid' | 'User' | 'Group';
         /** @description The request body object with the message string that you want to publish to the live server. */
@@ -63302,8 +65850,11 @@ export interface components {
             /** @description The message content that you want to publish to the live server. */
             message?: string | null;
         };
-        /** @enum {string} */
-        CurrencyType: 'Robux' | 'Tickets';
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        CurrencyType: 1 | 2 | 3;
         /** @enum {string} */
         CursorPagingDirection: 'Forward' | 'Backward';
         /** @description CustomDashboard is the full dashboard response shape. */
@@ -64391,6 +66942,19 @@ export interface components {
             message?: string;
             details?: components['schemas']['DataStores.Google.Protobuf.WellKnownTypes.Any'][];
         };
+        /** @description The value for each dimension, including all values and the dimension information */
+        Datapoint: {
+            /**
+             * Format: date-time
+             * @description time for the data
+             */
+            timestamp: string;
+            /**
+             * Format: double
+             * @description Value for the datapoint
+             */
+            value: number;
+        };
         /** @description Representation of a decal asset. */
         Decal:
             | ({
@@ -64550,6 +67114,160 @@ export interface components {
             updatedTimestamp: string;
             /** @description Whether managed pricing is enabled for the developer product. */
             isManagedPricingEnabled: boolean;
+        };
+        /** @description The developer subscription response model. */
+        DeveloperSubscriptionProductApiResponseModel: {
+            /** @description Id of the developer subscription product. */
+            id?: string | null;
+            /**
+             * Format: int64
+             * @description Id of the universe.
+             */
+            universeId?: number;
+            /** @description Name of the developer subscription product. */
+            name?: string | null;
+            /** @description Description of the developer subscription product. */
+            description?: string | null;
+            /**
+             * Format: int64
+             * @description ImageAssetId of the developer subscription product.
+             */
+            imageAssetId?: number | null;
+            /** @description Period type of the developer subscription product. */
+            periodType?: components['schemas']['PeriodType'];
+            /** @description Product type of the developer subscription product. */
+            productType?: components['schemas']['DeveloperSubscriptionProductType'];
+            /** @description Status type of the developer subscription product. */
+            productStatusType?: components['schemas']['ProductStatusType'];
+            /** @description Price tier of the developer subscription product. */
+            basePriceId?: string | null;
+            /**
+             * Format: int64
+             * @description The timestamp in milliseconds the developer subscription product was first activated.
+             */
+            initialActivationTimestampMs?: number | null;
+            /**
+             * Format: int64
+             * @description The created timestamp in milliseconds for the developer subscription product.
+             */
+            createdTimestampMs?: number;
+            /**
+             * Format: int64
+             * @description The last updated timestamp in milliseconds for the developer subscription product.
+             */
+            updatedTimestampMs?: number;
+            /** @description Currency type of the developer subscription. */
+            currencyType?: components['schemas']['CurrencyType'];
+            /**
+             * Format: int64
+             * @description Price in Robux of the developer subscription.
+             */
+            priceInRobux?: number | null;
+            /** @description Whether regional pricing is enabled for the developer subscription product. */
+            isRegionalPricingEnabled?: boolean;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        DeveloperSubscriptionProductType: 1 | 2 | 3;
+        /**
+         * @description Enum of dimensions that are supported by dev subs creator analytics
+         * @enum {string}
+         */
+        DeveloperSubscriptionsAnalyticsDimension:
+            | 'Invalid'
+            | 'DeveloperSubscriptionProduct'
+            | 'PurchasePlatform'
+            | 'SubscriptionType';
+        /** @description Specifies the dimension and its values used to filter analytics query results */
+        DeveloperSubscriptionsAnalyticsDimensionMetricFilter: {
+            /** @description The dimension to filter on. */
+            dimension: components['schemas']['DeveloperSubscriptionsAnalyticsDimension'];
+            /** @description The values of the DeveloperSubscriptionsApi.Analytics.RAQI.MetricFilter`1.Dimension to use to filter the data. */
+            values: string[] | null;
+        };
+        /**
+         * @description Enum for dev subs analytics metrics.
+         * @enum {string}
+         */
+        DeveloperSubscriptionsAnalyticsMetric:
+            | 'Invalid'
+            | 'DeveloperSubscriptionSales'
+            | 'DeveloperSubscriptionRevenue'
+            | 'DeveloperSubscriptionCancellations';
+        /** @description The model that holds the breakdown information for the metric response */
+        'DeveloperSubscriptionsApi.BreakdownValue': {
+            /** @description Dimension value for this breakdown. We return the dimension name as a string. */
+            dimension: string | null;
+            /** @description The display value for this dimension */
+            value: string | null;
+        };
+        /** @description This is the base class for all custom Exceptions that are thrown in this API. */
+        'DeveloperSubscriptionsApi.ErrorResponse': {
+            /** @description The human readable error message. */
+            errorMessage?: string | null;
+            /**
+             * Format: int32
+             * @description The FailureReason for the exception. This should be used by the frontend for translations.
+             */
+            failureReason?: number;
+            /** @description Hint for rendering in frontend */
+            hint?: string | null;
+            details?: {
+                [key: string]: string;
+            } | null;
+        };
+        /**
+         * @description Failure reason for the developer subscription product creation or update.
+         * @enum {string}
+         */
+        'DeveloperSubscriptionsApi.FailureReason':
+            | 'invalid'
+            | 'invalidInput'
+            | 'invalidProduct'
+            | 'productNotFound'
+            | 'tooManyRequests'
+            | 'creationLimitExceeded'
+            | 'notEligibleForDeveloperSubscriptions'
+            | 'pendingProductUpdate'
+            | 'unauthenticated'
+            | 'internalError'
+            | 'imageUploadError'
+            | 'universeNotFound'
+            | 'productNameAlreadyTaken'
+            | 'cannotChangeAppStoreName'
+            | 'experienceAppStoreNameAlreadyTaken'
+            | 'productContentModerated'
+            | 'invalidShortenedName'
+            | 'shortenedNameTaken'
+            | 'shortenedNameModerated'
+            | 'shortenedNameAlreadyConfirmed'
+            | 'fiatPriceChangeNotSupported'
+            | 'priceChangeCooldown'
+            | 'fileTooLarge';
+        /**
+         * @description The time frame for the metrics
+         * @enum {string}
+         */
+        'DeveloperSubscriptionsApi.MetricGranularity': 'Invalid' | 'Day' | 'None';
+        /** @description The value for each dimension, including all values and the dimension information */
+        'DeveloperSubscriptionsApi.MetricValue': {
+            /** @description The breakdown Value. This is based on the breakdown dimension */
+            breakdowns: components['schemas']['DeveloperSubscriptionsApi.BreakdownValue'][] | null;
+            /** @description The list of data points that contains all the values */
+            datapoints: components['schemas']['Datapoint'][] | null;
+        };
+        'DeveloperSubscriptionsApi.Money': {
+            /** Format: int64 */
+            units?: number;
+            /** Format: int32 */
+            cents?: number;
+        };
+        /** @description The response for the metrics query */
+        'DeveloperSubscriptionsApi.QueryResponse': {
+            /** @description The analytics data for display. */
+            values?: components['schemas']['DeveloperSubscriptionsApi.MetricValue'][] | null;
         };
         /** @description A single dimension value returned by a dimension values query. */
         DimensionValue: {
@@ -64765,6 +67483,13 @@ export interface components {
              */
             value?: number;
         };
+        /** @description An entry point opt-in for a shop (e.g. inExperienceGlobalIconEnabled). */
+        EntryPoint: {
+            /** @description Stable identifier for the entry point. */
+            name: string;
+            /** @description Whether the creator has opted in to this entry point. */
+            isEnabled: boolean;
+        };
         /** @description The entry version object returned by the `List Entry Versions` method. */
         EntryVersion: {
             /**
@@ -64922,6 +67647,13 @@ export interface components {
         ErrorResult: {
             /** @description The message of the error. */
             message?: string | null;
+        };
+        /** @description Event -- composed of a Type and Id to be understood by client and other components */
+        Event: {
+            /** @description event type */
+            type?: string | null;
+            /** @description event id */
+            id?: string | null;
         };
         /**
          * @description The event category type of an event.
@@ -65287,6 +68019,37 @@ export interface components {
              */
             experiment?: components['schemas']['ProductExperiment'] | null;
         };
+        /** @description Fully hydrated product detail for an experiment, with resolved product identifiers and metadata. */
+        ExperimentProductDetail: {
+            /** @description Product type namespace (e.g., "DeveloperProduct", "GamePass"). */
+            productType: components['schemas']['ProductType'];
+            /** @description Canonical product ID within the namespace. */
+            productIdentifier: string;
+            /** @description Name of the product (hydrated from DPS / game-passes). */
+            productName: string;
+            /**
+             * Format: int64
+             * @description Icon image asset ID for the product, resolvable via the Thumbnails API.
+             */
+            iconAssetId: number | null;
+            /**
+             * Format: int64
+             * @description Price before the experiment. Should always exist.
+             */
+            originalPriceInRobux: number;
+            /**
+             * Format: int64
+             * @description Recommended price after the experiment.
+             *     Null if the experiment was cancelled before recommendations were generated.
+             */
+            newPriceInRobux: number | null;
+            /**
+             * Format: double
+             * @description Percentage change from original to new price (e.g., 20.0 for +20%, -10.0 for -10%).
+             *     Null if the experiment was cancelled before recommendations were generated.
+             */
+            priceChangePercent: number | null;
+        };
         /**
          * @description Type of product the experiment is targeting.
          *
@@ -65420,6 +68183,12 @@ export interface components {
             productType?: components['schemas']['ExperimentProductType'];
         };
         /**
+         * @description Whether a shop item is eligible to appear on out-of-experience surfaces
+         *     (Homepage, Omnisearch, etc.).
+         * @enum {string}
+         */
+        ExternalEligibility: 'Invalid' | 'Eligible' | 'Ineligible';
+        /**
          * @description External representation of a source asset.
          *
          *     Unlike the CreatorAssetToolingApi.Models.Assets.InternalSourceAssetIdentifier, this representation does not require the version number.
@@ -65461,11 +68230,70 @@ export interface components {
          * @enum {string}
          */
         FeaturingStatus: 'enabled' | 'disabled';
+        FeedbackContent: {
+            contentType?: components['schemas']['FeedbackContentType'];
+            value?: string | null;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        FeedbackContentType: 0 | 1 | 2;
+        FeedbackTarget: {
+            serviceSource?: components['schemas']['ServiceSource'] | null;
+            source?: components['schemas']['FeedbackContent'] | null;
+            translation?: components['schemas']['FeedbackContent'] | null;
+        };
         /**
          * @description Describes whether a fetch operation failed or succeeded.
          * @enum {string}
          */
         FetchStatus: 'Failure' | 'Success';
+        /** @enum {string} */
+        'FiatPaidAccessService.Roblox.Global.Entities.V1.EntityIdWildcard': 'Invalid' | 'Any';
+        /** @enum {string} */
+        'FiatPaidAccessService.Roblox.Global.Entities.V1.EntityType':
+            | 'Invalid'
+            | 'CompositeAccess'
+            | 'User'
+            | 'Group'
+            | 'Asset'
+            | 'Universe'
+            | 'Place'
+            | 'Roleset'
+            | 'AssetType'
+            | 'AssetHash'
+            | 'Team'
+            | 'Organization'
+            | 'TaxInfo'
+            | 'AdAccount'
+            | 'Bundle'
+            | 'Any'
+            | 'ArrakisRelationship'
+            | 'UserKey'
+            | 'AssetAccessCategory'
+            | 'GroupChannel'
+            | 'CommunicationsPlatformMessage'
+            | 'UserExperienceData';
+        'FiatPaidAccessService.Roblox.Global.Ids.V1.EntityId': {
+            type?: components['schemas']['FiatPaidAccessService.Roblox.Global.Entities.V1.EntityType'];
+            stringValue?: string | null;
+            /** Format: int64 */
+            longValue?: number;
+            wildcardValue?: components['schemas']['FiatPaidAccessService.Roblox.Global.Entities.V1.EntityIdWildcard'];
+            /** Format: int32 */
+            enumOrdinal?: number;
+            uuidValue?: string | null;
+            valueOneofCase?: components['schemas']['FiatPaidAccessService.Roblox.Global.Ids.V1.EntityId.ValueOneofOneofCase'];
+        };
+        /** @enum {string} */
+        'FiatPaidAccessService.Roblox.Global.Ids.V1.EntityId.ValueOneofOneofCase':
+            | 'None'
+            | 'StringValue'
+            | 'LongValue'
+            | 'WildcardValue'
+            | 'EnumOrdinal'
+            | 'UuidValue';
         /** @description A file to be uploaded */
         File: {
             /** @description MIME type of the file content. */
@@ -65696,6 +68524,21 @@ export interface components {
             /** @description Whether trials are enabled for the game pass. */
             isTrialEnabled: boolean;
         };
+        /** @description A class representing metadata for the game pass http service */
+        GamePassMetadataResponse: {
+            /** Format: int64 */
+            gamePassMaxNameLength: number;
+            /** Format: int64 */
+            gamePassMaxDescriptionLength: number;
+            /** Format: int64 */
+            gamePassMinPrice: number;
+            /** Format: int64 */
+            gamePassMaxPrice: number;
+            /** Format: int64 */
+            GamePassPixelImageSize: number;
+            /** Format: int64 */
+            gamePassDefaultIconAssetId: number;
+        };
         /**
          * @description Code representing various error conditions.
          * @enum {string}
@@ -65918,6 +68761,52 @@ export interface components {
             output?: components['schemas']['GameServerTaskOutput'] | null;
             error?: components['schemas']['GameServerTaskError'] | null;
         };
+        /** @description Model for a game update message. */
+        GameUpdateMessageModel: {
+            /**
+             * Format: int64
+             * @description ID of the game.
+             */
+            universeId?: number;
+            /**
+             * Format: date-time
+             * @description Creation date of the update message.
+             */
+            createdOn?: string;
+            /** @description Key of Creation date ticks (dynamo table sort key). */
+            createdOnKey?: string | null;
+            /** @description Type of the creator entity of the update message: user, group, etc. */
+            creatorType?: string | null;
+            /**
+             * Format: int64
+             * @description ID of the creator entity (user, group, etc) creating the update message.
+             */
+            creatorId?: number;
+            /** @description Name of the creator entity. */
+            creatorName?: string | null;
+            /**
+             * Format: date-time
+             * @description Expiration date/time of the update message.
+             */
+            expiredOn?: string | null;
+            /** @description Content of the update message. */
+            content?: string | null;
+            /**
+             * Format: int64
+             * @description Number of impressions of the update message.
+             */
+            impressions?: number;
+            /**
+             * Format: int64
+             * @description Number of plays of the update message.
+             */
+            plays?: number;
+            /**
+             * Format: int64
+             * @description Number of unfollows of the update message.
+             */
+            unfollows?: number;
+        };
         GameUpdateStatus: {
             /** Format: uuid */
             id: string;
@@ -65932,6 +68821,15 @@ export interface components {
                 [key: string]: components['schemas']['PlaceUpdateStatus'];
             } | null;
             bleedOffServers: boolean;
+        };
+        /** @description Response to request to filter game update message text. */
+        GameUpdateTextFilterResponse: {
+            /** @description Filtered text. */
+            filteredGameUpdateText?: string | null;
+            /** @description Indicates whether the text was filtered/blocked. */
+            isFiltered?: boolean;
+            /** @description Text filter moderation level. */
+            moderationLevel?: components['schemas']['ModerationLevel'];
         };
         GameVoteResponse: {
             /** Format: int64 */
@@ -66076,7 +68974,7 @@ export interface components {
         GenericCurrencyResponse: {
             /** Format: int64 */
             amount?: number;
-            type?: components['schemas']['CurrencyType'];
+            type?: components['schemas']['TransactionRecordsApi.CurrencyType'];
         };
         /** @description The data definition that represents a chart associated with GenericSignalData. */
         GenericSignalChart: {
@@ -66096,6 +68994,26 @@ export interface components {
         GetAccountResponse: {
             /** @description Gets or sets the account settings. */
             account: components['schemas']['Account'];
+        };
+        /**
+         * @description Sendr notifications
+         *     Request object to get all Creator Notifications settings from Creator Hub.
+         */
+        GetAllCreatorNotificationSettingsRequest: {
+            /**
+             * Format: int64
+             * @description Uniquely identify the user.
+             */
+            userId?: number;
+            /**
+             * @description The channels on which the supported categories are to be sent
+             *     If not set. Choose the default from settings.
+             */
+            notificationChannels?: string[];
+        };
+        /** @description Response object to get all Creator Notifications settings from Creator Hub. */
+        GetAllCreatorNotificationSettingsResponse: {
+            categories?: components['schemas']['CreatorNotificationCategory'][];
         };
         /** @description Paginated response for the asset dependencies endpoint. */
         GetAssetDependenciesPageResponse: {
@@ -66250,6 +69168,13 @@ export interface components {
             /** @description Whether the user/group is allowed to create affiliate links experiences it doesn't own via Star Code membership. */
             isAllowedToCreateForAnyExperience: boolean;
         };
+        /** @description A page of creator notifications. */
+        GetCreatorStreamNotificationsByUserResponse: {
+            /** @description Notifications in the requested page. */
+            creatorStreamNotifications: components['schemas']['CreatorStreamNotification'][];
+            /** @description Cursor used to fetch the next page. */
+            nextCursor: string;
+        };
         GetDashboardResponse: {
             /** @description CustomDashboard is the full dashboard response shape. */
             dashboard?: components['schemas']['CustomDashboard'] | (never | null);
@@ -66262,6 +69187,65 @@ export interface components {
             result?: components['schemas']['DeepCopiedAsset'] | null;
             /** @description The operation error, if the operation failed. */
             operationError?: components['schemas']['CreatorAssetToolingApi.OperationError'] | null;
+        };
+        /** @description GetDeveloperSubscriptionPermissionResponse. */
+        GetDeveloperSubscriptionPermissionResponse: {
+            /** @description Boolean indicating whether the developer has permissions to the subscription. */
+            canUserEditExperienceSubscription?: boolean;
+        };
+        /** @description GetDeveloperSubscriptionPricingResponse. */
+        GetDeveloperSubscriptionPricingResponse: {
+            /** @description The mapping of price (in USD) to each price tier. */
+            priceTierPrices?: {
+                [key: string]: components['schemas']['DeveloperSubscriptionsApi.Money'];
+            } | null;
+            /** @description The mapping of price to RevShare stat by platform. */
+            revShareStatModels?: {
+                [key: string]: components['schemas']['RevShareStatModel'];
+            } | null;
+        };
+        /** @description The response model for the GetDeveloperSubscriptionProductsByUniverse operation. */
+        GetDeveloperSubscriptionProductsByUniverseResponse: {
+            /** @description The developer subscriptions for the current cursor. */
+            developerSubscriptions?: components['schemas']['DeveloperSubscriptionProductApiResponseModel'][] | null;
+            /** @description The previous selection cursor. */
+            previousCursor?: string | null;
+            /** @description The next selection cursor. */
+            nextCursor?: string | null;
+            /** @description Indicates whether there are more developer subscriptions for the particular universe. */
+            hasMoreResults?: boolean;
+        };
+        /** @description Request model for GetDeveloperSubscriptionsAnalytics. */
+        GetDeveloperSubscriptionsAnalyticsRequest: {
+            /**
+             * @description Indicates whether a breakdown by DeveloperSubscriptionsApi.Analytics.DeveloperSubscriptionsAnalyticsDimension.DeveloperSubscriptionProduct
+             *     should be truncated. This defaults to true to avoid cluttering the creator dashboard UI charts, the primary consumer
+             *     of the API. The truncation size is given in DeveloperSubscriptionsApi.Properties.Settings.TopDimensionValuesLimit.
+             */
+            truncateProductBreakdown?: boolean;
+            /** @description The metric to fetch the analytics for. */
+            metric: components['schemas']['DeveloperSubscriptionsAnalyticsMetric'];
+            /**
+             * Format: date-time
+             * @description The inclusive start of the time range to fetch the metric datapoints for.
+             *     If serialized from an API then date should be given in ISO date string format.
+             */
+            startTime: string;
+            /**
+             * Format: date-time
+             * @description The inclusive end of the time range to fetch the metric datapoints for.
+             *     If serialized from an API then date should be given in ISO date string format.
+             */
+            endTime: string;
+            /**
+             * @description The length of the time interval that will be used to group stats.
+             *     If None then results will be aggregated across the entire time range.
+             */
+            granularity: components['schemas']['DeveloperSubscriptionsApi.MetricGranularity'];
+            /** @description The metric analytics will be broken down along the specified dimensions. */
+            breakdown?: components['schemas']['DeveloperSubscriptionsAnalyticsDimension'][] | null;
+            /** @description Results will be filtered to include only datapoints for the specified dimension values. */
+            filter?: components['schemas']['DeveloperSubscriptionsAnalyticsDimensionMetricFilter'][] | null;
         };
         /**
          * @description Response body for
@@ -66283,6 +69267,41 @@ export interface components {
         GetExperimentStatsResponse: {
             /** @description The async operation containing the experiment stats. */
             operation?: components['schemas']['ExperimentStatsOperation'] | null;
+        };
+        /** @description Response for the V2 `GetExperimentSummary` endpoint. */
+        GetExperimentSummaryResponse: {
+            /** @description The current user-facing state of the experiment. */
+            state: components['schemas']['PriceExperimentationApi.ExperimentState'];
+            /**
+             * @description Aggregate price-direction counts; `0/0/0` after a revert. Null
+             *     before recommendations are ready.
+             */
+            priceChangeBreakdown: components['schemas']['PriceChangeCountBreakdown'] | null;
+            /**
+             * Format: int64
+             * @description Share of the universe's players exposed to non-control prices, in micro units.
+             *     Only applicable during an experimentation phase.
+             */
+            experimentPopulationInMicroUnits: number | null;
+            /**
+             * Format: int64
+             * @description The projected revenue lift from the recommended price change
+             *     in micro units. Null before recommendations are ready.
+             */
+            projectedRevenueLift: number | null;
+            /**
+             * Format: date-time
+             * @description The time the holdout started. Null before the holdout starts.
+             */
+            holdoutStartTime: string | null;
+            /** @description Whether a user-initiated StopHoldout is enabled. */
+            allowStopHoldout: boolean;
+            /**
+             * Format: int64
+             * @description Observed overall revenue lift in micro units. Null until the post-holdout
+             *     measurement of the experiment is available.
+             */
+            revenueLiftInMicroUnits: number | null;
         };
         GetFeedsResponse: {
             feedItems?: components['schemas']['MixedContentFeedItem'][] | null;
@@ -66309,6 +69328,11 @@ export interface components {
              * @description The operation ID
              */
             operationId?: string;
+        };
+        /** @description Response for GetGiftingTradingStatus operation */
+        GetGiftingTradingStatusResponse: {
+            /** @description Current gifting/trading status of the universe. */
+            giftingTradingStatus: components['schemas']['GiftingTradingStatus'];
         };
         /** @description Contains the GetGroupEligibilityResponse details. */
         GetGroupEligibilityResponse: {
@@ -66475,6 +69499,12 @@ export interface components {
             /** @description Outstanding requirements for the user that need to be completed to be eligible for monetization in the affiliate program. */
             Requirements: components['schemas']['Requirements'][];
         };
+        /** @description Sales limit info response model. */
+        GetSalesLimitInfoResponse: {
+            /** Format: int32 */
+            salesLimit: number;
+            hasLimitBeenReached: boolean;
+        };
         /** @description Response model for getting saves */
         GetSavesResponse: {
             /**
@@ -66505,6 +69535,27 @@ export interface components {
         GetSessionPlacesWithVersionsResponse: {
             /** @description The places, most played first. */
             places?: components['schemas']['UniverseSessionMetadataService.Place'][];
+        };
+        /** @description Response body for the GetCreatorShopConfig endpoint. */
+        GetShopConfigResponse: {
+            /**
+             * Format: int64
+             * @description The server-assigned identifier of the shop.
+             */
+            shopId: number;
+            /** @description The shop display name. */
+            name: string;
+            scope: components['schemas']['Scope'];
+            /** @description Entry points configured for this shop. */
+            entryPoints: components['schemas']['EntryPoint'][];
+            /** @description Notification settings for this shop. Settings the creator hasn't changed use their default value. */
+            notificationSettings: components['schemas']['NotificationSetting'][];
+            outOfExperienceSummary: components['schemas']['OutOfExperienceSummary'];
+            /**
+             * @description Category catalog for this shop. null when `shopView=Base`;
+             *     populated when `shopView=Full`.
+             */
+            categories?: components['schemas']['ShopsApi.Category'][];
         };
         /** @description Response for getting the start place override for a universe. */
         GetStartPlaceOverrideResponse: {
@@ -66568,6 +69619,22 @@ export interface components {
             /** @description Gets or sets user vote. */
             userVote?: boolean | null;
         } | null;
+        /** @description Model to represent the response for get call */
+        GetWebhookConfigurationsByTargetIdResponse: {
+            /** @description List of all the webhook configuration. */
+            webhookConfigurations: components['schemas']['WebhookConfigurationResponse'][];
+        };
+        /**
+         * @description Enum representing the gifting/trading status of a universe.
+         *     Used to populate gifting/trading acknowledgement modal on creator hub developer products page.
+         * @enum {string}
+         */
+        GiftingTradingStatus:
+            | 'Unacknowledged'
+            | 'Acknowledged'
+            | 'WarnNeedsMoreApiCalls'
+            | 'WarnUnackedUpdates'
+            | 'Reacknowledge';
         'Google.Protobuf.WellKnownTypes.Any': {
             typeUrl?: string | null;
             value?: number[] | null;
@@ -67752,6 +70819,12 @@ export interface components {
             /** @description A unique ID that identifies a private server. */
             privateServerId?: string;
         };
+        /** @description Identifies an item by its type and ID. */
+        ItemIdentifier: {
+            type: components['schemas']['ShopsApi.ProductType'];
+            /** @description Item identifier. */
+            id: string;
+        };
         /** @enum {string} */
         ItemPricingType: 'Undefined' | 'All' | 'PaidAndLimited';
         /**
@@ -67789,6 +70862,11 @@ export interface components {
             breakdowns?: components['schemas']['UniverseAnalyticsInsightsApi.BreakdownValue'][];
             filters?: components['schemas']['UniverseAnalyticsInsightsApi.QueryFilter'][];
         };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        LanguageOrLocaleOneofCase: 0 | 2 | 3;
         /** @description Request model for launching a game restart. */
         LaunchRestartRequest: {
             /**
@@ -68035,6 +71113,18 @@ export interface components {
             entries?: components['schemas']['Entry'][];
             /** @description A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
             nextPageToken?: string;
+        };
+        /** @description Response containing fully hydrated product details for an experiment. */
+        ListExperimentProductDetailsResponse: {
+            /** @description Array of PriceExperimentationApi.Models.Objects.V2.ExperimentProductDetail for the given experiment. */
+            products: components['schemas']['ExperimentProductDetail'][];
+            /**
+             * @description Token to retrieve the next page of results.
+             *     <remarks>
+             *     If the last page of results is returned, the token will be null.
+             *     </remarks>
+             */
+            nextPageToken: string | null;
         };
         /**
          * @description Key to sort an experiment list by.
@@ -68306,6 +71396,20 @@ export interface components {
             notifications?: components['schemas']['ScheduledNotificationResource'][] | null;
             nextPageToken?: string | null;
         };
+        /** @description Response body for the ListShopItems endpoint. */
+        ListShopItemsResponse: {
+            /** @description List of shop items for the requested page. May be empty but still have more items in the next page. */
+            items: components['schemas']['ShopItem'][];
+            /** @description Full catalog of categories for this shop. Returned in full on every paginated response. */
+            categories: components['schemas']['ShopsApi.Category'][];
+            /** @description Cursor to pass as `pageToken` to retrieve the next page, or null if there are no more pages. */
+            nextPageToken?: string | null;
+        };
+        /** @description Response body for the ListShopsByScope endpoint. */
+        ListShopsByScopeResponse: {
+            /** @description List of shops in the requested scope. */
+            shops: components['schemas']['ShopOverview'][];
+        };
         ListValue: {
             readonly values?: components['schemas']['Value'][] | null;
         };
@@ -68317,6 +71421,16 @@ export interface components {
             /** Format: double */
             doubleValue?: number | null;
             stringValue?: string | null;
+        };
+        LocalizationFeedbackMessage: {
+            feedbackTarget?: components['schemas']['FeedbackTarget'] | null;
+            language?: string | null;
+            locale?: string | null;
+            reasonType?: components['schemas']['ReasonType'];
+            suggestion?: components['schemas']['FeedbackContent'] | null;
+            comments?: string | null;
+            readonly targetCase?: components['schemas']['TargetOneofCase'];
+            readonly languageOrLocaleCase?: components['schemas']['LanguageOrLocaleOneofCase'];
         };
         /** @description A single log message along with its associated metadata */
         LogMessage: {
@@ -69681,6 +72795,11 @@ export interface components {
          * @enum {string}
          */
         ModelSubType: 'Ad' | 'MaterialPack' | 'Package';
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        ModerationLevel: 1 | 2 | 3;
         /** @description The moderation result of the asset. */
         ModerationResult: {
             /** @description The moderation state of the asset. Can be `Reviewing`, `Rejected`, or `Approved`. */
@@ -69697,6 +72816,12 @@ export interface components {
             currencyCode?: string | null;
             quantity?: components['schemas']['Decimal'] | null;
         } | null;
+        MultiGetProfileInsightsRequest: {
+            userIds?: number[] | null;
+            /** Format: int32 */
+            count?: number;
+            rankingStrategy?: string | null;
+        };
         /** @description Request of Roblox.AssetsManagement.AssetsUploadApi.MultipartUploadChunkCompleteOperation */
         MultipartUploadChunkCompleteRequest: {
             /**
@@ -69808,6 +72933,85 @@ export interface components {
         };
         /** @enum {string} */
         NoPriceStatus: 'Free' | 'OffSale' | 'NoResellers' | 'InExperience' | 'ContentDeleted';
+        /** @description An action button displayed with a notification. */
+        NotificationButton: {
+            /** @description Text displayed on the button. */
+            buttonText: string;
+            /** @description Optional HTTP request sent when the user selects the button. */
+            httpRequest?: components['schemas']['NotificationButtonHttpRequest'] | null;
+            /** @description Optional client action executed when the user selects the button. */
+            action?: components['schemas']['NotificationButtonAction'] | null;
+            /** @description Message displayed when the button action succeeds. */
+            successText?: string | null;
+            /** @description Message displayed when the button action fails. */
+            errorText?: string | null;
+            /**
+             * Format: int32
+             * @description Time in milliseconds before the button action times out.
+             */
+            timeoutMs?: number;
+        };
+        /** @description A client action executed when the user selects a notification button. */
+        NotificationButtonAction: {
+            /** @description Type of client action to execute. */
+            actionType: string;
+            /** @description Values required by the selected action type. */
+            parameters?: {
+                [key: string]: string | null;
+            } | null;
+        };
+        /** @description An HTTP request sent when the user selects a notification button. */
+        NotificationButtonHttpRequest: {
+            /** @description URL that receives the request. */
+            url: string;
+            /** @description HTTP method used for the request. */
+            method: string;
+            /** @description Optional headers included with the request. */
+            headers?: {
+                [key: string]: string | null;
+            } | null;
+            /** @description Optional request body. */
+            body?: string | null;
+        };
+        /** @description Details on all the channels the Notification type is supported for. */
+        NotificationChannelPreferences: {
+            notificationChannel?: string;
+            /**
+             * @description From Sendr
+             *     import "roblox/sendr/notificationspreferencesservice/v1/notifications_preferences_service.proto";
+             */
+            status?: components['schemas']['NotificationPreferenceStatus'];
+        };
+        /** @description Request for marking all notifications in a channel as read. */
+        NotificationChannelRequest: {
+            /**
+             * Format: int32
+             * @description The notification channel to update.
+             */
+            'notification-channel': number;
+        };
+        /**
+         * @description From Sendr
+         *     import "roblox/sendr/notificationspreferencesservice/v1/notifications_preferences_service.proto";
+         * @enum {string}
+         */
+        NotificationPreferenceStatus:
+            | 'NOTIFICATION_PREFERENCE_STATUS_INVALID'
+            | 'NOTIFICATION_PREFERENCE_STATUS_ALL'
+            | 'NOTIFICATION_PREFERENCE_STATUS_PERSONALIZED'
+            | 'NOTIFICATION_PREFERENCE_STATUS_NONE';
+        /** @description A shop notification setting (e.g. FreeTrialTopBarChip). */
+        NotificationSetting: {
+            /** @description Stable identifier for the notification. */
+            name: string;
+            /** @description Whether the notification is enabled. */
+            isEnabled: boolean;
+        };
+        /** @description Request for setting a notification's read status. */
+        NotificationStatus: {
+            /** @description true to mark the notification as read; false to mark it as unread. */
+            status: boolean;
+        };
         /**
          * Format: string
          * @enum {string}
@@ -69848,11 +73052,11 @@ export interface components {
             /** @description Whether the objective can currently be used. */
             available: boolean;
             /**
-             * @description The objective. Values can be `PLAYS`, `ENGAGEMENT`, or `ROBUX_SPEND`.
-             *     `ENGAGEMENT` is the API value for the Qualify for Kids and Select objective in Ads Manager.
+             * @description The objective. Values can be `PLAYS`, `ENGAGEMENT`, `ROBUX_SPEND`, or `LONG_PLAYS`.
+             *     `ENGAGEMENT` is the API value for the Roblox Kids and Select objective in Ads Manager.
              * @enum {string}
              */
-            objective: 'PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND';
+            objective: 'PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND' | 'LONG_PLAYS';
             /** @description Whether create accepts targeting restrictions for this objective. False only for `ENGAGEMENT`. */
             supportsTargeting: boolean;
             /** @description Why the objective is unavailable. Present only when available is false. */
@@ -70217,6 +73421,10 @@ export interface components {
          * @enum {string}
          */
         'OrganizationsServiceApi.SortOrder': 'Asc' | 'Desc';
+        /** @description Aggregate out-of-experience eligibility for a shop. */
+        OutOfExperienceSummary: {
+            externalEligibility: components['schemas']['ExternalEligibility'];
+        };
         /** @description The data definition for outlier signal. */
         OutlierData: {
             segmentMetricName?: string;
@@ -70599,6 +73807,11 @@ export interface components {
             currentValue?: number;
         };
         /**
+         * Format: int32
+         * @enum {integer}
+         */
+        PeriodType: 0 | 1 | 2 | 3 | 4;
+        /**
          * @description The lifecycle status of a thumbnail personalization configuration.
          * @enum {string}
          */
@@ -70975,11 +74188,11 @@ export interface components {
         };
         PlanningCampaignContext: {
             /**
-             * @description The advertising goal. Can be `PLAYS`, `ENGAGEMENT`, or `ROBUX_SPEND`.
-             *     `ENGAGEMENT` is the API value for the Qualify for Kids and Select objective in Ads Manager.
+             * @description The advertising goal. Can be `PLAYS`, `ENGAGEMENT`, `ROBUX_SPEND`, or `LONG_PLAYS`.
+             *     `ENGAGEMENT` is the API value for the Roblox Kids and Select objective in Ads Manager.
              * @enum {string}
              */
-            objective: 'PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND';
+            objective: 'PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND' | 'LONG_PLAYS';
             /** @description The experience to plan for, as a decimal string. */
             targetUniverseId: string;
             /**
@@ -71521,6 +74734,72 @@ export interface components {
              */
             unitAmount?: number;
         };
+        /** @description Aggregate counts of products in an experiment bucketed by the direction of the recommended price change. */
+        PriceChangeCountBreakdown: {
+            /**
+             * Format: int32
+             * @description Number of products whose new price is higher than the original.
+             */
+            increased: number;
+            /**
+             * Format: int32
+             * @description Number of products whose new price is lower than the original.
+             */
+            decreased: number;
+            /**
+             * Format: int32
+             * @description Number of products whose price is unchanged from the original.
+             */
+            noChange: number;
+        };
+        /**
+         * @description ErrorCodes used in PriceExperimentationApi.Models.Responses.ErrorResponse
+         * @enum {string}
+         */
+        'PriceExperimentationApi.ErrorCode':
+            | 'Invalid'
+            | 'NotAuthenticated'
+            | 'BadRequest'
+            | 'NotFound'
+            | 'Internal'
+            | 'InvalidUniverseId'
+            | 'UnauthorizedUniverseAccess'
+            | 'IneligibleUniverse'
+            | 'AlreadyExists'
+            | 'FailedPrecondition'
+            | 'InvalidExperimentState'
+            | 'InvalidProductType'
+            | 'InvalidDefaultPriceInRobux'
+            | 'PriceOptimizationDisabled'
+            | 'Blocked';
+        /** @description This is the base class that all thrown exceptions get transformed into. */
+        'PriceExperimentationApi.ErrorResponse': {
+            /** @description The ErrorCode for the exception. This should be used by the frontend for translations. */
+            errorCode: components['schemas']['PriceExperimentationApi.ErrorCode'];
+            /** @description The human readable error message. */
+            errorMessage: string;
+            /** @description The relevant field that caused the error. Should not be translated by the frontend. */
+            field: string | null;
+        };
+        /**
+         * @description Represents the state of the experiment as it
+         *     transitions through it's lifecycle.
+         * @enum {string}
+         */
+        'PriceExperimentationApi.ExperimentState':
+            | 'Invalid'
+            | 'Created'
+            | 'Running'
+            | 'ResultsReady'
+            | 'Completed'
+            | 'Cancelled'
+            | 'Failed'
+            | 'HoldoutRunning'
+            | 'HoldoutCompleting'
+            | 'HoldoutCompleted'
+            | 'PriceReverted'
+            | 'PriceRevertingWithCompletion'
+            | 'Analyzing';
         /** @description The pricing configuration information. */
         PriceInformationStruct: {
             /**
@@ -71849,6 +75128,36 @@ export interface components {
             /** @description Metric configuration (goal + learning metrics). */
             universeMetricConfiguration?: components['schemas']['UniverseMetricConfiguration'] | null;
         };
+        /** @description Identifies a product within its product type. */
+        ProductReference: {
+            /** @description Product type namespace (e.g., "DeveloperProduct", "GamePass"). */
+            productType: components['schemas']['ProductType'];
+            /** @description Canonical product ID within the namespace. */
+            productIdentifier: string;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        ProductStatusType: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+        /** @description Product transaction volume over the last 30 days. */
+        ProductTransactionVolume: {
+            /** @description Product type namespace (e.g., "DeveloperProduct", "GamePass"). */
+            productType: components['schemas']['ProductType'];
+            /** @description Canonical product ID within the namespace. */
+            productIdentifier: string;
+            /**
+             * Format: int64
+             * @description Number of transactions in the last 30 days.
+             */
+            transactionVolumeLast30Days: number;
+        };
+        /**
+         * @description Represents the product type for products
+         *     that can be included in the experiment.
+         * @enum {string}
+         */
+        ProductType: 'Invalid' | 'GamePass' | 'DeveloperProduct';
         /** @description Public response for recurring payouts. */
         PublicAllGroupUniversePayoutsResponseModel: {
             payouts?: components['schemas']['PublicGroupUniversePayout'][] | null;
@@ -72017,6 +75326,21 @@ export interface components {
         PurchaseDetailsRequest: {
             /** @description The assets in the look. */
             assets?: components['schemas']['AvatarAsset'][] | null;
+        };
+        /** @description Purchase price in Robux payout by platform. */
+        PurchaseRevSharePayout: {
+            /** @description Price tier. */
+            priceTier?: components['schemas']['DeveloperSubscriptionsApi.Money'] | null;
+            /**
+             * Format: int64
+             * @description First subscription purchase payout in Robux.
+             */
+            firstPurchasePayoutInRobux?: number;
+            /**
+             * Format: int64
+             * @description Renewal subscription purchase payout in Robux.
+             */
+            renewalPayoutAmountInRobux?: number;
         };
         /** @description QueryBenchmarkResult is the response object for the benchmark query. */
         QueryBenchmarkResult: {
@@ -72212,6 +75536,11 @@ export interface components {
             /** @description The related resource, for example `billing-accounts/123`. */
             resource?: string;
         };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        ReasonType: 0 | 1 | 2 | 3 | 4 | 5;
         /** @description Represents an action that we recommend for the creator as an insight. */
         Recommendation: {
             /**
@@ -72681,6 +76010,13 @@ export interface components {
                 | 'POWER_CURVE_ANALYSIS_RESULT_OVER_PERFORMING_UNTIL';
             /** Format: double */
             xIntercept?: number;
+        };
+        /** @description RevShare payout stat by platform and price tier. */
+        RevShareStatModel: {
+            /** @description RevShare payout by web/ desktop platform. */
+            webRevSharePayout?: components['schemas']['PurchaseRevSharePayout'] | null;
+            /** @description RevShare payout by appStore/ mobile platform. */
+            appStoreRevSharePayout?: components['schemas']['PurchaseRevSharePayout'] | null;
         };
         /** @description Robux revenue summary response. */
         RevenueSummaryResponse: {
@@ -80293,6 +83629,17 @@ export interface components {
             /** @description The title to show the caller, translated when a translation is available. */
             nameToDisplay?: string;
         };
+        /** @description ApiPageResponse for blocked keywords */
+        'Roblox.Groups.Api.BlockedKeywordPageResponse_Roblox.Groups.Client.BlockedKeywordModel_': {
+            /**
+             * Format: int32
+             * @description Total number of active keywords in the group
+             */
+            totalActiveKeywordsCount?: number;
+            previousPageCursor?: string;
+            nextPageCursor?: string;
+            data?: components['schemas']['Roblox.Groups.Client.BlockedKeywordModel'][];
+        };
         /** @description A request model for creating an announcement draft. */
         'Roblox.Groups.Api.CreateAnnouncementDraftRequest': {
             /** @description The title of the announcement: 3 to 130 characters. */
@@ -80435,6 +83782,16 @@ export interface components {
             nextPageCursor?: string;
             data?: components['schemas']['Roblox.Groups.Api.Models.Response.GroupAuditLogResponseItem'][];
         };
+        /** @description A ban member from group response */
+        'Roblox.Groups.Api.GroupBanMemberResponse': {
+            user?: components['schemas']['Roblox.Groups.Api.Models.Response.UserModel'];
+            actingUser?: components['schemas']['Roblox.Groups.Api.UserGroupRoleResponse'];
+            /**
+             * Format: date-time
+             * @description The group ban's created time
+             */
+            created?: string;
+        };
         /** @description The result of a change to the description of a group. */
         'Roblox.Groups.Api.GroupDescriptionResponse': {
             /** @description The new description of the group, after text filtering. */
@@ -80474,6 +83831,15 @@ export interface components {
              */
             hasSocialModules?: boolean;
             communityTier?: components['schemas']['Roblox.Groups.Client.CommunityTierInfoResponse'];
+        };
+        /** @description Response model for a group join request */
+        'Roblox.Groups.Api.GroupJoinRequestResponse': {
+            requester?: components['schemas']['Roblox.Groups.Api.Models.Response.UserModel'];
+            /**
+             * Format: date-time
+             * @description The DateTime the request was created
+             */
+            created?: string;
         };
         'Roblox.Groups.Api.GroupPoliciesResponse': {
             groups?: components['schemas']['Roblox.Groups.Api.GroupPolicyResponse'][];
@@ -80799,6 +84165,7 @@ export interface components {
                 [key: string]: components['schemas']['Roblox.Groups.Api.PermissionMetadataResponse'];
             };
         };
+        /** @description A group shout. */
         'Roblox.Groups.Api.ShoutResponse': {
             /** @description The shout's message */
             body?: string;
@@ -81004,6 +84371,17 @@ export interface components {
              */
             isPrivate?: boolean;
         };
+        'Roblox.Groups.Client.BlockedKeywordModel': {
+            id?: string;
+            keyword?: string;
+            /** Format: int64 */
+            createdBy?: number;
+            isPrivate?: boolean;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
         'Roblox.Groups.Client.CommentContentModel': {
             plainText?: string;
             slate?: string;
@@ -81048,6 +84426,90 @@ export interface components {
             /** Format: date-time */
             stateUpdatedAt: string;
         };
+        'Roblox.Groups.Client.FeatureCheck': {
+            name?: string;
+            /**
+             * @description ['Granted' = 0, 'Denied' = 1, 'Actionable' = 2]
+             * @enum {string}
+             */
+            status?: 'Granted' | 'Denied' | 'Actionable';
+        };
+        'Roblox.Groups.Client.ForumCategoryModel': {
+            /**
+             * Format: int32
+             * @enum {integer}
+             */
+            moderationType?: 0 | 1 | 2;
+            id?: string;
+            /** Format: int64 */
+            groupId?: number;
+            name?: string;
+            description?: string;
+            channelType?: string;
+            parentChannelId?: string;
+            /** Format: int64 */
+            createdBy?: number;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            /** Format: date-time */
+            deletedAt?: string;
+            /** Format: date-time */
+            archivedAt?: string;
+            /** Format: int64 */
+            archivedBy?: number;
+            shortId?: string;
+            /** Format: int64 */
+            rank?: number;
+            isRestricted?: boolean;
+        };
+        'Roblox.Groups.Client.ForumPostModel': {
+            nameToDisplay?: string;
+            categoryId?: string;
+            isLocked?: boolean;
+            /** Format: int64 */
+            lockedBy?: number;
+            isPinned?: boolean;
+            isUnread?: boolean;
+            lastComment?: components['schemas']['Roblox.Groups.Client.PostCommentModel'];
+            firstComment?: components['schemas']['Roblox.Groups.Client.PostCommentModel'];
+            /** Format: int64 */
+            commentCount?: number;
+            /** Format: int32 */
+            notificationPreference?: number;
+            supportTicket?: components['schemas']['Roblox.Groups.Client.SupportTicketAttachmentModel'];
+            id?: string;
+            /** Format: int64 */
+            groupId?: number;
+            name?: string;
+            description?: string;
+            channelType?: string;
+            parentChannelId?: string;
+            /** Format: int64 */
+            createdBy?: number;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            /** Format: date-time */
+            deletedAt?: string;
+            /** Format: date-time */
+            archivedAt?: string;
+            /** Format: int64 */
+            archivedBy?: number;
+            shortId?: string;
+            /** Format: int64 */
+            rank?: number;
+            isRestricted?: boolean;
+        };
+        'Roblox.Groups.Client.GetPostCommentsResponse': {
+            comments?: components['schemas']['Roblox.Groups.Client.PostCommentModel'][];
+            previousCursor?: string;
+            nextCursor?: string;
+            hasMore?: boolean;
+            featureChecks?: components['schemas']['Roblox.Groups.Client.FeatureCheck'][];
+        };
         'Roblox.Groups.Client.MediaAttachmentModel': {
             /**
              * @description ['Media' = 0, 'CustomForm' = 1, 'SupportTicket' = 2]
@@ -81058,6 +84520,49 @@ export interface components {
             assetId: number;
             isReviewed: boolean;
             isApproved: boolean;
+        };
+        'Roblox.Groups.Client.PostCommentModel': {
+            id?: string;
+            parentId?: string;
+            content?: components['schemas']['Roblox.Groups.Client.CommentContentModel'];
+            contentToDisplay?: components['schemas']['Roblox.Groups.Client.CommentContentModel'];
+            /** Format: int64 */
+            createdBy?: number;
+            creatorDisplayName?: string;
+            creatorInfo?: components['schemas']['Roblox.Groups.Client.CommentCreatorInfoModel'];
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            /** Format: date-time */
+            deletedAt?: string;
+            threadId?: string;
+            reactions?: components['schemas']['Roblox.Groups.Client.CommentReactionModel'][];
+            /** Format: int64 */
+            threadCommentCount?: number;
+            threadComments?: components['schemas']['Roblox.Groups.Client.GetPostCommentsResponse'];
+            isConcealed?: boolean;
+            mediaAttachments?: components['schemas']['Roblox.Groups.Client.MediaAttachmentModel'][];
+        };
+        'Roblox.Groups.Client.SupportTicketAttachmentModel': {
+            /**
+             * @description ['Media' = 0, 'CustomForm' = 1, 'SupportTicket' = 2]
+             * @enum {string}
+             */
+            type?: 'Media' | 'CustomForm' | 'SupportTicket';
+            ticketId: string;
+            /** Format: int64 */
+            universeId: number;
+            /**
+             * @description ['Invalid' = 0, 'BugReport' = 1, 'DataRestoreRequest' = 2, 'PurchasingIssue' = 3, 'Other' = 4]
+             * @enum {string}
+             */
+            ticketCategory: 'Invalid' | 'BugReport' | 'DataRestoreRequest' | 'PurchasingIssue' | 'Other';
+            /**
+             * @description ['Invalid' = 0, 'Open' = 1, 'NeedsInfo' = 2, 'Fixed' = 3, 'WontFix' = 4, 'CantFix' = 5, 'RobloxIssue' = 6]
+             * @enum {string}
+             */
+            status: 'Invalid' | 'Open' | 'NeedsInfo' | 'Fixed' | 'WontFix' | 'CantFix' | 'RobloxIssue';
         };
         'Roblox.Groups.Client.TierCapabilities': {
             isEligibleForUnrestrictedMessages: boolean;
@@ -84389,6 +87894,116 @@ export interface components {
             NextCursor?: string;
             HasMore?: boolean;
         };
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.BasePrice': {
+            id?: string | null;
+            amount?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.Money'];
+            payoutAmount?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.Money'];
+            /** Format: int64 */
+            payoutPercentage?: number;
+            readonly hasPayoutPercentage?: boolean;
+        };
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.FiatPaidAccessProduct': {
+            /** Format: int64 */
+            rootPlaceId?: number;
+            seller?: components['schemas']['FiatPaidAccessService.Roblox.Global.Ids.V1.EntityId'];
+            moderationStatus?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.ModerationStatus'];
+            isActive?: boolean;
+            price?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.LocalizedPrice'];
+            productName?: string | null;
+            /** Format: date-time */
+            createdTime?: string | null;
+            /** Format: date-time */
+            updatedTime?: string | null;
+            demoModeEnabled?: boolean;
+            /** Format: date-time */
+            lastDemoModeChangedTime?: string | null;
+        };
+        /** @enum {string} */
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.FiatPayoutAccountStatus':
+            | 'Invalid'
+            | 'Requested'
+            | 'Approved'
+            | 'Rejected'
+            | 'NotRequested'
+            | 'Inactive';
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.GetConfiguredPricesResponse': {
+            readonly prices?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.BasePrice'][] | null;
+        };
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.GetFiatPayoutAccountStatusResponse': {
+            accountStatus?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.FiatPayoutAccountStatus'];
+        };
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.GetProductsBySellerResponse': {
+            readonly products?:
+                | components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.FiatPaidAccessProduct'][]
+                | null;
+            nextCursor?: string | null;
+            previousCursor?: string | null;
+            hasMore?: boolean;
+        };
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.GetPurchasesByProductResponse': {
+            readonly purchases?:
+                | components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.PurchaseDetails'][]
+                | null;
+            nextCursor?: string | null;
+            previousCursor?: string | null;
+            hasMore?: boolean;
+        };
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.GetRefundEligibilityResponse': {
+            status?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.RefundEligibilityStatus'];
+            /** Format: date-time */
+            purchaseTime?: string | null;
+            /** Format: int32 */
+            eligibilityPeriodInHours?: number;
+        };
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.LocalizedPrice': {
+            countryCode?: string | null;
+            amount?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.Money'];
+            basePrice?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.BasePrice'];
+            /** Format: int64 */
+            priceInRobux?: number;
+            localizedFormattedFiatPrice?: string | null;
+        };
+        /** @enum {string} */
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.ModerationStatus':
+            | 'Invalid'
+            | 'NotModerated'
+            | 'Pending'
+            | 'Approved'
+            | 'Rejected';
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.Money': {
+            currencyCode?: string | null;
+            /** Format: int64 */
+            units?: number;
+            /** Format: int32 */
+            nanos?: number;
+        };
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.PurchaseDetails': {
+            /** Format: int64 */
+            rootPlaceId?: number;
+            /** Format: int64 */
+            purchaserId?: number;
+            status?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.PurchaseStatus'];
+            priceSold?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.BasePrice'];
+            netAmount?: components['schemas']['Roblox.PaidAccess.FiatPaidAccessService.V1.Money'];
+            /** Format: date-time */
+            createdTime?: string | null;
+            /** Format: date-time */
+            updatedTime?: string | null;
+        };
+        /** @enum {string} */
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.PurchaseStatus':
+            | 'Invalid'
+            | 'PurchaseSuccess'
+            | 'PurchaseFailure'
+            | 'Refunded';
+        /** @enum {string} */
+        'Roblox.PaidAccess.FiatPaidAccessService.V1.RefundEligibilityStatus':
+            | 'Invalid'
+            | 'Eligible'
+            | 'Refunded'
+            | 'Expired'
+            | 'NotPurchased'
+            | 'ExceededLimit';
         /** @enum {string} */
         'Roblox.Payments.Shared.V1.PayoutStatus':
             | 'PAYOUT_STATUS_INVALID'
@@ -85460,7 +89075,7 @@ export interface components {
              * @description The Roblox.TwoStepVerification.Client.TwoStepVerificationActionType associated with the challenge.
              * @enum {integer}
              */
-            actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+            actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
         };
         /** @description Result for a successful attempt to retract a Cross Device state from ACTIVE to PENDING. */
         'Roblox.TwoStepVerification.Api.RetractDialogResponse': Record<string, never>;
@@ -85473,7 +89088,7 @@ export interface components {
              * @description The Roblox.TwoStepVerification.Client.TwoStepVerificationActionType associated with the challenge.
              * @enum {integer}
              */
-            actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+            actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
         };
         /** @description Result for a successful Cross Device approval retry, an empty JSON. */
         'Roblox.TwoStepVerification.Api.RetryApprovalResponse': Record<string, never>;
@@ -85493,7 +89108,7 @@ export interface components {
              * @description The Roblox.TwoStepVerification.Client.TwoStepVerificationActionType associated with the challenge.
              * @enum {integer}
              */
-            actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+            actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
         };
         /** @description The users two step verification configuration. */
         'Roblox.TwoStepVerification.Api.UserConfiguration': {
@@ -85531,7 +89146,7 @@ export interface components {
              * @description The Roblox.TwoStepVerification.Client.TwoStepVerificationActionType associated with the challenge.
              * @enum {integer}
              */
-            actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+            actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
         };
         /** @description Result for a successful Cross Device approval verification. */
         'Roblox.TwoStepVerification.Api.VerifyApprovalResponse': {
@@ -85547,7 +89162,7 @@ export interface components {
              * @description The Roblox.TwoStepVerification.Client.TwoStepVerificationActionType associated with the challenge.
              * @enum {integer}
              */
-            actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+            actionType?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
             /** @description The two step verification code. */
             code?: string;
         };
@@ -86322,6 +89937,16 @@ export interface components {
             nextPageCursor?: string;
             data?: components['schemas']['Roblox.Groups.Api.AnnouncementResponseModel'][];
         };
+        'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.GroupBanMemberResponse_': {
+            previousPageCursor?: string;
+            nextPageCursor?: string;
+            data?: components['schemas']['Roblox.Groups.Api.GroupBanMemberResponse'][];
+        };
+        'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.GroupJoinRequestResponse_': {
+            previousPageCursor?: string;
+            nextPageCursor?: string;
+            data?: components['schemas']['Roblox.Groups.Api.GroupJoinRequestResponse'][];
+        };
         'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.Models.Response.GroupExperienceResponse_': {
             previousPageCursor?: string;
             nextPageCursor?: string;
@@ -86331,6 +89956,26 @@ export interface components {
             previousPageCursor?: string;
             nextPageCursor?: string;
             data?: components['schemas']['Roblox.Groups.Api.Models.Response.ResolvedPermissionsForEntityPageItemResponse'][];
+        };
+        'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Api.Models.Response.UserModel_': {
+            previousPageCursor?: string;
+            nextPageCursor?: string;
+            data?: components['schemas']['Roblox.Groups.Api.Models.Response.UserModel'][];
+        };
+        'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.ForumCategoryModel_': {
+            previousPageCursor?: string;
+            nextPageCursor?: string;
+            data?: components['schemas']['Roblox.Groups.Client.ForumCategoryModel'][];
+        };
+        'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.ForumPostModel_': {
+            previousPageCursor?: string;
+            nextPageCursor?: string;
+            data?: components['schemas']['Roblox.Groups.Client.ForumPostModel'][];
+        };
+        'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Groups.Client.PostCommentModel_': {
+            previousPageCursor?: string;
+            nextPageCursor?: string;
+            data?: components['schemas']['Roblox.Groups.Client.PostCommentModel'][];
         };
         'Roblox.Web.WebAPI.Models.ApiPageResponse_Roblox.Inventory.Api.Models.CollectibleUserAssetModel_': {
             previousPageCursor?: string;
@@ -86770,6 +90415,17 @@ export interface components {
             scheduleTime?: string | null;
             state?: string | null;
         };
+        /** @description Identifies the shop to operate on. */
+        Scope: {
+            type: components['schemas']['ScopeType'];
+            /** @description Identifier of the scoped resource (e.g. universe ID). */
+            scopeId: string;
+        };
+        /**
+         * @description The type of scope that identifies a shop.
+         * @enum {string}
+         */
+        ScopeType: 'Universe';
         /**
          * ScopedUser
          * Format: roblox-scoped-user
@@ -87103,6 +90759,15 @@ export interface components {
              */
             nanos?: number;
         };
+        ServiceSource: {
+            type?: components['schemas']['ServiceSourceType'];
+            externalId?: string | null;
+        };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        ServiceSourceType: 0 | 1 | 2 | 3;
         /** @description Usage of a service, e.g. Memory Stores */
         ServiceUsage: {
             /** @description Gets or sets service ID. */
@@ -87116,6 +90781,11 @@ export interface components {
         SetAssetVersionMetadataRequest: {
             /** @description The asset version's commit message. */
             message?: string | null;
+        };
+        /** @description Request to set the gifting/trading status of a universe. */
+        SetGiftingTradingStatusRequest: {
+            /** @description Whether the universe has gifting/trading features. */
+            hasGiftingTrading: boolean;
         };
         /** @description Response to set the matchmaking scoring configuration. */
         SetMatchmakingScoringConfigurationResponse: {
@@ -87165,6 +90835,50 @@ export interface components {
         };
         /** @description Response for setting the start place override for a universe. */
         SetStartPlaceOverrideResponse: Record<string, never>;
+        /** @description An item listed in a shop. */
+        ShopItem: {
+            item: components['schemas']['ItemIdentifier'];
+            /** @description Item/product name. */
+            name: string;
+            /** @description Indicates whether the item is visible in the shop. */
+            isVisibleInShop: boolean;
+            externalEligibility: components['schemas']['ExternalEligibility'];
+            category: components['schemas']['ShopsApi.Category'];
+            /**
+             * Format: int64
+             * @description Asset ID of the image representing this item. Zero if unavailable.
+             */
+            imageAssetId: number;
+        };
+        /** @description Overview information for a shop. */
+        ShopOverview: {
+            /**
+             * Format: int64
+             * @description The shop ID.
+             */
+            shopId: number;
+            /** @description Entry points configured for this shop. */
+            entryPoints: components['schemas']['EntryPoint'][];
+            /** @description Notification settings for this shop. Settings the creator hasn't changed use their default value. */
+            notificationSettings: components['schemas']['NotificationSetting'][];
+        };
+        /**
+         * @description Controls how much detail is returned for a shop config response.
+         * @enum {string}
+         */
+        ShopViewType: 'Base' | 'Full';
+        /** @description Grouping of items within a shop. */
+        'ShopsApi.Category': {
+            /** @description Category identifier. */
+            id: string;
+            /** @description Category display name. */
+            name: string;
+        };
+        /**
+         * @description The type of a shop item. See https://github.rbx.com/Roblox/service-contracts/blob/master/protos/roblox/virtualeconomy/virtualeconomyproducts/shared/v1/product_type.proto
+         * @enum {string}
+         */
+        'ShopsApi.ProductType': 'DeveloperProduct' | 'GamePass';
         /** @description Shutdown Game Instance request. */
         ShutdownGameInstancesRequest: {
             /**
@@ -87414,7 +91128,7 @@ export interface components {
             /** Format: int32 */
             code?: number;
             message?: string;
-            details?: components['schemas']['GoogleProtobufAny'][];
+            details?: components['schemas']['Any'][];
         };
         StringExclusiveStartKeyCursor: {
             discriminator?: string | null;
@@ -87490,6 +91204,21 @@ export interface components {
         };
         /** @description Response object for Roblox.CloudPricing.ServiceEfficiencyApi.Operations.SubmitManualPaymentOperation */
         SubmitManualPaymentResponse: Record<string, never>;
+        /** @description Request object for Subscribe call */
+        SubscribeRequest: {
+            /** @description clientId */
+            clientId?: string | null;
+            /** @description List of events */
+            events?: components['schemas']['Event'][] | null;
+        };
+        /** @description Response object for Subscribe call */
+        SubscribeResponse: {
+            /**
+             * Format: int64
+             * @description TTL of subscription in minutes
+             */
+            ttl_minutes?: number;
+        };
         /** @description Standard success response model. */
         SuccessResponse: {
             /** @description Whether or not the request was successfully executed. */
@@ -87578,10 +91307,21 @@ export interface components {
              */
             totalNumberOfExamples?: number;
         };
+        /**
+         * Format: int32
+         * @enum {integer}
+         */
+        TargetOneofCase: 0 | 1;
+        /**
+         * Format: int32
+         * @description Target type
+         * @enum {integer}
+         */
+        TargetType: 0 | 1 | 2 | 3 | 4 | 5;
         Targeting: {
             /**
              * @description The age brackets to deliver to. Empty means all ages. Values can be `AGE_13_17`,
-             *     `AGE_18_24`, or `AGE_25_PLUS`.
+             *     `AGE_18_24`, or `AGE_25_PLUS`. `LONG_PLAYS` campaigns don't accept this field.
              */
             ageGroups?: ('AGE_13_17' | 'AGE_18_24' | 'AGE_25_PLUS')[];
             /**
@@ -87632,7 +91372,10 @@ export interface components {
             rule?: components['schemas']['ConditionalRuleDefinition'] | null;
         };
         TargetingDimensions: {
-            /** @description The selectable age brackets. Values can be `AGE_13_17`, `AGE_18_24`, or `AGE_25_PLUS`. */
+            /**
+             * @description The selectable age brackets. Values can be `AGE_13_17`, `AGE_18_24`, or `AGE_25_PLUS`.
+             *     Empty when you request `objective=LONG_PLAYS`, which doesn't accept age targeting.
+             */
             ageGroups?: ('AGE_13_17' | 'AGE_18_24' | 'AGE_25_PLUS')[];
             /** @description The selectable ISO 3166-1 alpha-2 country codes (for example, `US`). */
             countries?: string[];
@@ -87937,6 +91680,8 @@ export interface components {
             data?: components['schemas']['TransactionRecordResponse'][] | null;
         };
         /** @enum {string} */
+        'TransactionRecordsApi.CurrencyType': 'Robux' | 'Tickets';
+        /** @enum {string} */
         'TransactionRecordsApi.SortOrder': 'Asc' | 'Desc';
         /** @description Response model for a virtual economy transaction. */
         TransactionResponse: {
@@ -88237,6 +91982,11 @@ export interface components {
                 [key: string]: string;
             };
         };
+        /** @description Request to trigger webhook event. */
+        TriggerWebhookEventRequest: {
+            /** @description Webhook configuration metadata */
+            webhookConfiguration: components['schemas']['WebhookConfiguration'];
+        };
         /** @description Unassigns a role from the specified group membership. */
         UnassignRoleGroupMembershipRequest: {
             /**
@@ -88531,6 +92281,18 @@ export interface components {
          * @enum {string}
          */
         Universe_Visibility: 'VISIBILITY_UNSPECIFIED' | 'PUBLIC' | 'PRIVATE';
+        /** @description Request object for UnsubscribeByClient call */
+        UnsubscribeByClientRequest: {
+            /** @description clientId */
+            clientId?: string | null;
+        };
+        /** @description Request Object for Unsubscribe call */
+        UnsubscribeRequest: {
+            /** @description clientId */
+            clientId?: string | null;
+            /** @description list of events */
+            events?: components['schemas']['Event'][] | null;
+        };
         /** @description Request structure for UpdateAccount endpoints. */
         UpdateAccountRequest: {
             /** @description Gets or sets the account settings to update. */
@@ -88642,6 +92404,17 @@ export interface components {
             /** @description Set the associated experience, or use null to clear it. Omit to keep it unchanged. */
             universeId?: string | null;
         };
+        /** @description Request object to update Creator Notifications settings from Creator Hub. */
+        UpdateCreatorNotificationSettingsRequest: {
+            /**
+             * Format: int64
+             * @description Uniquely identify the user.
+             */
+            userId?: number;
+            notificationsSettings?: components['schemas']['CreatorNotification'][];
+        };
+        /** @description Response object to update Creator Notifications settings from Creator Hub. */
+        UpdateCreatorNotificationSettingsResponse: Record<string, never>;
         /** @description Request to update a custom matchmaking signal. */
         UpdateCustomMatchmakingSignalRequest: {
             /** @description The ID of the scoring configuration. */
@@ -88658,6 +92431,37 @@ export interface components {
              *     It intentionally omits the document body so list views do not load dashboard payloads.
              */
             metadata?: components['schemas']['DashboardMetadata'] | (never | null);
+        };
+        /** @description UpdateDeveloperSubscriptionProductRequest */
+        UpdateDeveloperSubscriptionProductRequest: {
+            /** @description Description of the developer subscription product. */
+            description?: string | null;
+            /**
+             * @description Currency type of the developer subscription. Used when switching the currently supported currency types.
+             *     This field is to control what new users will use to purchase the developer subscription product. Existing subscriptions
+             *     will be using the payment method they chose when they purchased the developer subscription product.
+             */
+            currencyType?: components['schemas']['CurrencyType'] | null;
+            /**
+             * Format: int64
+             * @description Price in Robux of the developer subscription. Required when switching to Robux currency type for the first time.
+             *     Only applicable when currencyType is specified and is changing to Robux.
+             *     Specifying a price in Robux when currencyType is not specified will result in an error, as price changes are not allowed.
+             */
+            priceInRobux?: number | null;
+            /**
+             * @description Base Price ID for Fiat pricing. Used when switching to Fiat currency type or for transitions from Robux.
+             *     Only applicable when currencyType is specified and is changing to Fiat.
+             *     Specifying a base price id when currencyType is not specified will result in an error, as base price id changes are not allowed.
+             */
+            basePriceId?: string | null;
+        };
+        /** @description UpdateDeveloperSubscriptionProductResponse */
+        UpdateDeveloperSubscriptionProductResponse: {
+            /** @description Whether or not the update request succeeded */
+            success?: boolean;
+            /** @description If the update request did not succeed, reason for not succeeding */
+            failureReason?: components['schemas']['DeveloperSubscriptionsApi.FailureReason'] | null;
         };
         /** @description Request model for draft updates: PATCH uses a partial merge; PUT `draft:overwrite` treats the body as the full intended configuration after publish. */
         UpdateDraftRequest: {
@@ -88903,6 +92707,11 @@ export interface components {
             /** @description Operation applied when the pattern matches. Required (cannot be Invalid). */
             regexOperation?: components['schemas']['RegexOperation'];
         };
+        /** @description Request for updating webhook configuration. */
+        UpdateWebhookConfigurationRequest: {
+            /** @description Webhook configuration metadata */
+            webhookConfiguration: components['schemas']['WebhookConfiguration'];
+        };
         /** @description Request of Roblox.MaterialVariants.MaterialGenerationService.Operations.UploadMaterialAsyncOperation */
         UploadMaterialAsyncRequest: {
             /** Format: uuid */
@@ -89076,6 +92885,15 @@ export interface components {
             joinExperience?: components['schemas']['UserNotification_Payload_JoinExperience'];
             /** @description Data for how analytics are reported. */
             analyticsData?: components['schemas']['UserNotification_Payload_AnalyticsData'];
+            /**
+             * Format: date-time
+             * @description The time to deliver the notification, as an RFC 3339 date-time string.
+             *     Use a `Z` suffix for UTC or specify a numeric offset.
+             *
+             *     The time must be strictly in the future. Omit this field to send the
+             *     notification immediately.
+             */
+            scheduleTime?: string;
         };
         /** @description Data for how analytics are reported. */
         UserNotification_Payload_AnalyticsData: {
@@ -89178,6 +92996,343 @@ export interface components {
                 | 'FRIENDS_AND_FOLLOWING'
                 | 'FRIENDS_FOLLOWING_AND_FOLLOWERS'
                 | 'EVERYONE';
+        };
+        /** @description Age recommendation information. */
+        'V1Beta1.AgeRecommendation': {
+            /** @description This is the age recommendation display name, currently serving the content maturity label, e.g. "Restricted" or "Moderate". */
+            displayName?: string;
+            /** Format: int32 */
+            minimumAge?: number;
+            /**
+             * @description Showing just display name such as "Mild" can be confusing in some UI surfacaes.
+             *     Use this display name that qualifies the value with "Maturity".
+             *     The end result is localized "Maturity: Mild" or "Mild, Maturity" in some languages.
+             *     This result helps clarify on some platforms and screens that these are our maturity restrictions.
+             */
+            displayNameWithHeaderShort?: string;
+            /**
+             * @description This just shows the display string for the minimum age, e.g. "13+" or "All"
+             *     This is used to show the minimum age string to users to help communicate restrictions accurately.
+             */
+            minimumAgeDisplay?: string;
+            /** @description Explicit maturity of the content, defaults to "unrated" if not available */
+            contentMaturity?: string;
+            /** @description IGRS (Indonesia Game Rating System) rating of the content. */
+            igrsRating?: components['schemas']['V1Beta1.IGRSRating'];
+            /** @description Display message for the IGRS rating. */
+            igrsRatingDisplayMessage?: string;
+        };
+        /** @description Age recommendation summary. */
+        'V1Beta1.AgeRecommendationSummary': {
+            /** @description Age recommendation information. */
+            ageRecommendation?: components['schemas']['V1Beta1.AgeRecommendation'];
+        };
+        /** @description Information about a country including its localized name and code. */
+        'V1Beta1.CountryInfo': {
+            /** @description ISO 3166-1 alpha-2 country code (e.g., "US", "GB") */
+            countryCode?: string;
+            /** @description Full country name (e.g., "United States", "United Kingdom") */
+            countryName?: string;
+        };
+        /** @description Age restriction for creator controls. */
+        'V1Beta1.CreatorControlsAgeRestriction': {
+            /** Format: int32 */
+            minimumAge?: number;
+        };
+        /** @description Geo restriction for creator controls. */
+        'V1Beta1.CreatorControlsGeoRestriction': {
+            restrictedCountries?: string[];
+        };
+        /** @description FE compatible version of AgeRecommendationDetails. */
+        'V1Beta1.EgApiCompatibleAgeRecommendationDetails': {
+            /** @description Age recommendation summary. */
+            summary?: components['schemas']['V1Beta1.AgeRecommendationSummary'];
+            descriptorUsages?: components['schemas']['V1Beta1.EgApiCompatibleExperienceDescriptorUsage'][];
+        };
+        /** @description FE compatible version of ExperienceDescriptorUsage. */
+        'V1Beta1.EgApiCompatibleExperienceDescriptorUsage': {
+            name?: string;
+            followsComplianceApi?: boolean;
+            /** @description A content descriptor for an experience. */
+            descriptor?: components['schemas']['V1Beta1.ExperienceDescriptor'];
+            descriptorDimensionUsages?: components['schemas']['V1Beta1.ExperienceDescriptorDimensionUsage'][];
+            contains?: boolean;
+        };
+        /** @description A content descriptor for an experience. */
+        'V1Beta1.ExperienceDescriptor': {
+            name?: string;
+            displayName?: string;
+            complianceApiSupported?: boolean;
+            iconUrl?: string;
+        };
+        /** @description A content descriptor dimension usage for an experience. */
+        'V1Beta1.ExperienceDescriptorDimensionUsage': {
+            dimensionName?: string;
+            dimensionValue?: string;
+        };
+        /** @description Age recommendation response for EG API format */
+        'V1Beta1.GetAgeRecommendationResponse': {
+            /** @description FE compatible version of AgeRecommendationDetails. */
+            ageRecommendationDetails?: components['schemas']['V1Beta1.EgApiCompatibleAgeRecommendationDetails'];
+            contentLanguage?: string;
+            /** @description Localized "Content Maturity" to qualify maturity values such as "Mild". */
+            headerDisplayName?: string;
+            /** @description Shorter version of header_display_name for smaller screen, e.g. mobile. */
+            headerDisplayNameShort?: string;
+        };
+        /** @description The request to get age recommendations. */
+        'V1Beta1.GetAgeRecommendationsRequest': {
+            /** Format: int64 */
+            universeId?: number;
+        };
+        /** @description The response containing all country names. */
+        'V1Beta1.GetAllCountriesResponse': {
+            countries?: components['schemas']['V1Beta1.CountryInfo'][];
+        };
+        /** @description The response containing the age restriction for creator controls. */
+        'V1Beta1.GetCreatorControlsAgeRestrictionResponse': {
+            /** @description Age restriction for creator controls. */
+            ageRestriction?: components['schemas']['V1Beta1.CreatorControlsAgeRestriction'];
+        };
+        /** @description The response containing the geo restriction for creator controls. */
+        'V1Beta1.GetCreatorControlsGeoRestrictionResponse': {
+            /** @description Geo restriction for creator controls. */
+            geoRestriction?: components['schemas']['V1Beta1.CreatorControlsGeoRestriction'];
+        };
+        /**
+         * @description IGRS rating enum for Indonesia Game Rating System classifications.
+         * @enum {string}
+         */
+        'V1Beta1.IGRSRating':
+            | 'IGRS_RATING_INVALID'
+            | 'IGRS_RATING_UNRATED'
+            | 'IGRS_RATING_THREE_PLUS'
+            | 'IGRS_RATING_SEVEN_PLUS'
+            | 'IGRS_RATING_THIRTEEN_PLUS'
+            | 'IGRS_RATING_FIFTEEN_PLUS'
+            | 'IGRS_RATING_EIGHTEEN_PLUS';
+        /** @description The request to save the age restriction for creator controls. */
+        'V1Beta1.SaveCreatorControlsAgeRestrictionRequest': {
+            /** Format: int64 */
+            universeId?: number;
+            /** @description Age restriction for creator controls. */
+            ageRestriction?: components['schemas']['V1Beta1.CreatorControlsAgeRestriction'];
+        };
+        /** @description The response to save the age restriction for creator controls. */
+        'V1Beta1.SaveCreatorControlsAgeRestrictionResponse': Record<string, never>;
+        /** @description The request to save the geo restriction for creator controls. */
+        'V1Beta1.SaveCreatorControlsGeoRestrictionRequest': {
+            /** Format: int64 */
+            universeId?: number;
+            /** @description Geo restriction for creator controls. */
+            geoRestriction?: components['schemas']['V1Beta1.CreatorControlsGeoRestriction'];
+        };
+        /** @description The response to save the geo restriction for creator controls. */
+        'V1Beta1.SaveCreatorControlsGeoRestrictionResponse': Record<string, never>;
+        /** @description The range of ages this usage applies to (e.g. Usage for paid random item for UK would have this age_range set) */
+        'V2Beta1.AgeRange': {
+            /** Format: int32 */
+            minAgeInclusive?: number;
+            /** Format: int32 */
+            maxAgeInclusive?: number;
+        };
+        /** @description Age recommendation information. */
+        'V2Beta1.AgeRecommendation': {
+            /** @description This is the age recommendation display name, currently serving the content maturity label, e.g. "Restricted" or "Moderate". */
+            displayName?: string;
+            /** Format: int32 */
+            minimumAge?: number;
+            /**
+             * @description Showing just display name such as "Mild" can be confusing in some UI surfacaes.
+             *     Use this display name that qualifies the value with "Maturity".
+             *     The end result is localized "Maturity: Mild" or "Mild, Maturity" in some languages.
+             *     This result helps clarify on some platforms and screens that these are our maturity restrictions.
+             */
+            displayNameWithHeaderShort?: string;
+            /**
+             * @description This just shows the display string for the minimum age, e.g. "13+" or "All"
+             *     This is used to show the minimum age string to users to help communicate restrictions accurately.
+             */
+            minimumAgeDisplay?: string;
+            /** @description Explicit maturity of the content, defaults to "unrated" if not available */
+            contentMaturity?: string;
+            /** @description IGRS (Indonesia Game Rating System) rating of the content. */
+            igrsRating?: components['schemas']['V2Beta1.IGRSRating'];
+            /** @description Display message for the IGRS rating. */
+            igrsRatingDisplayMessage?: string;
+        };
+        /** @description Details on why the age recommendation was given. */
+        'V2Beta1.AgeRecommendationDetails': {
+            /** @description Age recommendation summary. */
+            ageRecommendationSummary?: components['schemas']['V2Beta1.AgeRecommendationSummary'];
+            /** @description A collection of ExperienceDescriptorUsages. */
+            experienceDescriptorUsages?: components['schemas']['V2Beta1.ExperienceDescriptorUsages'];
+        };
+        /** @description Age recommendation summary. */
+        'V2Beta1.AgeRecommendationSummary': {
+            /** @description Age recommendation information. */
+            ageRecommendation?: components['schemas']['V2Beta1.AgeRecommendation'];
+        };
+        /**
+         * @description This message includes all the related fields overriden by the creator.
+         *     If not null, they will be consolidated with the corresponding fields in AgeRecommendationDetails.
+         */
+        'V2Beta1.CreatorOverrides': {
+            /**
+             * @description The creator can over-rate the age recommendation. The overrated age recommendation must be higher than that
+             *     determined by age guideline rules.
+             */
+            creatorOverratedAgeRecommendation?: components['schemas']['V2Beta1.AgeRecommendation'];
+            /** @description List of allowed creator overrated age recommendations. */
+            allowedCreatorOverratedAgeRecommendations?: components['schemas']['V2Beta1.AgeRecommendation'][];
+        };
+        'V2Beta1.DescriptorLabel': {
+            name?: string;
+            /** Format: int32 */
+            iarcId?: number;
+        };
+        /** @description A content descriptor for an experience. */
+        'V2Beta1.ExperienceDescriptor': {
+            name?: string;
+            displayName?: string;
+            complianceApiSupported?: boolean;
+            iconUrl?: string;
+        };
+        /** @description A content descriptor dimension usage for an experience. */
+        'V2Beta1.ExperienceDescriptorDimensionUsage': {
+            dimensionName?: string;
+            dimensionValue?: string;
+        };
+        /** @description A content descriptor usage for an experience. */
+        'V2Beta1.ExperienceDescriptorUsage': {
+            name?: string;
+            followsComplianceApiNull?: boolean;
+            followsComplianceApiValue?: boolean;
+            /** @description A content descriptor for an experience. */
+            experienceDescriptor?: components['schemas']['V2Beta1.ExperienceDescriptor'];
+            experienceDescriptorDimensionUsages?: components['schemas']['V2Beta1.ExperienceDescriptorDimensionUsage'][];
+            contains?: boolean;
+            /** @description The range of ages this usage applies to (e.g. Usage for paid random item for UK would have this age_range set) */
+            ageRange?: components['schemas']['V2Beta1.AgeRange'];
+            descriptorDisplayName?: string;
+            ageRangeDisplayName?: string;
+        };
+        /** @description A collection of ExperienceDescriptorUsages. */
+        'V2Beta1.ExperienceDescriptorUsages': {
+            items?: components['schemas']['V2Beta1.ExperienceDescriptorUsage'][];
+        };
+        /** @description Get the detailed guidelines request. */
+        'V2Beta1.GetDetailedGuidelinesRequest': {
+            /** Format: int64 */
+            universeId?: number;
+        };
+        /** @description The detailed guidelines response. */
+        'V2Beta1.GetDetailedGuidelinesResponse': {
+            /** @description Details on why the age recommendation was given. */
+            ageRecommendationDetails?: components['schemas']['V2Beta1.AgeRecommendationDetails'];
+            restrictedCountries?: components['schemas']['V2Beta1.RestrictedCountry'][];
+            contentLanguage?: string;
+            /** @description Moderation information with evaluated usages. */
+            moderation?: components['schemas']['V2Beta1.Moderation'];
+            /**
+             * @description This message includes all the related fields overriden by the creator.
+             *     If not null, they will be consolidated with the corresponding fields in AgeRecommendationDetails.
+             */
+            creatorOverrides?: components['schemas']['V2Beta1.CreatorOverrides'];
+            submitBy?: string;
+            /** @description Add iarc here */
+            robloxProducts?: components['schemas']['V2Beta1.RobloxProduct'][];
+            /** @description True when the universe is sequestered for too many inaccurate maturity questionnaire submissions. */
+            isSequesteredForMaturityQuestionnaireViolations?: boolean;
+        };
+        /**
+         * @description IGRS rating enum for Indonesia Game Rating System classifications.
+         * @enum {string}
+         */
+        'V2Beta1.IGRSRating':
+            | 'IGRS_RATING_INVALID'
+            | 'IGRS_RATING_UNRATED'
+            | 'IGRS_RATING_THREE_PLUS'
+            | 'IGRS_RATING_SEVEN_PLUS'
+            | 'IGRS_RATING_THIRTEEN_PLUS'
+            | 'IGRS_RATING_FIFTEEN_PLUS'
+            | 'IGRS_RATING_EIGHTEEN_PLUS';
+        'V2Beta1.IarcProduct': {
+            /** @deprecated */
+            interactiveElementList?: components['schemas']['V2Beta1.InteractiveElement'][];
+            ratingList?: components['schemas']['V2Beta1.Rating'][];
+            ratingLogicVersion?: string;
+            orcVersion?: string;
+            descriptors?: components['schemas']['V2Beta1.DescriptorLabel'][];
+        };
+        'V2Beta1.InteractiveElement': {
+            interactiveElementID?: string;
+            interactiveElementText?: string;
+            localizedDisplayText?: string;
+        };
+        /** @description Moderation information with evaluated usages. */
+        'V2Beta1.Moderation': {
+            /**
+             * @description Status of Age Recommendation descriptor usages moderation.
+             *     See v1/experience_guidelines_service.proto for more explanation.
+             */
+            moderationStatus?: components['schemas']['V2Beta1.ModerationStatus'];
+            /** @description A collection of ExperienceDescriptorUsages. */
+            creatorUsages?: components['schemas']['V2Beta1.ExperienceDescriptorUsages'];
+            /** @description A collection of ExperienceDescriptorUsages. */
+            moderatorUsages?: components['schemas']['V2Beta1.ExperienceDescriptorUsages'];
+            moderatorReasoning?: components['schemas']['V2Beta1.ModeratorDescriptorReasoning'][];
+        };
+        /**
+         * @description Status of Age Recommendation descriptor usages moderation.
+         *     See v1/experience_guidelines_service.proto for more explanation.
+         * @enum {string}
+         */
+        'V2Beta1.ModerationStatus':
+            | 'MODERATION_STATUS_INVALID'
+            | 'MODERATION_STATUS_APPROVED'
+            | 'MODERATION_STATUS_REJECTED'
+            | 'MODERATION_STATUS_NOT_REVIEWED'
+            | 'MODERATION_STATUS_UNREVIEWABLE'
+            | 'MODERATION_STATUS_PROHIBITED_CONTENT';
+        /** @description A collection of moderator descriptor reasonings. */
+        'V2Beta1.ModeratorDescriptorReasoning': {
+            descriptorName?: string;
+            reasoning?: string;
+        };
+        'V2Beta1.Rating': {
+            /** Format: int32 */
+            ratingAuthorityID?: number;
+            ratingAuthorityShortText?: string;
+            localizedDisplayText?: string;
+            /** Format: int32 */
+            ageRatingID?: number;
+            ageRatingShortText?: string;
+            ageRatingIconUrl?: string;
+            /** Format: int32 */
+            numericLevel?: number;
+            descriptorList?: components['schemas']['V2Beta1.RatingDescriptor'][];
+            locked?: boolean;
+            interactiveElementList?: components['schemas']['V2Beta1.InteractiveElement'][];
+            localizedRegionText?: string;
+        };
+        'V2Beta1.RatingDescriptor': {
+            /** Format: int32 */
+            descriptorID?: number;
+            descriptorText?: string;
+            localizedDisplayText?: string;
+        };
+        /** @description A restricted country. */
+        'V2Beta1.RestrictedCountry': {
+            countryCode?: string;
+            experienceDescriptorUsages?: components['schemas']['V2Beta1.ExperienceDescriptorUsage'][];
+            countryDisplayName?: string;
+        };
+        'V2Beta1.RobloxProduct': {
+            productId?: string;
+            certId?: string;
+            relevantDescriptors?: string[];
+            iarcProduct?: components['schemas']['V2Beta1.IarcProduct'];
         };
         ValidateCampaignResponse: {
             /**
@@ -89328,6 +93483,60 @@ export interface components {
              */
             upVotePercent?: number;
         } | null;
+        /** @description Webhook configuration */
+        WebhookConfiguration: {
+            /** @description All the events the webhook configuration is subscribed to. */
+            eventTypes?: string[] | null;
+            /** @description Webhook configuration metadata */
+            webhookConfigurationParameters: components['schemas']['WebhookConfigurationParameters'];
+        };
+        /**
+         * @description Error code for WebhookConfigurationGateway.Common.Models.ErrorResponse.
+         * @enum {string}
+         */
+        'WebhookConfigurationGateway.ErrorCode':
+            | 'InternalError'
+            | 'MissingArgument'
+            | 'InvalidArgument'
+            | 'InvalidRequest'
+            | 'ResourceLimitExceeded'
+            | 'UnauthorizedAccess'
+            | 'UnauthorizedUserAccess'
+            | 'ResourceNotFound'
+            | 'PermissionDenied'
+            | 'TargetPermissionDenied'
+            | 'Conflict'
+            | 'GroupNotFound'
+            | 'RequestLimitExceeded';
+        /** @description Standard error response model. */
+        'WebhookConfigurationGateway.ErrorResponse': {
+            /** @description The error code. */
+            code: components['schemas']['WebhookConfigurationGateway.ErrorCode'];
+            /** @description The error message. */
+            message?: string | null;
+            /** @description Field on which endpoint failed. */
+            field?: string | null;
+        };
+        /** @description Webhook configuration metadata */
+        WebhookConfigurationParameters: {
+            /** @description Webhook URL where the webhook message is to be received. */
+            webhookUrl: string;
+            /** @description Secret used to generate signature. */
+            sharedSecret?: string | null;
+            /** @description Check if the configuration is enabled or disabled */
+            isEnabled: boolean;
+            /** @description Name of the webhook configuration */
+            name: string;
+            /** @description The content type to deliver the webhook message */
+            contentType: components['schemas']['ContentType'];
+        };
+        /** @description Contains the webhook configuration details along with webhook configuration id. */
+        WebhookConfigurationResponse: {
+            /** @description All the events the webhook configuration is subscribed to. */
+            webhookConfiguration: components['schemas']['WebhookConfiguration'];
+            /** @description Webhook configuration id */
+            webhookConfigurationId: string;
+        };
         'gin.H': {
             [key: string]: unknown;
         };
@@ -90118,8 +94327,8 @@ export interface operations {
             query?: {
                 /** @description Universe ID to check eligibility for */
                 universeId?: string;
-                /** @description Objective filter (PLAYS, ENGAGEMENT, or ROBUX_SPEND). ENGAGEMENT is the API value for the Qualify for Kids and Select objective in Ads Manager. */
-                objective?: 'PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND';
+                /** @description Objective filter (PLAYS, ENGAGEMENT, ROBUX_SPEND, or LONG_PLAYS). ENGAGEMENT is the API value for the Roblox Kids and Select objective in Ads Manager. */
+                objective?: 'PLAYS' | 'ENGAGEMENT' | 'ROBUX_SPEND' | 'LONG_PLAYS';
             };
             header?: never;
             path?: never;
@@ -94484,7 +98693,7 @@ export interface operations {
     Cloud_ListScheduledNotifications: {
         parameters: {
             query: {
-                /** @description Filter. Example: universe == "universes/1234567890" && user == "users/2345678901" && state == Scheduled */
+                /** @description Filter. Example: universe=="universes/1234567890"&&user=="users/2345678901"&&state==Scheduled */
                 filter: string;
                 /** @description Maximum number of notifications to return. Defaults to 10. */
                 pageSize?: number;
@@ -97331,6 +101540,17 @@ export interface operations {
         };
         requestBody: {
             content: {
+                /**
+                 * @example {
+                 *       "source": {
+                 *         "universe": "universes/96623001"
+                 *       },
+                 *       "payload": {
+                 *         "type": "MOMENT",
+                 *         "messageId": "5dd7024b-68e3-ac4d-8232-4217f86ca244"
+                 *       }
+                 *     }
+                 */
                 'application/json': components['schemas']['UserNotification'];
             };
         };
@@ -99715,6 +103935,163 @@ export interface operations {
             };
         };
     };
+    CreatorStreamNotifications_MarkCreatorStreamNotificationsRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The ID of the authenticated user. */
+                userId: number;
+                /** @description The ID of the notification to update. */
+                notificationId: string;
+            };
+            cookie?: never;
+        };
+        /** @description The read status to set. */
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['NotificationStatus'];
+                'application/json': components['schemas']['NotificationStatus'];
+                'text/json': components['schemas']['NotificationStatus'];
+                'application/*+json': components['schemas']['NotificationStatus'];
+            };
+        };
+        responses: {
+            /** @description The notification's read status was updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreatorNotificationStreamsApi.ErrorResponse'];
+                };
+            };
+            /** @description The authenticated user does not match userId. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreatorNotificationStreamsApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreatorNotificationStreamsApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    CreatorStreamNotifications_GetCreatorStreamNotificationsByUser: {
+        parameters: {
+            query: {
+                /** @description The notification channel to retrieve. */
+                notificationChannel: number;
+                /** @description Returns notifications created at or after this Unix timestamp, in milliseconds. */
+                'gte-created-time'?: number;
+                /** @description Maximum number of notifications to return. */
+                count?: number;
+                /** @description Cursor from a previous response used to fetch the next page. */
+                cursor?: string;
+                /** @description Whether to refresh the notification list before returning results. */
+                'full-refresh'?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description The ID of the authenticated user. */
+                userId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Returns a page of creator notifications. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetCreatorStreamNotificationsByUserResponse'];
+                };
+            };
+            /** @description The notification channel or query parameters are invalid. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreatorNotificationStreamsApi.ErrorResponse'];
+                };
+            };
+            /** @description The authenticated user does not match userId. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreatorNotificationStreamsApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    CreatorStreamNotifications_MarkAllCreatorStreamNotificationsRead: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The ID of the authenticated user. */
+                userId: number;
+            };
+            cookie?: never;
+        };
+        /** @description The notification channel to update. */
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['NotificationChannelRequest'];
+                'application/json': components['schemas']['NotificationChannelRequest'];
+                'text/json': components['schemas']['NotificationChannelRequest'];
+                'application/*+json': components['schemas']['NotificationChannelRequest'];
+            };
+        };
+        responses: {
+            /** @description All notifications in the channel were marked as read. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The notification channel is invalid. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreatorNotificationStreamsApi.ErrorResponse'];
+                };
+            };
+            /** @description The authenticated user does not match userId. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['CreatorNotificationStreamsApi.ErrorResponse'];
+                };
+            };
+        };
+    };
     LiveStats_GetLiveEvents: {
         parameters: {
             query: {
@@ -100196,6 +104573,108 @@ export interface operations {
             };
         };
     };
+    DeveloperProductsApi_GetGiftingTradingStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetGiftingTradingStatusResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ErrorResponse'];
+                };
+            };
+        };
+    };
+    DeveloperProductsApi_SetGiftingTradingStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['SetGiftingTradingStatusRequest'];
+                'text/json': components['schemas']['SetGiftingTradingStatusRequest'];
+                'application/*+json': components['schemas']['SetGiftingTradingStatusRequest'];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ErrorResponse'];
+                };
+            };
+        };
+    };
     DeveloperProducts_CreateDeveloperProductV2: {
         parameters: {
             query?: never;
@@ -100304,6 +104783,72 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['ListDeveloperProductConfigsV2Response'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ErrorResponse'];
+                };
+            };
+        };
+    };
+    DeveloperProducts_BatchGetDeveloperProductConfigs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The universe ID. */
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        /** @description The request containing the product IDs. */
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['BatchGetDeveloperProductConfigsRequest'];
+                'text/json': components['schemas']['BatchGetDeveloperProductConfigsRequest'];
+                'application/*+json': components['schemas']['BatchGetDeveloperProductConfigsRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BatchGetDeveloperProductConfigsResponse'];
                 };
             };
             /** @description Bad Request */
@@ -100519,6 +105064,665 @@ export interface operations {
             };
         };
     };
+    EventSubscription_Subscribe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['SubscribeRequest'];
+                'application/json': components['schemas']['SubscribeRequest'];
+                'text/json': components['schemas']['SubscribeRequest'];
+                'application/*+json': components['schemas']['SubscribeRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['SubscribeResponse'];
+                };
+            };
+        };
+    };
+    EventSubscription_Unsubscribe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['UnsubscribeRequest'];
+                'application/json': components['schemas']['UnsubscribeRequest'];
+                'text/json': components['schemas']['UnsubscribeRequest'];
+                'application/*+json': components['schemas']['UnsubscribeRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    EventSubscription_UnsubscribeAllByClient: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['UnsubscribeByClientRequest'];
+                'application/json': components['schemas']['UnsubscribeByClientRequest'];
+                'text/json': components['schemas']['UnsubscribeByClientRequest'];
+                'application/*+json': components['schemas']['UnsubscribeByClientRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    EventSubscription_UnsubscribeAllByUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    DeveloperSubscriptionProducts_GetDeveloperSubscriptionProductsByUniverse: {
+        parameters: {
+            query?: {
+                /** @description The selection cursor. */
+                Cursor?: string;
+                /**
+                 * @description The maximum number of developer subscriptions to return.
+                 *     Constraint: > 0.
+                 */
+                ResultsPerPage?: number;
+            };
+            header?: never;
+            path: {
+                experienceId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetDeveloperSubscriptionProductsByUniverseResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    DeveloperSubscriptionProducts_GetDeveloperSubscriptionsAnalytics: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                experienceId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['GetDeveloperSubscriptionsAnalyticsRequest'];
+                'application/json': components['schemas']['GetDeveloperSubscriptionsAnalyticsRequest'];
+                'text/json': components['schemas']['GetDeveloperSubscriptionsAnalyticsRequest'];
+                'application/*+json': components['schemas']['GetDeveloperSubscriptionsAnalyticsRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.QueryResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    DeveloperSubscriptionProducts_GetDeveloperSubscriptionPermission: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                experienceId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetDeveloperSubscriptionPermissionResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    DeveloperSubscriptionProducts_GetDeveloperSubscriptionPricing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                experienceId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetDeveloperSubscriptionPricingResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    DeveloperSubscriptionProducts_GetDeveloperSubscriptionProductById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                experienceId: number;
+                subscriptionProductId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionProductApiResponseModel'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    DeveloperSubscriptionProducts_UpdateDeveloperSubscriptionProduct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                experienceId: number;
+                subscriptionProductId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['UpdateDeveloperSubscriptionProductRequest'];
+                'application/json': components['schemas']['UpdateDeveloperSubscriptionProductRequest'];
+                'text/json': components['schemas']['UpdateDeveloperSubscriptionProductRequest'];
+                'application/*+json': components['schemas']['UpdateDeveloperSubscriptionProductRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['UpdateDeveloperSubscriptionProductResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['DeveloperSubscriptionsApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    FeedbackIngestion_CreateLocalizationFeedback: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['CreateLocalizationFeedbackRequest'];
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GamePasses_GetSalesLimitInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeid: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetSalesLimitInfoResponse'];
+                };
+            };
+        };
+    };
+    GamePasses_RevokeGamePass: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                gamePassId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GamePasses_GetGamePassMetadata: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GamePassMetadataResponse'];
+                };
+            };
+        };
+    };
     GamePasses_CreateGamePass: {
         parameters: {
             query?: never;
@@ -100629,6 +105833,72 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['ListGamePassConfigsByUniverseResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GamePasses.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GamePasses.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GamePasses.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GamePasses.ErrorResponse'];
+                };
+            };
+        };
+    };
+    GamePasses_BatchGetGamePassConfigs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The universe ID. */
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        /** @description The request containing the game pass ids. */
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['BatchGetGamePassConfigsRequest'];
+                'text/json': components['schemas']['BatchGetGamePassConfigsRequest'];
+                'application/*+json': components['schemas']['BatchGetGamePassConfigsRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BatchGetGamePassConfigsResponse'];
                 };
             };
             /** @description Bad Request */
@@ -101247,6 +106517,84 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['Dmaas.ProblemDetails'];
+                };
+            };
+        };
+    };
+    GameUpdateNotifications_FilterGameUpdateText: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': string;
+                'application/json': string;
+                'text/json': string;
+                'application/*+json': string;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GameUpdateTextFilterResponse'];
+                };
+            };
+        };
+    };
+    GameUpdateNotifications_GetGameUpdateHistory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GameUpdateMessageModel'][];
+                };
+            };
+        };
+    };
+    GameUpdateNotifications_PublishGameUpdateNotification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': string;
+                'application/json': string;
+                'text/json': string;
+                'application/*+json': string;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GameUpdateMessageModel'];
                 };
             };
         };
@@ -104358,6 +109706,203 @@ export interface operations {
             };
         };
     };
+    PriceExperimentationApiV2_ListExperimentProductDetails: {
+        parameters: {
+            query?: {
+                pageSize?: number;
+                pageToken?: string;
+            };
+            header?: never;
+            path: {
+                universeId: number;
+                experimentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['ListExperimentProductDetailsResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PriceExperimentationApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PriceExperimentationApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PriceExperimentationApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    PriceExperimentationApiV2_GetExperimentSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+                experimentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetExperimentSummaryResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PriceExperimentationApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PriceExperimentationApi.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PriceExperimentationApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    PriceExperimentationApiV2_BatchGetProductTransactionVolumes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json': components['schemas']['BatchGetProductTransactionVolumesRequest'];
+                'text/json': components['schemas']['BatchGetProductTransactionVolumesRequest'];
+                'application/*+json': components['schemas']['BatchGetProductTransactionVolumesRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['BatchGetProductTransactionVolumesResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PriceExperimentationApi.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['PriceExperimentationApi.ErrorResponse'];
+                };
+            };
+        };
+    };
+    ProfileInsightsApi_Get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                'application/json-patch+json': components['schemas']['MultiGetProfileInsightsRequest'];
+                'application/json': components['schemas']['MultiGetProfileInsightsRequest'];
+                'text/json': components['schemas']['MultiGetProfileInsightsRequest'];
+                'application/*+json': components['schemas']['MultiGetProfileInsightsRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': unknown;
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     GameServers_ListClientLogs: {
         parameters: {
             query?: {
@@ -106725,6 +112270,27 @@ export interface operations {
             };
         };
     };
+    TeamCreatePresence_MultiGetUniversesActiveSessionMembers: {
+        parameters: {
+            query?: {
+                ids?: number[];
+                maxUsers?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     HomepageThumbnail_FindThumbnailPersonalizations: {
         parameters: {
             query: {
@@ -109016,6 +114582,588 @@ export interface operations {
                 };
                 content: {
                     'application/json': components['schemas']['VirtualEventsApi.ProblemDetails'];
+                };
+            };
+        };
+    };
+    WebhookConfiguration_GetWebhookConfigurationsByGroupId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                groupId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetWebhookConfigurationsByTargetIdResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+        };
+    };
+    WebhookConfiguration_CreateWebhookConfigurationForGroup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                groupId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateWebhookConfigurationRequest'];
+                'application/json': components['schemas']['CreateWebhookConfigurationRequest'];
+                'text/json': components['schemas']['CreateWebhookConfigurationRequest'];
+                'application/*+json': components['schemas']['CreateWebhookConfigurationRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+        };
+    };
+    WebhookConfiguration_GetWebhookConfigurationsByUniverseId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetWebhookConfigurationsByTargetIdResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+        };
+    };
+    WebhookConfiguration_CreateWebhookConfigurationForUniverse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                universeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateWebhookConfigurationRequest'];
+                'application/json': components['schemas']['CreateWebhookConfigurationRequest'];
+                'text/json': components['schemas']['CreateWebhookConfigurationRequest'];
+                'application/*+json': components['schemas']['CreateWebhookConfigurationRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+        };
+    };
+    WebhookConfiguration_GetWebhookConfigurationsByUserId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetWebhookConfigurationsByTargetIdResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+        };
+    };
+    WebhookConfiguration_CreateWebhookConfigurationForUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['CreateWebhookConfigurationRequest'];
+                'application/json': components['schemas']['CreateWebhookConfigurationRequest'];
+                'text/json': components['schemas']['CreateWebhookConfigurationRequest'];
+                'application/*+json': components['schemas']['CreateWebhookConfigurationRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+        };
+    };
+    WebhookConfiguration_TriggerWebhookEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['TriggerWebhookEventRequest'];
+                'application/json': components['schemas']['TriggerWebhookEventRequest'];
+                'text/json': components['schemas']['TriggerWebhookEventRequest'];
+                'application/*+json': components['schemas']['TriggerWebhookEventRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+        };
+    };
+    WebhookConfiguration_GetWebhookConfigurationsByWebhookConfigurationId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                webhookConfigurationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+        };
+    };
+    WebhookConfiguration_UpdateWebhookConfiguration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                webhookConfigurationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json-patch+json': components['schemas']['UpdateWebhookConfigurationRequest'];
+                'application/json': components['schemas']['UpdateWebhookConfigurationRequest'];
+                'text/json': components['schemas']['UpdateWebhookConfigurationRequest'];
+                'application/*+json': components['schemas']['UpdateWebhookConfigurationRequest'];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationResponse'];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+        };
+    };
+    WebhookConfiguration_DeleteWebhookConfiguration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                webhookConfigurationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['WebhookConfigurationGateway.ErrorResponse'];
                 };
             };
         };
